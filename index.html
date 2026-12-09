@@ -23,6 +23,7 @@
   --teal-tint:#E5F0F0;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--plum);font-family:'Instrument Sans',system-ui,sans-serif;
   font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -143,6 +144,7 @@ a{color:inherit}
 .acc.pub{background:var(--blush);color:var(--mulberry)}
 .acc.closed{color:var(--faint);border:1px solid var(--line)}
 .dom{font-size:11.5px;color:var(--muted);padding:3px 9px;border-radius:100px;background:#F4EEF1}
+.tags .fl{margin:0}
 .mapbtn{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--mulberry);
   border:1px solid var(--blush-2);border-radius:100px;padding:6px 14px;background:#fff;white-space:nowrap}
 .mapbtn:hover:not(:disabled){border-color:var(--mulberry)}
@@ -182,6 +184,80 @@ a{color:inherit}
 .pgo{background:var(--mulberry);color:#fff;font-weight:600;border-radius:100px;padding:8px 16px;font-size:13px}
 .pcancel{font-size:13px;color:var(--muted)}
 
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:26px;margin-top:28px;border-bottom:1px solid var(--line)}
+.tabs button{font-family:'Newsreader',serif;font-size:22px;color:var(--faint);padding:4px 0 10px;
+  border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:var(--plum)}
+.tabs button.on{color:var(--plum);border-bottom-color:var(--mulberry)}
+
+/* ---------- evidence map ---------- */
+.mv-head{margin-top:26px}
+.mv-head h2{font-family:'Newsreader',serif;font-weight:500;font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.mv-head p{color:var(--muted);margin-top:8px;max-width:64ch}
+.mv-toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tg{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);background:#fff;
+  border:1px solid var(--line);border-radius:100px;padding:7px 13px;cursor:pointer}
+.tg input{accent-color:var(--mulberry);margin:0}
+.mv-body{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px;align-items:flex-start}
+.mv-main{flex:1 1 100%;min-width:0}
+.mv-side{flex:1 1 100%;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.mv-side h3{grid-column:1/-1;font-family:'Newsreader',serif;font-weight:500;font-size:21px}
+.scroll{overflow-x:auto}
+.em{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid var(--line);border-radius:14px;background:#fff}
+.em th,.em td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:center;font-size:14px}
+.em thead th{font-size:12px;font-weight:600;color:var(--muted);line-height:1.3}
+.em tbody th{text-align:left;font-weight:600;padding-left:14px}
+.em tbody tr:last-child th,.em tbody tr:last-child td{border-bottom:none}
+.em tfoot th,.em tfoot td{border-top:2px solid var(--line);border-bottom:none;background:var(--paper);font-weight:600}
+.em tfoot th{text-align:left;padding-left:14px}
+.em .tot{font-family:'Newsreader',serif;font-size:20px;font-weight:500}
+.em .rowbtn{font-weight:600;text-align:left;color:var(--plum)}
+.em .rowbtn:hover{color:var(--mulberry);text-decoration:underline}
+/* keep topic names in view while the grid scrolls sideways on a phone */
+.em tbody th,.em thead th:first-child,.em tfoot th{position:sticky;left:0;z-index:1}
+.em tbody th,.em thead th:first-child{background:#fff}
+.em tbody th{box-shadow:1px 0 0 var(--line)}
+.cell{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:34px;padding:0 8px;
+  border-radius:9px;font-weight:600;font-size:14.5px}
+button.cell:hover{outline:2px solid var(--orchid);outline-offset:1px}
+.h0{color:#C9B9C3}.h1{background:#F7EAF1;color:#5C0A3F}.h2{background:#EBCADD;color:#4A0A33}
+.h3{background:#C97AA3;color:#2A0F22}.h4{background:#830051;color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:16px;height:14px;border-radius:4px;display:block}
+.defs{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.6;max-width:84ch}
+.defs b{color:var(--plum);font-weight:600}
+.ins{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.ins .big{font-family:'Newsreader',serif;font-size:30px;line-height:1;color:var(--mulberry)}
+.ins p{margin-top:7px;font-size:14px;color:#40303A;line-height:1.5}
+.ins button{text-align:left;margin-top:9px;font-size:13.5px;font-weight:600;color:var(--mulberry);border-bottom:1px solid var(--blush-2)}
+.ins button:hover{border-color:var(--mulberry)}
+
+/* ---------- drill-down ---------- */
+.back{font-size:13.5px;color:var(--mulberry);border-bottom:1px solid var(--blush-2);margin-top:26px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.stat{flex:1 1 200px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 17px}
+.stat b{display:block;font-family:'Newsreader',serif;font-size:30px;font-weight:500;line-height:1.15}
+.stat span{font-size:13px;color:var(--muted)}
+.ev{width:100%;min-width:860px;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:20px}
+.ev th,.ev td{border-bottom:1px solid var(--line);padding:14px 13px;vertical-align:top;text-align:left;font-size:14px}
+.ev thead th{font-size:12px;font-weight:600;color:var(--muted)}
+.ev tbody tr:last-child th,.ev tbody tr:last-child td{border-bottom:none}
+.ev .pt{font-family:'Newsreader',serif;font-size:16.5px;line-height:1.35;font-weight:400;color:var(--plum)}
+.ev .pt a{text-decoration:none}.ev .pt a:hover{text-decoration:underline}
+.ev .sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+.ev .num{font-family:'Newsreader',serif;font-size:21px;line-height:1.1}
+.ev .acts{display:flex;gap:12px;margin-top:7px}
+.ev .acts button{font-size:12.5px;color:var(--mulberry);border-bottom:1px solid var(--blush-2)}
+.fl{display:inline-block;font-size:11px;font-weight:500;padding:2px 9px;border-radius:100px;margin:6px 5px 0 0;white-space:nowrap}
+.fl.peer{background:var(--teal-tint);color:var(--teal)}
+.fl.con{background:var(--blush);color:var(--mulberry)}
+.fl.pre{background:#EEF0F6;color:#3D4A6B}
+.fl.red{background:#FDF2F2;color:#9B1C1C}
+.fl.out{background:#FFF4E5;color:#7A4A00}
+.fl.sle{background:#F4EEF1;color:var(--muted)}
+
 /* ---------- empty + footer ---------- */
 .empty{text-align:center;padding:60px 20px 40px}
 .empty h2{font-family:'Newsreader',serif;font-weight:500;font-size:24px;margin-bottom:8px}
@@ -200,10 +276,24 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-si
   .item h3{font-size:17.5px}
   .sort{margin-left:0}
   .mapbtn{margin-left:0}
+  .em{min-width:640px}
+  .em th,.em td{padding:8px 5px}
+  .em tbody th{padding-left:10px;font-size:13px}
+  .mv-head h2{font-size:26px}
   .item .map{margin-left:-70px}   /* reclaim the date column on phones */
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
+}
+@media (max-width:640px){
+.ev,.ev tbody,.ev tr,.ev th,.ev td{display:block;width:auto!important}
+.ev{min-width:0}
+.ev thead{display:none}
+.ev tr{padding:16px 18px;border-bottom:1px solid var(--line)}
+.ev tbody th,.ev td{padding:0!important;border:0!important}
+.ev td{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;margin-top:10px}
+.ev td::before{content:attr(data-l);font-size:12px;color:var(--muted);padding-top:3px}
+.ev td .num{font-size:20px}
 }
 </style>
 </head>
@@ -241,6 +331,11 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-si
 
 <div class="sources" id="sources"></div>
 
+<nav class="tabs" id="tabs" aria-label="Views" hidden>
+  <button data-t="papers">Papers</button>
+  <button data-t="map">Evidence map</button>
+</nav>
+
 <div class="controls" id="controls" hidden>
   <div class="row1">
     <div class="seg" id="seg">
@@ -257,9 +352,12 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-si
   <div class="chips" id="chips"></div>
 </div>
 
-<div class="count" id="count"></div>
-<div class="list" id="list"></div>
-<button class="more" id="more" hidden>Show more</button>
+<div id="papersView">
+  <div class="count" id="count"></div>
+  <div class="list" id="list"></div>
+  <button class="more" id="more" hidden>Show more</button>
+</div>
+<section id="mapView" aria-label="Evidence map" hidden></section>
 
 <div class="empty" id="empty" hidden>
   <h2>Nothing on the radar yet</h2>
@@ -288,7 +386,9 @@ const DRUG=/\b(anifrolumab|saphnelo)\b/i;
 const DAY=864e5;
 
 let papers=[], meta={}, searching=false;
-let view={win:'1095',sort:'new',domain:'',newOnly:false,freeOnly:false,congress:false};
+let view={win:'1095',sort:'new',domain:'',newOnly:false,freeOnly:false,congress:false,
+          tab:'papers',drill:null,mapCongress:true,mapOutside:true};
+let drillN=60;
 let showN=40;
 let srcState={};
 
@@ -302,52 +402,142 @@ function textOf(html){
 }
 const ymd=(t,sep)=>{const d=new Date(t);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join(sep);};
 
-/* ---------- domains ----------
-   A title mention is enough. In the body, a domain must come up at least twice,
+/* ---------- topics ----------
+   A title mention is enough. In the body, a topic must come up at least twice,
    so one background sentence ("efficacy in cutaneous and musculoskeletal
-   domains") cannot mis-file a haematology paper. */
+   domains") cannot mis-file a haematology paper.
+   Text is compared without accents, so French records match too.
+   A term ending in * matches as a prefix (cutane* → cutané, cutanée, cutanés). */
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const DOMAINS=[
- ['Skin',['skin','cutaneous','clasi','rash','mucocutaneous','dermatolog','alopecia','discoid',
-   'morphea','lichen sclerosus','erythema','skin lesion','panniculitis','photosensitiv']],
- ['Haematological',['haematolog','hematolog','thrombocytopenia','thrombocytopaenia','platelet',
-   'anaemia','anemia','haemolytic','hemolytic','neutropenia','leukopenia','leucopenia','lymphopenia',
-   'pancytopenia','cytopenia','bicytopenia','haemoglobin','hemoglobin','coombs','bone marrow',
-   'aplasia','haemophagocytic','hemophagocytic','lymphohistiocytosis']],
- ['Renal',['nephritis','renal','kidney','proteinuria','glomerul','creatinine','egfr']],
- ['Joints',['arthritis','joint','swollen joint','tender joint','arthralgia','musculoskeletal']],
- ['Neuropsychiatric',['neuropsychiatric','cognitive','seizure','headache','fatigue','depression','neurolog']],
- ['Cardiopulmonary',['cardiac','cardiopulmonary','pericarditis','myocarditis','pulmonary','pleuritis','serositis','interstitial lung']],
- ['Safety',['adverse event','adverse reaction','safety','tolerability','herpes zoster','infection',
-   'malignan','discontinuation','infusion reaction','treatment-emergent']],
- ['Biomarker',['interferon gene signature','ifn signature','biomarker','predictor','responder',
+ ['Skin',['skin','cutaneous','cutane*','clasi','rash','mucocutaneous','dermatolog','alopeci*','discoid',
+   'cuir chevelu','morphea','morphee','lichen scl*','erythema','skin lesion','panniculitis','photosensitiv',
+   'chilblain','engelure*']],
+ ['Haematological',['haematolog','hematolog','thrombocytopeni*','thrombocytopaeni*','thrombopeni*','platelet*',
+   'plaquette*','anaemi*','anemi*','haemolyti*','hemolyti*','neutropeni*','leukopeni*','leucopeni*',
+   'lymphopeni*','cytopeni*','bicytopeni*','pancytopeni*','haemoglobin','hemoglobin','coombs',
+   'bone marrow','aplasia','haemophagocyti*','hemophagocyti*','lymphohistiocytosis']],
+ ['Renal',['nephrit*','renal','renale*','kidney','proteinuri*','glomerul','creatinine','egfr']],
+ ['Joints',['arthrit*','joint','joints','swollen joint','tender joint','arthralgi*','articulaire*','musculoskeletal']],
+ ['Neuropsychiatric',['neuropsychiatri*','cognitive','seizure','headache','fatigue','depression','neurolog']],
+ ['Cardiopulmonary',['cardiac','cardiopulmonary','pericardit*','myocardit*','pulmonary','pulmonaire*',
+   'pleurit*','serositis','interstitial lung']],
+ ['Safety',['adverse event','adverse events','adverse reaction','safety','tolerability','herpes zoster','zona',
+   'infection*','malignan*','discontinuation','infusion reaction','treatment-emergent','effets indesirables']],
+ ['Steroid sparing',['glucocorticoid*','corticosteroid*','prednison*','steroid*','corticotherapi*','corticoide*',
+   'steroid-sparing','glucocorticoid-sparing','gc','ocs']],
+ ['Disease activity',['sledai*','bicla','sri-4','sri4','lldas','doris','disease activity','activite de la maladie']],
+ ['Biomarker',['interferon gene signature','ifn signature','biomarker*','predictor*','responder*',
    'anti-dsdna','complement','transcriptom','gene expression']],
  ['Trials',['randomised','randomized','tulip','phase 3','phase iii','phase 2','phase ii',
    'placebo-controlled','double-blind','post hoc','open-label extension']],
  ['Real-world',['real-world','real world','registry','observational','routine care','clinical practice',
-   'retrospective','multicenter','multicentre']],
- ['Pregnancy',['pregnancy','pregnant','lactation','breastfeed','fetal','foetal']],
- ['Dosing',['subcutaneous','intravenous','pharmacokinetic','dose','regimen','exposure']]
+   'retrospective','multicenter','multicentre','multicentrique','vraie vie']],
+ ['Pregnancy',['pregnancy','pregnant','grossesse','lactation','breastfeed','fetal','foetal']],
+ ['Dosing',['pharmacokinetic*','dosing','dose-response','exposure-response','regimen*','subcutaneous anifrolumab',
+   'subcutaneous administration','subcutaneous formulation','self-administ*','autoinject*','prefilled','pre-filled']]
 ];
 const EXACT=new Set(['erythema','complement']);   // must not match "erythematosus"
 const reCache={};
 function re(t){
   if(!reCache[t]){
-    const e=t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-    const prefix=!EXACT.has(t)&&/[a-z]$/.test(t)&&t.length>6&&!t.includes(' ');
+    const star=t.endsWith('*');
+    const base=norm(star?t.slice(0,-1):t);
+    const e=base.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const prefix=star||(!EXACT.has(t)&&/[a-z]$/.test(base)&&base.length>6&&!base.includes(' '));
     reCache[t]=new RegExp('\\b'+e+(prefix?'':'\\b'),'i');
   }
   return reCache[t];
 }
+function clearCache(p){delete p._dom;delete p._des;delete p._n;delete p._ind;}
 function domainsOf(p){
   if(p._dom)return p._dom;
-  const title=p.title||'';
-  const body=(p.abstract||'')+' '+(p.pasted||'');
+  const title=norm(p.title);
+  const body=norm((p.abstract||'')+' '+(p.pasted||''));
   const need=p.pasted?3:2;
-  p._dom=DOMAINS.filter(([,terms])=>
-    terms.some(t=>re(t).test(title)) || terms.filter(t=>re(t).test(body)).length>=need
-  ).map(([n])=>n);
+  p._dom=DOMAINS.filter(([,terms])=>{
+    if(terms.some(t=>re(t).test(title)))return true;
+    const at=new Set();
+    terms.forEach(t=>{const m=re(t).exec(body);if(m)at.add(m.index);});
+    return at.size>=need;
+  }).map(([n])=>n);
   return p._dom;
 }
+
+/* ---------- study design ----------
+   Title first, because the opening of an abstract is often background about
+   other studies ("a pooled post hoc analysis of the TULIP trials showed...").
+   Then PubMed's own publication types, then the abstract. */
+const DESIGNS=[
+  ['meta','Meta-analysis',/meta[\s-]?analys|systematic review|revue systematique/],
+  ['posthoc','Post hoc analysis',/post[\s-]?hoc|pooled analys|secondary analys|exploratory analys|subgroup analys|analyse post/],
+  ['rct','Randomised trial',/randomi[sz]ed|randomise|placebo|double[\s-]blind|phase (?:2b?|3|ii|iib|iii)\b|\btulip[\s-]?(?:1|2|sc|lte)\b|\bmuse\b|\blavender\b/],
+  ['case','Case report or series',/case reports?\b|case series|\ba case of|\bcas clinique|\bpatient (?:with|presenting)|\bpatiente (?:avec|atteinte)|report of (?:a|one|two|three)\b|we (?:report|describe) (?:on )?(?:a|one|two|three|four|five|six|\d+) (?:patients?|cases?|women|men)|\bin a (?:woman|man|patient|girl|boy)\b|chez une patiente|chez un patient/],
+  ['rwe','Real-world cohort',/real[\s-]world|registry|observational|retrospective|retrospectiv|prospective cohort|\bcohort|cohorte|multicent|vraie vie|routine (?:care|practice)|claims/],
+  ['other','Review or other',/./]
+];
+const DESIGN_LABEL=Object.fromEntries(DESIGNS.map(d=>[d[0],d[1]]));
+const COL_ORDER=['rct','posthoc','meta','rwe','case','other'];
+const DESIGN_RANK=Object.fromEntries(COL_ORDER.map((k,i)=>[k,i]));
+function designOf(p){
+  if(p._des)return p._des;
+  const t=norm(p.title), b=norm(p.abstract||p.pasted||'');
+  const types=(p.ptypes||[]).concat(p.ptype?[p.ptype]:[]).map(norm);
+  let d='';
+  for(const [k,,rx] of DESIGNS.slice(0,5)){if(rx.test(t)){d=k;break;}}
+  if(!d&&/case rep/.test(norm(p.journal)))d='case';
+  if(!d){
+    if(types.some(x=>/meta-analysis|systematic review/.test(x)))d='meta';
+    else if(types.some(x=>/randomized controlled trial|clinical trial, phase/.test(x)))d='rct';
+    else if(types.some(x=>/case reports/.test(x)))d='case';
+    else if(types.some(x=>/observational study|multicenter study/.test(x)))d='rwe';
+  }
+  if(!d&&!types.some(x=>/^review$|editorial|comment/.test(x))){
+    for(const [k,,rx] of DESIGNS.slice(0,5)){if(rx.test(b)){d=k;break;}}
+  }
+  if(!d)d='other';
+  p._des=d;
+  return d;
+}
+
+/* ---------- patients reported ----------
+   The first sample size stated in the title, else in the abstract. A mind map's
+   extracted number wins when there is one. */
+function patientsOf(p){
+  if(p._n!==undefined)return p._n;
+  let n=null;
+  const mr=p.map&&p.map.record&&String(p.map.record.patients||'').match(/\d[\d,]*/);
+  if(mr)n=parseInt(mr[0].replace(/,/g,''),10);
+  if(n===null){
+    const W={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,
+      thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50};
+    const rx=/\b(\d{1,3}(?:,\d{3})+|\d{1,5}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty)\s+(?:consecutive\s+|adult\s+|female\s+|eligible\s+)?(?:patients|patientes|participants|subjects|adults|individuals|women|children|cases)\b|\bn\s*=\s*(\d{1,5})\b/i;
+    for(const src of [p.title,p.abstract]){
+      const m=norm(src).match(rx);
+      if(m){const v=m[1]||m[2];n=W[v]||parseInt(v.replace(/,/g,''),10);break;}
+    }
+  }
+  if(n===null&&designOf(p)==='case'&&/case report|\ba case of|\bin a (?:woman|man|patient)|chez une patiente|chez un patient/.test(norm(p.title)))n=1;
+  if(n!==null&&(n<1||n>200000))n=null;
+  p._n=n;
+  return n;
+}
+
+/* ---------- indication ----------
+   "outside" when the record names a condition other than SLE, or cutaneous lupus
+   without systemic disease. "sle" when it names SLE and nothing outside it. */
+const OUTSIDE=/non[\s-]?systemi|without (?:systemic|sle)|isolated cutaneous|morph(?:ea|oea|ee)\b|lichen scl|dermatomyosit|systemic sclerosis|scleroderm|sjogren|\bmyositis|sarcoidos|alopecia areata|vitiligo|hidradenit|lichen plan|chilblain lupus|engelure|mixed connective|sharp(?:'s)? syndrome|syndrome de sharp|interferonopath|aicardi|\bcopa syndrome|\bsavi\b|dermatomyosite/;
+const SLE=/systemic lupus|\bsle\b|lupus systemi|lupus erythemateux systemi|lupus erythematosus, systemic/;
+function indicationOf(p){
+  if(p._ind!==undefined)return p._ind;
+  const t=norm(p.title+' '+(p.abstract||'')+' '+(p.pasted||'')+' '+((p.map&&p.map.record&&p.map.record.population)||''));
+  p._ind=OUTSIDE.test(t)?'outside':SLE.test(t)?'sle':'';
+  return p._ind;
+}
+function sourceKind(p){
+  return p.kind==='abstract'?'Congress abstract':p.kind==='preprint'?'Preprint':'Peer-reviewed';
+}
+const UPDATE_LABEL={ErratumIn:'Correction published',RetractionIn:'Retracted',ExpressionOfConcernIn:'Expression of concern'};
 
 /* ---------- dates ---------- */
 const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
@@ -378,14 +568,14 @@ function load(){
   try{papers=JSON.parse(localStorage.getItem(K.papers)||'[]');}catch(e){papers=[];}
   try{meta=JSON.parse(localStorage.getItem(K.meta)||'{}');}catch(e){meta={};}
   try{Object.assign(view,JSON.parse(localStorage.getItem(K.view)||'{}'));}catch(e){}
-  papers.forEach(p=>{delete p._dom;if(!p.sources)p.sources=[];});
+  papers.forEach(p=>{clearCache(p);if(!p.sources)p.sources=[];});
   const k=localStorage.getItem(K.key);if(k)$('key').value=k;
   const m=localStorage.getItem(K.mail);if(m)$('mail').value=m;
 }
 function save(){
   try{
     localStorage.setItem(K.papers,JSON.stringify(papers.map(p=>{
-      const c={...p};delete c._dom;
+      const c={};for(const k in p)if(k[0]!=='_')c[k]=p[k];
       c.abstract=(c.abstract||'').slice(0,2600);
       return c;
     })));
@@ -431,7 +621,10 @@ function parsePubmed(xml){
     const types=[...a.querySelectorAll('PublicationType')].map(x=>x.textContent.trim());
     const ptype=['Randomized Controlled Trial','Meta-Analysis','Systematic Review','Case Reports',
       'Review','Letter','Editorial','Comment'].find(t=>types.includes(t))||'';
-    out.push({pmid,doi,pmcid,inpmc:pmcid?1:0,oa:pmcid?1:0,ptype,
+    const ptypes=types.filter(t=>/trial|meta-analysis|systematic review|case reports|observational|multicenter|review|letter|editorial|comment/i.test(t));
+    const updates=[...a.querySelectorAll('CommentsCorrections')]
+      .map(x=>x.getAttribute('RefType')).filter(t=>UPDATE_LABEL[t]);
+    out.push({pmid,doi,pmcid,inpmc:pmcid?1:0,oa:pmcid?1:0,ptype,ptypes,updates:[...new Set(updates)],
       title:g('ArticleTitle')||'[No title]',
       journal:g('Journal > ISOAbbreviation')||g('Journal > Title')||'',
       date,abstract:ab.join('\n\n'),src:'PubMed'});
@@ -472,6 +665,7 @@ function mapEpmc(x){
     freeUrl:open&&open.url?open.url:'',
     kind:isPre?'preprint':'',
     ptype:['Case Reports','Review','Letter'].find(t=>types.includes(t))||'',
+    ptypes:types.filter(t=>/trial|meta-analysis|systematic review|case report|observational|review|letter/i.test(t)),
     title:textOf(x.title)||'[No title]',
     journal:(x.journalInfo&&x.journalInfo.journal&&
       (x.journalInfo.journal.medlineAbbreviation||x.journalInfo.journal.title))||(isPre?(x.bookOrReportDetails&&x.bookOrReportDetails.publisher)||'Preprint':''),
@@ -602,8 +796,10 @@ function merge(recs,runTs){
     const ex=idx.get(fp(it))||(it.pmid&&idx.get('p:'+it.pmid))||(it.doi&&idx.get('d:'+it.doi.toLowerCase()));
     if(ex){
       if(!ex.sources.includes(it.src))ex.sources.push(it.src);
-      if((!ex.abstract||ex.abstract.length<60)&&it.abstract){ex.abstract=it.abstract;delete ex._dom;}
+      if((!ex.abstract||ex.abstract.length<60)&&it.abstract){ex.abstract=it.abstract;clearCache(ex);}
       ['pmid','doi','pmcid','freeUrl','url','ptype','acrId'].forEach(f=>{if(!ex[f]&&it[f])ex[f]=it[f];});
+      if(it.ptypes&&it.ptypes.length){ex.ptypes=[...new Set((ex.ptypes||[]).concat(it.ptypes))];clearCache(ex);}
+      if(it.updates&&it.updates.length)ex.updates=[...new Set((ex.updates||[]).concat(it.updates))];
       if((!ex.journal)&&it.journal)ex.journal=it.journal;
       if(it.oa)ex.oa=1;
       if(it.inpmc)ex.inpmc=1;
@@ -835,7 +1031,7 @@ function mapHTML(m){
     (m.outcome?'<div class="outcome"><span>Outcome</span>'+esc(m.outcome)+'</div>':'')+
     '<div class="branches">'+br+'</div>'+
     '<div class="mnote">AI-generated. Check it against the paper before citing.</div>'+
-    '<div class="macts"><button class="mact" data-a="open">Open in new tab</button>'+
+    '<div class="macts"><button class="mact" data-a="open">Open record</button>'+
     '<button class="mact" data-a="redo">Redo</button><button class="mact" data-a="drop">Remove</button></div></div>';
 }
 
@@ -843,9 +1039,10 @@ function itemHTML(p){
   const i=papers.indexOf(p), k=dkey(p);
   const y=Math.floor(k/10000), m=Math.floor(k/100)%100;
   const when=k?'<span class="m">'+(m?MNAME[m]:'')+'</span><span class="y">'+y+'</span>':'<span class="nd">No date</span>';
-  const kind=p.kind==='abstract'?'ACR abstract':p.kind==='preprint'?'Preprint':
-    ({'Case Reports':'Case report','Randomized Controlled Trial':'Randomised trial','Meta-Analysis':'Meta-analysis',
-      'Systematic Review':'Systematic review','Review':'Review','Letter':'Letter','Editorial':'Editorial','Comment':'Comment'}[p.ptype]||'');
+  const src=p.kind==='abstract'?'ACR abstract':p.kind==='preprint'?'Preprint':
+    ({'Letter':'Letter','Editorial':'Editorial','Comment':'Comment','Review':'Review'}[p.ptype]||'');
+  const des=designOf(p);
+  const kind=[src,des==='other'?'':DESIGN_LABEL[des]].filter(Boolean).join(', ');
   const freeLink=p.pmcid?'https://www.ncbi.nlm.nih.gov/pmc/articles/'+p.pmcid+'/':(p.freeUrl||linkOf(p));
   const acc=fetchable(p)?'<a class="acc full" href="'+freeLink+'" target="_blank" rel="noopener">Free full text</a>'
     :p.kind==='abstract'?'<a class="acc pub" href="'+esc(linkOf(p))+'" target="_blank" rel="noopener">Free on ACR</a>'
@@ -860,7 +1057,7 @@ function itemHTML(p){
       (p.journal?'<span class="jr">'+esc(p.journal)+'</span>':'')+
       (p.pmid?'<span>PMID '+esc(p.pmid)+'</span>':'')+'</div>'+
     '<h3><a href="'+esc(linkOf(p))+'" target="_blank" rel="noopener">'+esc(p.title)+'</a></h3>'+
-    '<div class="tags">'+acc+domainsOf(p).map(d=>'<span class="dom">'+esc(d)+'</span>').join('')+
+    '<div class="tags">'+acc+flagsHTML(p,true)+domainsOf(p).map(d=>'<span class="dom">'+esc(d)+'</span>').join('')+
       (p.map?'':'<button class="mapbtn" data-a="map"'+(hasText?'':' data-paste="1"')+'>'+label+'</button>')+'</div>'+
     (p.map?mapHTML(p.map):'')+
     '</div></article>';
@@ -877,10 +1074,185 @@ function renderList(){
   if(list.length>showN)$('more').textContent='Show '+Math.min(40,list.length-showN)+' more of '+(list.length-showN);
 }
 
-function render(){renderHero();renderSources();renderRadar();renderControls();renderList();}
+/* =====================================================================
+   EVIDENCE MAP
+   ===================================================================== */
+const MAP_TOPICS=DOMAINS.map(d=>d[0]).filter(n=>n!=='Trials'&&n!=='Real-world');
+const COLS=COL_ORDER;
+const PLURAL={meta:['meta-analysis','meta-analyses'],posthoc:['post hoc analysis','post hoc analyses'],
+  rct:['randomised trial','randomised trials'],rwe:['real-world cohort','real-world cohorts'],
+  case:['case report or series','case reports or series'],other:['review or other record','reviews or other records']};
+const plural=(k,n)=>n+' '+PLURAL[k][n===1?0:1];
+const listJoin=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+
+function flagsHTML(p,compact){
+  let h='';
+  if(!compact)h+='<span class="fl '+(p.kind==='abstract'?'con':p.kind==='preprint'?'pre':'peer')+'">'+sourceKind(p)+'</span>';
+  (p.updates||[]).forEach(u=>{h+='<span class="fl red">'+UPDATE_LABEL[u]+'</span>';});
+  const ind=indicationOf(p);
+  if(ind==='outside')h+='<span class="fl out">Outside approved use</span>';
+  else if(ind==='sle'&&!compact)h+='<span class="fl sle">Approved indication</span>';
+  return h;
+}
+function mapSet(){
+  return papers.filter(p=>inWindow(p)&&(view.mapCongress||p.kind!=='abstract')&&(view.mapOutside||indicationOf(p)!=='outside'));
+}
+function levels(max){
+  if(max<=7)return [1,3,6];
+  const a=Math.max(1,Math.round(max*.12)),b=Math.max(a+1,Math.round(max*.33)),c=Math.max(b+1,Math.round(max*.66));
+  return [a,b,c];
+}
+const shade=(n,L)=>!n?'h0':n<=L[0]?'h1':n<=L[1]?'h2':n<=L[2]?'h3':'h4';
+const range=(a,b)=>a===b?String(a):a+'–'+b;
+
+function renderMap(){
+  const box=$('mapView');
+  if(view.drill){box.innerHTML=drillHTML();return;}
+  const set=mapSet();
+  const grid={},rowTot={},colTot={};
+  MAP_TOPICS.forEach(t=>{grid[t]={};COLS.forEach(c=>grid[t][c]=0);rowTot[t]=0;});
+  COLS.forEach(c=>colTot[c]=0);
+  set.forEach(p=>{
+    const d=designOf(p);colTot[d]++;
+    domainsOf(p).forEach(t=>{if(grid[t]){grid[t][d]++;rowTot[t]++;}});
+  });
+  let max=0;MAP_TOPICS.forEach(t=>COLS.forEach(c=>{if(grid[t][c]>max)max=grid[t][c];}));
+  const L=levels(max);
+
+  let rows='';
+  MAP_TOPICS.forEach(t=>{
+    rows+='<tr><th scope="row"><button class="rowbtn" data-act="topic" data-t="'+esc(t)+'">'+esc(t)+'</button></th>';
+    COLS.forEach(c=>{
+      const n=grid[t][c];
+      rows+='<td>'+(n?'<button class="cell '+shade(n,L)+'" data-act="cell" data-t="'+esc(t)+'" data-d="'+c+
+        '" aria-label="'+esc(t)+', '+esc(DESIGN_LABEL[c])+': '+n+'">'+n+'</button>':'<span class="cell h0">–</span>')+'</td>';
+    });
+    rows+='<td class="tot">'+rowTot[t]+'</td></tr>';
+  });
+  const head='<tr><th scope="col" style="width:20%;text-align:left;padding-left:14px">Topic</th>'+
+    COLS.map(c=>'<th scope="col" style="width:11%">'+esc(DESIGN_LABEL[c])+'</th>').join('')+
+    '<th scope="col" style="width:14%">Records</th></tr>';
+  const foot='<tr><th scope="row">All records</th>'+COLS.map(c=>'<td>'+colTot[c]+'</td>').join('')+
+    '<td class="tot">'+set.length+'</td></tr>';
+  const legend=[['h1',range(1,L[0])],['h2',range(L[0]+1,L[1])],['h3',range(L[1]+1,L[2])],['h4',(L[2]+1)+' or more']]
+    .map(([c,t])=>'<span><i class="'+c+'"></i>'+t+(t==='1'?' record':'')+'</span>').join('');
+
+  // insights
+  const winAll=papers.filter(p=>inWindow(p)&&(view.mapCongress||p.kind!=='abstract'));
+  let ins='';
+  const ranked=MAP_TOPICS.filter(t=>rowTot[t]).sort((a,b)=>rowTot[b]-rowTot[a]);
+  if(ranked.length){
+    const t=ranked[0],n=rowTot[t],soft=grid[t].rwe+grid[t].case,hard=grid[t].rct+grid[t].posthoc+grid[t].meta;
+    ins+='<div class="ins"><div class="big">'+n+' of '+set.length+'</div><p>'+esc(t)+' has the deepest evidence base. '+
+      (soft>=n/2?soft+' of its records are real-world cohorts or case reports.':
+       hard+' of its records come from randomised trials, post hoc analyses or meta-analyses.')+'</p>'+
+      '<button data-act="topic" data-t="'+esc(t)+'">See the '+esc(t.toLowerCase())+' papers</button></div>';
+  }
+  const hn=rowTot['Haematological']||0;
+  const parts=COLS.filter(c=>grid['Haematological'][c]).map(c=>plural(c,grid['Haematological'][c]));
+  ins+='<div class="ins"><div class="big">'+hn+'</div><p>'+(hn?'Haematological rests on '+(hn===1?'one record':hn+' records')+': '+listJoin(parts)+'.':
+    'No haematological records in this period.')+'</p>'+
+    (hn?'<button data-act="topic" data-t="Haematological">See the haematological papers</button>':'')+'</div>';
+  const nOut=winAll.filter(p=>indicationOf(p)==='outside').length;
+  if(nOut)ins+='<div class="ins"><div class="big">'+nOut+'</div><p>'+(nOut===1?'record describes':'records describe')+
+    ' use outside the approved SLE indication'+(view.mapOutside?'.':', hidden from the map.')+'</p>'+
+    '<button data-act="flag" data-f="outside">See them</button></div>';
+  const nUpd=winAll.filter(p=>(p.updates||[]).length).length;
+  if(nUpd)ins+='<div class="ins"><div class="big">'+nUpd+'</div><p>'+(nUpd===1?'record has':'records have')+
+    ' a published correction, retraction or expression of concern.</p>'+
+    '<button data-act="flag" data-f="updates">See them</button></div>';
+
+  box.innerHTML=
+    '<div class="mv-head"><h2>Where the evidence is deep, and where it is thin</h2>'+
+    '<p>Every record in the chosen period, counted by topic and by study design. Select a number to see the papers behind it.</p></div>'+
+    '<div class="mv-toggles">'+
+      '<label class="tg"><input type="checkbox" id="mapCon"'+(view.mapCongress?' checked':'')+'> Include congress abstracts</label>'+
+      '<label class="tg"><input type="checkbox" id="mapOut"'+(view.mapOutside?' checked':'')+'> Include outside approved use</label></div>'+
+    '<div class="mv-body"><div class="mv-main">'+
+      '<div class="scroll"><table class="em"><thead>'+head+'</thead><tbody>'+rows+'</tbody><tfoot>'+foot+'</tfoot></table></div>'+
+      '<div class="legend">'+legend+'</div>'+
+      '<div class="defs"><b>Randomised trial</b> includes phase 2 and 3 studies. <b>Post hoc analysis</b> is a later analysis of trial data. '+
+      '<b>Real-world cohort</b> covers registries and observational studies, congress abstracts included. '+
+      '<b>Review or other</b> covers reviews, commentaries and laboratory work. A record can cover several topics, so topic rows add up to more than the last row; '+
+      'records with no topic appear only in the last row. Topic, design and indication are assigned automatically from each title and abstract, so check the paper before relying on a count.</div>'+
+    '</div><aside class="mv-side"><h3>What the map shows</h3>'+ins+'</aside></div>';
+}
+
+function findingOf(p){
+  if(p.map&&p.map.outcome)return {t:p.map.outcome,s:'From the mind map'};
+  const a=(p.abstract||'').replace(/\s+/g,' ').trim();
+  if(!a)return {t:'',s:''};
+  let m=a.match(/(?:conclusions?|interpretation)\s*:\s*(.+)$/i),txt=m?m[1]:'';
+  if(!txt){m=a.match(/results?\s*:\s*(.+?)(?:\s(?:conclusions?|discussion)\s*:|$)/i);txt=m?m[1]:'';}
+  const split=x=>x.split(/(?<=[.!?])\s+(?=[A-Z0-9(])/).filter(Boolean);
+  if(!txt){const ss=split(a);txt=ss[ss.length-1];}
+  const ss=split(txt);
+  let out=ss[0];if(ss[1]&&(out+' '+ss[1]).length<250)out+=' '+ss[1];
+  if(out.length>290)out=out.slice(0,287).replace(/\s\S*$/,'')+'…';
+  return {t:out.trim(),s:'From the abstract'};
+}
+
+function drillSet(){
+  const d=view.drill;
+  let set=d.f?papers.filter(p=>inWindow(p)&&(view.mapCongress||p.kind!=='abstract')):mapSet();
+  if(d.t)set=set.filter(p=>domainsOf(p).includes(d.t));
+  if(d.d)set=set.filter(p=>designOf(p)===d.d);
+  if(d.f==='outside')set=set.filter(p=>indicationOf(p)==='outside');
+  if(d.f==='updates')set=set.filter(p=>(p.updates||[]).length);
+  return set.sort((a,b)=>DESIGN_RANK[designOf(a)]-DESIGN_RANK[designOf(b)]||dkey(b)-dkey(a));
+}
+function drillHTML(){
+  const d=view.drill,set=drillSet();
+  const title=d.f==='outside'?'Outside approved use':d.f==='updates'?'Corrections and retractions':(d.t||'All topics');
+  const sub=d.d?DESIGN_LABEL[d.d]:'';
+  const withN=set.map(patientsOf).filter(n=>n!==null);
+  const total=withN.reduce((a,b)=>a+b,0),largest=withN.length?Math.max(...withN):0;
+  const designsHere=COLS.filter(c=>set.some(p=>designOf(p)===c)).map(c=>plural(c,set.filter(p=>designOf(p)===c).length));
+  const rows=set.slice(0,drillN).map(p=>{
+    const i=papers.indexOf(p),n=patientsOf(p),f=findingOf(p);
+    return '<tr><th scope="row" style="font-weight:400">'+
+      '<div class="pt"><a href="'+esc(linkOf(p))+'" target="_blank" rel="noopener">'+esc(p.title)+'</a></div>'+
+      '<div class="sub">'+[p.journal?'<i>'+esc(p.journal)+'</i>':'',esc(fmtDate(p))].filter(Boolean).join(', ')+'</div>'+
+      '<div>'+flagsHTML(p,false)+'</div>'+
+      '<div class="acts"><button data-act="list" data-i="'+i+'">Show in papers</button>'+
+      (p.map?'<button data-act="record" data-i="'+i+'">Open record</button>':'')+'</div></th>'+
+      '<td data-l="Design"><div>'+esc(DESIGN_LABEL[designOf(p)])+'</div></td>'+
+      '<td data-l="Patients"><div>'+(n!==null?'<div class="num">'+n.toLocaleString('en-GB')+'</div>':'<div class="sub">Not stated</div>')+'</div></td>'+
+      '<td data-l="What it found"><div>'+(f.t?esc(f.t)+'<div class="sub">'+f.s+'</div>':'<div class="sub">No abstract available</div>')+'</div></td></tr>';
+  }).join('');
+  return '<button class="back" data-act="back">Evidence map</button>'+
+    '<div class="mv-head" style="margin-top:12px"><h2>'+esc(title)+(sub?'<span style="color:var(--muted)">, '+esc(sub.toLowerCase())+'</span>':'')+'</h2>'+
+    (designsHere.length?'<p>'+esc(listJoin(designsHere))+'.</p>':'')+'</div>'+
+    '<div class="stats">'+
+      '<div class="stat"><b>'+set.length+'</b><span>'+(set.length===1?'record':'records')+'</span></div>'+
+      '<div class="stat"><b>'+total.toLocaleString('en-GB')+'</b><span>patients across the '+withN.length+' '+(withN.length===1?'record that reports':'records that report')+' a number</span></div>'+
+      '<div class="stat"><b>'+largest.toLocaleString('en-GB')+'</b><span>patients in the largest</span></div></div>'+
+    (set.length?'<div class="scroll"><table class="ev"><thead><tr>'+
+      '<th scope="col" style="width:38%">Paper</th><th scope="col" style="width:13%">Design</th>'+
+      '<th scope="col" style="width:10%">Patients</th><th scope="col" style="width:39%">What it found</th></tr></thead>'+
+      '<tbody>'+rows+'</tbody></table></div>':'<p class="defs" style="margin-top:20px">Nothing matches in this period.</p>')+
+    (set.length>drillN?'<button class="more" data-act="more">Show '+Math.min(60,set.length-drillN)+' more of '+(set.length-drillN)+'</button>':'')+
+    '<div class="defs" style="margin-top:12px"><b>Peer-reviewed</b> means published in a journal. <b>Congress abstract</b> means presented at a meeting and not peer-reviewed. '+
+    '<b>Correction published</b> means the journal issued an erratum; read it alongside the paper. <b>Approved indication</b> means the record concerns SLE; '+
+    '<b>Outside approved use</b> means it concerns another condition or cutaneous lupus without SLE. Patient numbers are the first sample size stated in the title or abstract.</div>';
+}
+function fmtDate(p){const k=dkey(p);if(!k)return '';const y=Math.floor(k/10000),m=Math.floor(k/100)%100;return (m?MNAME[m]+' ':'')+y;}
+
+function renderTabs(){
+  $('tabs').hidden=!papers.length;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===view.tab));
+  const map=view.tab==='map';
+  $('papersView').hidden=map;$('mapView').hidden=!map;
+  $('chips').hidden=map;$('sort').hidden=map;
+}
+function render(){
+  renderHero();renderSources();renderRadar();renderTabs();renderControls();
+  if(view.tab==='map')renderMap();else renderList();
+}
 
 function jumpTo(i){
   const p=papers[i]; if(!p)return;
+  view.tab='papers';view.drill=null;
   let list=shown();
   if(!list.includes(p)){view.domain='';view.newOnly=false;view.freeOnly=false;view.congress=false;list=shown();}
   if(!list.includes(p)){view.win='all';list=shown();}
@@ -964,11 +1336,19 @@ RULES
 - If the record describes a treatment sequence (therapies before and after anifrolumab, interruption, rechallenge), include a branch labelled "Treatment timeline" listing it in order.
 - ${deep?'You have the full text. Include concrete numbers, doses, timepoints and outcome measures where the paper states them.':'You have the abstract only. Stay at the level it reports and do not infer detail it omits.'}
 - No dosing advice, no guidance on individual patient management.
+- Write everything in English, even when the source is in another language.
+- Use "" for any field the text does not state. Never guess.
 
 Return ONLY valid JSON:
 {"centre":"4-7 word core subject",
  "outcome":"one sentence: what actually happened or what the paper found, with the key number if given",
- "branches":[{"label":"2-3 words","points":["short phrase","short phrase"]}]}
+ "branches":[{"label":"2-3 words","points":["short phrase","short phrase"]}],
+ "record":{"design":"e.g. Retrospective multicentre cohort","patients":"number of patients, digits only","population":"who was studied",
+   "prior_treatment":"treatments before anifrolumab","outcome_measure":"main measure, e.g. CLASI-A, SLEDAI-2K","follow_up":"length of follow-up",
+   "limitations":"limitations the authors state"},
+ "timeline":[{"when":"Start / Week 7 / Month 6","headline":"2-4 words or a score, e.g. CLASI-A 26","detail":"one short sentence","on_drug":true}]}
+
+"timeline" is only for a record that follows anifrolumab treatment over time (start, response, interruption, flare, restart), in order, at most 6 steps; "on_drug" says whether anifrolumab was being given at that step. Otherwise return [].
 
 "outcome" states the result plainly and neutrally. If the paper reports no clear result, or is a review or commentary, say that instead.
 Give ${deep?'4 to 6':'3 to 5'} branches, each with ${deep?'2 to 4':'1 to 3'} points, every point under ${deep?'18':'14'} words.
@@ -976,7 +1356,7 @@ Give ${deep?'4 to 6':'3 to 5'} branches, each with ${deep?'2 to 4':'1 to 3'} poi
 TITLE: ${p.title}
 SOURCE: ${p.journal||''} (${p.date||'no date'})${p.kind==='abstract'?' — congress abstract':''}
 ${deep?'FULL TEXT':'ABSTRACT'}: ${body}`;
-    const cfg={temperature:.1,maxOutputTokens:deep?4000:2500,responseMimeType:'application/json'};
+    const cfg={temperature:.1,maxOutputTokens:deep?5200:3400,responseMimeType:'application/json'};
     const call=c=>fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+encodeURIComponent(key),
       {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:c})});
     // Gemini 2.5 "thinks" by default and that comes out of the output budget; switch it off.
@@ -1009,7 +1389,7 @@ ${deep?'FULL TEXT':'ABSTRACT'}: ${body}`;
     let map; try{map=JSON.parse(clean.slice(a,b+1));}catch(e){throw new Error('Gemini\'s answer was cut off. Try again.');}
     if(!map.branches||!map.branches.length)throw new Error('Gemini returned an empty map.');
     map.deep=deep;
-    p.map=map;save();render();
+    p.map=map;clearCache(p);save();render();
   }catch(e){
     btn.disabled=false;
     btn.textContent=fetchable(p)?'Map full text':(p.abstract&&p.abstract.length>60)||p.pasted?'Map abstract':'Paste text to map';
@@ -1032,38 +1412,62 @@ function showPaste(card,i){
   box.querySelector('.pgo').onclick=()=>{
     const v=ta.value.trim();
     if(v.length<80){ta.style.borderColor='#C0392B';return;}
-    papers[i].pasted=v.slice(0,26000);delete papers[i]._dom;save();box.remove();
+    papers[i].pasted=v.slice(0,26000);clearCache(papers[i]);save();box.remove();
     const b=card.querySelector('.mapbtn');if(b)makeMap(i,b);
   };
 }
 
 function openMap(i){
   const p=papers[i],m=p.map; if(!m)return;
-  const br=(m.branches||[]).map((b,n)=>'<div class="b" style="--c:'+BC[n%BC.length]+'"><h3>'+esc(b.label)+'</h3><ul>'+
+  const r=m.record||{},tl=Array.isArray(m.timeline)?m.timeline:[];
+  const n=patientsOf(p);
+  const flags=[sourceKind(p)].concat((p.updates||[]).map(u=>UPDATE_LABEL[u]))
+    .concat(indicationOf(p)==='outside'?['Outside approved use']:indicationOf(p)==='sle'?['Approved indication']:[])
+    .concat([DESIGN_LABEL[designOf(p)]]).concat(domainsOf(p).filter(d=>MAP_TOPICS.includes(d)));
+  const fcls=f=>/Correction|Retract|concern/.test(f)?'red':f==='Outside approved use'?'out':f==='Peer-reviewed'?'peer':f==='Congress abstract'?'con':'';
+  const rows=[['Design',r.design||DESIGN_LABEL[designOf(p)]],['Patients',r.patients||(n!==null?String(n):'')],['Population',r.population],
+    ['Prior treatment',r.prior_treatment],['Outcome measure',r.outcome_measure],['Follow-up',r.follow_up],['Limitations',r.limitations]]
+    .filter(x=>x[1]&&String(x[1]).trim());
+  const steps=tl.slice(0,6).map(t=>'<div class="st'+(t.on_drug===false?' off':'')+'"><div class="w">'+esc(t.when)+'</div>'+
+    '<div class="hd">'+esc(t.headline)+'</div><p>'+esc(t.detail)+'</p></div>').join('');
+  const br=(m.branches||[]).filter(b=>!/timeline/i.test(b.label||'')||!tl.length).map((b,k)=>
+    '<div class="b" style="--c:'+BC[k%BC.length]+'"><h3>'+esc(b.label)+'</h3><ul>'+
     (b.points||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
   const html='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
 '<title>'+esc(p.title.slice(0,80))+'</title>'+
 '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">'+
-'<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Instrument Sans",sans-serif;background:#FCF9FB;color:#2A0F22;padding:36px 20px 60px;line-height:1.5}'+
-'.w{max-width:900px;margin:0 auto}.src{font-size:13px;color:#9C8A95;margin-bottom:8px}.src i{color:#6E5A67}'+
-'h1{font-family:Newsreader,Georgia,serif;font-size:28px;font-weight:500;line-height:1.3}h1 a{color:inherit;text-decoration:none}'+
-'.c{display:inline-block;background:#2A0F22;color:#fff;font-weight:600;font-size:15px;padding:10px 20px;border-radius:100px;margin-top:22px}'+
-'.k{font-size:12.5px;color:'+(m.deep?'#2E6E73':'#9C8A95')+';margin-left:10px}'+
-'.o{margin:18px 0 24px;padding:18px 20px;background:#F7EAF1;border-radius:14px;font-family:Newsreader,serif;font-size:19px;line-height:1.55}'+
-'.o span{display:block;font-family:"Instrument Sans";font-size:12.5px;font-weight:600;color:#830051;margin-bottom:5px}'+
-'.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}'+
-'.b{background:#fff;border:1px solid #EADDE5;border-top:3px solid var(--c);border-radius:14px;padding:16px 18px}'+
-'.b h3{font-size:14px;font-weight:600;color:var(--c);margin-bottom:9px}.b ul{list-style:none}'+
-'.b li{font-family:Newsreader,serif;font-size:16px;line-height:1.55;color:#40303A;padding-left:15px;position:relative;margin-bottom:6px}'+
+'<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Instrument Sans",sans-serif;background:#FCF9FB;color:#2A0F22;line-height:1.5}'+
+'.top{background:#2A0F22;color:#fff;padding:14px 24px;font-family:Newsreader,serif;font-size:21px}'+
+'.w{max-width:1080px;margin:0 auto;padding:30px 24px 60px}.src{font-size:13.5px;color:#6E5A67}'+
+'h1{font-family:Newsreader,Georgia,serif;font-size:32px;font-weight:500;line-height:1.22;margin-top:8px;max-width:36ch}h1 a{color:inherit;text-decoration:none}'+
+'.fls{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.fl{font-size:12px;font-weight:500;padding:3px 10px;border-radius:100px;background:#F4EEF1;color:#6E5A67}'+
+'.fl.peer{background:#E5F0F0;color:#2E6E73}.fl.con{background:#F7EAF1;color:#830051}.fl.red{background:#FDF2F2;color:#9B1C1C}.fl.out{background:#FFF4E5;color:#7A4A00}'+
+'.o{margin-top:24px;padding:18px 22px;background:#F7EAF1;border-radius:14px;max-width:880px}.o span{display:block;font-size:12.5px;font-weight:600;color:#830051}'+
+'.o p{font-family:Newsreader,serif;font-size:20px;line-height:1.5;margin-top:4px}'+
+'h2{font-family:Newsreader,serif;font-weight:500;font-size:24px;margin-top:34px}'+
+'.tl{display:flex;flex-wrap:wrap;margin-top:16px}.st{flex:1 1 170px;min-width:0;border-top:3px solid #830051;padding:13px 16px 6px 0}'+
+'.st.off{border-top:3px dashed #C97AA3}.st .w{font-size:12.5px;font-weight:600;color:#830051;padding:0;max-width:none;margin:0}.st.off .w{color:#6E5A67}'+
+'.st .hd{font-family:Newsreader,serif;font-size:24px;line-height:1.2;margin-top:3px}.st p{font-size:14px;color:#40303A;margin-top:5px}'+
+'.key{font-size:12.5px;color:#6E5A67;margin-top:8px}'+
+'dl{margin-top:8px}.r{display:flex;flex-wrap:wrap;gap:4px 18px;padding:11px 0;border-bottom:1px solid #EADDE5}.r:last-child{border-bottom:none}'+
+'dt{flex:0 0 150px;font-size:13px;color:#6E5A67}dd{flex:1 1 300px}'+
+'.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:16px}'+
+'.b{background:#fff;border:1px solid #EADDE5;border-top:3px solid var(--c);border-radius:14px;padding:15px 17px}'+
+'.b h3{font-size:14px;font-weight:600;color:var(--c);margin-bottom:8px}.b ul{list-style:none}'+
+'.b li{font-family:Newsreader,serif;font-size:16px;line-height:1.55;color:#40303A;padding-left:15px;position:relative;margin-bottom:5px}'+
 '.b li:before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--c);opacity:.4}'+
-'.f{margin-top:28px;padding-top:16px;border-top:1px solid #EADDE5;font-size:12px;color:#9C8A95;line-height:1.6}'+
-'@media print{body{background:#fff;padding:0}.b{break-inside:avoid}}</style></head><body><div class="w">'+
-'<div class="src"><i>'+esc(p.journal||'')+'</i> '+esc(p.date||'')+(p.pmid?' &nbsp; PMID '+esc(p.pmid):'')+'</div>'+
+'.f{margin-top:32px;padding-top:16px;border-top:1px solid #EADDE5;font-size:12px;color:#9C8A95;line-height:1.6}'+
+'@media print{.top{display:none}body{background:#fff}.b,.st{break-inside:avoid}}</style></head><body>'+
+'<div class="top">Anifrolumab Radar</div><div class="w">'+
+'<div class="src">'+[p.journal?'<i>'+esc(p.journal)+'</i>':'',esc(fmtDate(p)),p.pmid?'PMID '+esc(p.pmid):''].filter(Boolean).join(' &nbsp; ')+'</div>'+
 '<h1><a href="'+esc(linkOf(p))+'" target="_blank" rel="noopener">'+esc(p.title)+'</a></h1>'+
-'<div><span class="c">'+esc(m.centre||'Summary')+'</span><span class="k">'+(m.deep?'Read from the full text':'Read from the abstract')+'</span></div>'+
-(m.outcome?'<div class="o"><span>Outcome</span>'+esc(m.outcome)+'</div>':'')+'<div class="g">'+br+'</div>'+
+'<div class="fls">'+flags.map(f=>'<span class="fl '+fcls(f)+'">'+esc(f)+'</span>').join('')+'</div>'+
+(m.outcome?'<div class="o"><span>Outcome</span><p>'+esc(m.outcome)+'</p></div>':'')+
+(steps?'<h2>Treatment timeline</h2><div class="tl">'+steps+'</div><div class="key">Solid line: on anifrolumab. Dashed line: anifrolumab paused or stopped.</div>':'')+
+(rows.length?'<h2>Structured record</h2><dl>'+rows.map(x=>'<div class="r"><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>').join('')+'</dl>':'')+
+'<h2>Mind map: '+esc(m.centre||'')+'</h2><div class="g">'+br+'</div>'+
 '<div class="f">Internal current-awareness only. Not a pharmacovigilance system: report any adverse event through the standard AZ safety reporting channel. '+
-'AI-generated; check it against the paper before citing.</div></div></body></html>';
+'AI-generated '+(m.deep?'from the full text':'from the abstract')+'; check it against the paper before citing.</div></div></body></html>';
   const url=URL.createObjectURL(new Blob([html],{type:'text/html'}));
   if(!window.open(url,'_blank'))setProgress('Your browser blocked the new tab. Allow pop-ups for this page.');
   setTimeout(()=>URL.revokeObjectURL(url),60000);
@@ -1091,7 +1495,7 @@ $('more').onclick=()=>{showN+=40;renderList();};
 $('radar').onclick=e=>{
   const t=e.target;
   if(t.classList.contains('dot'))jumpTo(parseInt(t.dataset.i,10));
-  if(t.classList.contains('slab')){view.domain=view.domain===t.dataset.d?'':t.dataset.d;showN=40;saveView();render();}
+  if(t.classList.contains('slab')){view.tab='papers';view.drill=null;view.domain=view.domain===t.dataset.d?'':t.dataset.d;showN=40;saveView();render();}
 };
 $('list').onclick=e=>{
   const b=e.target.closest('button');if(!b||!b.dataset.a)return;   // paste-box buttons handle themselves
@@ -1100,12 +1504,32 @@ $('list').onclick=e=>{
   const a=b.dataset.a;
   if(a==='map'){if(b.dataset.paste){showPaste(card,i);return;}makeMap(i,b);}
   if(a==='open')openMap(i);
-  if(a==='drop'){delete p.map;save();render();}
+  if(a==='drop'){delete p.map;clearCache(p);save();render();}
   if(a==='redo'){
-    delete p.map;save();render();
+    delete p.map;clearCache(p);save();render();
     const nb=document.querySelector('#p'+i+' .mapbtn');
     if(nb)makeMap(i,nb);
   }
+};
+
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;view.tab=b.dataset.t;view.drill=null;saveView();render();};
+$('mapView').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const a=b.dataset.act;
+  if(a==='cell'||a==='topic'){view.drill={t:b.dataset.t,d:b.dataset.d||''};drillN=60;}
+  else if(a==='flag'){view.drill={t:'',d:'',f:b.dataset.f};drillN=60;}
+  else if(a==='back')view.drill=null;
+  else if(a==='more'){drillN+=60;}
+  else if(a==='list'){jumpTo(parseInt(b.dataset.i,10));return;}
+  else if(a==='record'){openMap(parseInt(b.dataset.i,10));return;}
+  else return;
+  saveView();renderMap();
+  if(a!=='more')$('tabs').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('mapView').onchange=e=>{
+  if(e.target.id==='mapCon')view.mapCongress=e.target.checked;
+  if(e.target.id==='mapOut')view.mapOutside=e.target.checked;
+  saveView();renderMap();
 };
 
 load();
