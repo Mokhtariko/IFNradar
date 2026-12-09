@@ -1,378 +1,364 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anifrolumab Radar</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --plum:#2A0F22;        /* ink and hero ground */
-  --plum-2:#3A1530;
-  --mulberry:#830051;    /* the one accent */
-  --orchid:#B5487F;
-  --blush:#F7EAF1;
-  --blush-2:#EFD9E5;
-  --paper:#FCF9FB;
-  --line:#EADDE5;
-  --muted:#6E5A67;
-  --faint:#9C8A95;
-  --teal:#2E6E73;        /* reserved for "you can read this in full" */
-  --teal-tint:#E5F0F0;
+ --bg:#f2f5f7;--surface:#fff;--sub:#f8fafb;--line:#e2e8ec;--line2:#edf1f4;--line3:#cbd4db;
+ --tx:#14202b;--tx2:#4a5865;--tx3:#7f8d99;--navy:#0b2239;
+ --tl:#0e7c7b;--tl7:#0a5f5f;--tl5:#1f9a98;--tl3:#9fd6d3;--tl2:#cdebe9;--tl1:#e8f5f4;--tl0:#f4fafa;
+ --red:#b42318;--red1:#fdf0ef;--slate:#475467;--slate1:#f1f3f6;--ok:#12805c;
+ --r:10px;--sh:0 1px 2px rgba(20,32,43,.04),0 2px 8px rgba(20,32,43,.05);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--plum);font-family:'Instrument Sans',system-ui,sans-serif;
-  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
-button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
-input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif;font-feature-settings:"tnum";-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:disabled{cursor:default;opacity:.6}
+.fr:disabled{opacity:1}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--orchid);outline-offset:2px;border-radius:4px}
-.wrap{max-width:980px;margin:0 auto;padding:20px 18px 80px}
+:focus-visible{outline:2px solid var(--tl5);outline-offset:2px;border-radius:4px}
+.page{max-width:1400px;margin:0 auto;padding:20px 24px 48px}
 
-/* ---------- hero: the radar is the page's one bold element ---------- */
-.hero{position:relative;overflow:hidden;border-radius:20px;color:#fff;
-  background:radial-gradient(120% 90% at 82% 38%,#5C0A3F 0%,var(--plum-2) 42%,var(--plum) 75%);
-  display:grid;grid-template-columns:1.05fr .95fr;gap:8px;align-items:center;
-  padding:30px 30px 26px}
-.hero h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:46px;line-height:1.02;
-  letter-spacing:-.015em}
-.hero .lede{font-size:15px;line-height:1.55;color:#E2CCD8;margin-top:14px;max-width:34ch}
-.fresh{margin-top:22px;font-size:13.5px;color:#D6BCCB;line-height:1.5}
-.fresh b{color:#fff;font-weight:600}
-.fresh .newn{color:#F5B8D6;font-weight:600}
-.heroacts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.btn-main{background:#fff;color:var(--mulberry);font-weight:600;border-radius:100px;
-  padding:11px 20px;font-size:14px;transition:transform .15s}
-.btn-main:hover:not(:disabled){transform:translateY(-1px)}
-.btn-main:disabled{opacity:.6;cursor:default}
-.btn-ghost{color:#E2CCD8;font-size:13px;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px}
-.btn-ghost:hover{color:#fff;border-color:#fff}
-.progress{margin-top:12px;font-size:12.5px;color:#D6BCCB;min-height:18px}
-.bar{height:3px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:7px;overflow:hidden;display:none}
-.bar i{display:block;height:100%;width:30%;background:#F5B8D6;border-radius:3px;
-  animation:slide 1.4s ease-in-out infinite}
-@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
-.settings-toggle{position:absolute;top:18px;right:20px;font-size:12.5px;color:#D6BCCB;
-  border-bottom:1px solid rgba(255,255,255,.2);z-index:2}
-.settings-toggle:hover{color:#fff}
+/* hero: the radar stays the page's one bold element */
+.hero{position:relative;border-radius:18px;overflow:hidden;color:#fff;
+ background:radial-gradient(120% 140% at 82% 35%,#16506a 0%,#0e2f48 42%,#081a2b 100%);display:grid;grid-template-columns:1.05fr 1fr;min-height:400px}
+.hero .copy{padding:52px 48px 40px}
+.hero h1{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:50px;line-height:1.02;letter-spacing:-.01em}
+.hero .lede{color:#c6dae4;font-size:15.5px;line-height:1.55;margin-top:16px;max-width:36ch}
+.fresh{margin-top:22px;font-size:14.5px;color:#e1edf2;min-height:22px}
+.fresh b{font-weight:600;color:#fff}.fresh .nw{color:#7fe0d8;font-weight:600}
+.acts{display:flex;align-items:center;gap:18px;margin-top:22px;flex-wrap:wrap}
+.cta{background:#fff;color:var(--tl7);font-weight:600;padding:11px 20px;border-radius:999px;font-size:14.5px}
+.cta:hover:not(:disabled){background:#e9f7f6}
+.lnk{color:#e1edf2;border-bottom:1px solid rgba(225,237,242,.45);font-size:14px;padding-bottom:1px}
+.progress{margin-top:14px;font-size:13px;color:#c6dae4;min-height:18px;max-width:52ch}
+.bar{display:none;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:8px;max-width:340px}
+.bar i{display:block;height:100%;width:35%;background:#7fe0d8;border-radius:2px;animation:slide 1.2s ease-in-out infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+.set{position:absolute;top:18px;right:22px;font-size:13px;color:#c6dae4;border-bottom:1px solid rgba(198,218,228,.4);z-index:2}
+.radarwrap{position:relative;display:flex;align-items:center;justify-content:center;padding:26px 24px 34px}
+.radar{width:100%;max-width:520px;height:auto;overflow:visible}
+.radar text{font-family:'IBM Plex Sans',sans-serif}
+.radar .yl{fill:rgba(190,225,235,.5);font-size:9px}
+.radar .sl{fill:rgba(215,238,244,.82);font-size:10.5px;cursor:pointer}
+.radar .sl:hover,.radar .sl.on{fill:#fff}.radar .sl.on{font-weight:600}
+.radar .dot{cursor:pointer}
+.radar .dot.dim{opacity:.22}
+.rcap{position:absolute;bottom:12px;right:24px;font-size:12px;color:#a9c3d1}
+.rtip{position:absolute;pointer-events:none;background:#fff;color:var(--tx);font-size:12px;line-height:1.4;border-radius:8px;padding:8px 10px;max-width:270px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .1s;z-index:3}
+.rtip b{font-weight:600}
+.sweep{transform-origin:270px 210px;animation:spin 6s linear infinite}
+.radar.fast .sweep{animation-duration:1.1s}
+.radar.fast .ping{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ping{transform-box:fill-box;transform-origin:center;opacity:0;animation:ping 6s linear infinite}
+@keyframes ping{0%{opacity:.9;transform:scale(1)}12%{opacity:0;transform:scale(3.4)}100%{opacity:0;transform:scale(3.4)}}
 
-.radarbox{position:relative;width:100%;max-width:400px;justify-self:end}
-.radarbox svg{width:100%;height:auto;display:block;overflow:visible}
-.radar .ring{fill:none;stroke:rgba(255,220,238,.14);stroke-width:1}
-.radar .ring.yr{stroke:rgba(255,220,238,.22)}
-.radar .spoke{stroke:rgba(255,220,238,.10);stroke-width:1}
-.radar .ylab{fill:rgba(255,220,238,.55);font-size:9.5px;font-family:'Instrument Sans',sans-serif}
-.radar .slab{fill:rgba(255,230,242,.78);font-size:10.5px;font-family:'Instrument Sans',sans-serif;cursor:pointer}
-.radar .slab:hover,.radar .slab.on{fill:#fff;font-weight:600}
-.radar .dot{fill:rgba(255,236,246,.78);cursor:pointer;transition:r .12s}
-.radar .dot.new{fill:#F5B8D6}
-.radar .dot.free{stroke:#8FD3D3;stroke-width:1.4}
-.radar .dot.dim{opacity:.18}
-.radar .dot:hover{r:5.2}
-.radar .core{fill:#F5B8D6}
-.radar .sweep{transform-origin:230px 230px;animation:sweep 2.6s cubic-bezier(.35,.1,.25,1) 1 both}
-@keyframes sweep{from{transform:rotate(-90deg);opacity:.9}85%{opacity:.6}to{transform:rotate(270deg);opacity:0}}
-.radarnote{font-size:11.5px;color:#C9AEBE;text-align:center;margin-top:4px}
+/* settings */
+.settings{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--sh);display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+.settings[hidden]{display:none}
+.settings h2{grid-column:1/-1;font-size:15px;font-weight:600}
+.settings label{display:block;font-size:12.5px;font-weight:500;color:var(--tx2);margin-bottom:5px}
+.settings input{width:100%;height:38px;border:1px solid var(--line3);border-radius:8px;padding:0 11px;font:14px 'IBM Plex Sans';color:var(--tx)}
+.settings input:focus{outline:none;border-color:var(--tl5);box-shadow:0 0 0 3px var(--tl2)}
+.settings p{font-size:12px;color:var(--tx3);margin-top:6px;line-height:1.5}
+.settings p a{color:var(--tl7)}
 
-/* ---------- settings ---------- */
-.settings{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin-top:12px}
-.settings h2{font-family:'Newsreader',serif;font-weight:500;font-size:19px;margin-bottom:10px}
-.settings label{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 5px}
-.settings label:first-of-type{margin-top:0}
-.settings input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px;background:var(--paper)}
-.settings input:focus{outline:2px solid var(--orchid);outline-offset:1px}
-.settings .note{font-size:12px;color:var(--faint);line-height:1.5;margin-top:6px}
+/* workspace */
+.ws{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);overflow:hidden}
+.tb{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--slate1);border-radius:9px;padding:3px;gap:2px}
+.seg button{padding:6px 13px;border-radius:7px;font-size:13px;font-weight:500;color:var(--tx2);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--tx);box-shadow:0 1px 2px rgba(20,32,43,.1),0 0 0 1px rgba(20,32,43,.04)}
+.seg button .ct{font-size:11.5px;color:var(--tx3);font-weight:500}
+.seg.sm button{padding:5px 10px;font-size:12.5px}
+.tb .sp{flex:1}
+.status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--tx3);flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--tx2);background:#fff;white-space:nowrap}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--line3)}
+.pill.ok i{background:var(--ok)}.pill.run i{background:var(--tl5);animation:blink 1s infinite}.pill.err i{background:var(--red)}
+.pill.err{color:var(--red);border-color:#f4c7c3}.pill a{color:var(--tl7);font-weight:500}
+@keyframes blink{50%{opacity:.25}}
+.sel{appearance:none;border:1px solid var(--line3);border-radius:8px;padding:6px 30px 6px 11px;font:500 13px 'IBM Plex Sans';color:var(--tx);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237f8d99' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center;cursor:pointer}
+.btn{height:34px;padding:0 13px;border-radius:8px;border:1px solid var(--line3);font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--tx);text-decoration:none;white-space:nowrap}
+.btn:hover:not(:disabled){background:var(--sub)}
+.btn.p{background:var(--tl);border-color:var(--tl);color:#fff}
+.btn.p:hover:not(:disabled){background:var(--tl7)}
+.btn.sm{height:30px;padding:0 10px;font-size:12.5px}
+.btn svg{flex:none}
+#fbtn{display:none}
 
-/* ---------- sources ---------- */
-.sources{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
-.src{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);
-  background:#fff;border:1px solid var(--line);border-radius:100px;padding:5px 12px 5px 10px}
-.src i{width:7px;height:7px;border-radius:50%;background:var(--faint)}
-.src.ok i{background:var(--teal)}
-.src.run i{background:var(--orchid);animation:blink 1s ease-in-out infinite}
-.src.err i{background:#B42318}
-.src b{font-weight:600;color:var(--plum)}
-.src a{color:var(--mulberry);font-weight:500}
-@keyframes blink{50%{opacity:.3}}
+.body{display:grid;grid-template-columns:252px minmax(0,1fr) 440px;height:min(900px,calc(100vh - 80px));min-height:620px}
+.body.map{grid-template-columns:minmax(0,1fr) 350px}
+.body.map .side{display:none}
+.side,.det,.ps,.mp{overflow:auto}
+.main{min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.body.map .main{overflow:auto}
 
-/* ---------- controls ---------- */
-.controls{margin-top:26px;display:flex;flex-direction:column;gap:12px}
-.row1{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:100px;padding:3px}
-.seg button{font-size:13px;color:var(--muted);padding:6px 13px;border-radius:100px}
-.seg button.on{background:var(--plum);color:#fff}
-.sort{margin-left:auto;font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
-  border-radius:100px;padding:7px 12px}
-.chips{display:flex;gap:7px;flex-wrap:wrap}
-.chip{font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);
-  border-radius:100px;padding:6px 12px;white-space:nowrap}
-.chip:hover{border-color:var(--orchid);color:var(--plum)}
-.chip.on{background:var(--mulberry);border-color:var(--mulberry);color:#fff}
-.chip em{font-style:normal;opacity:.6;margin-left:5px}
-.chip.flag{border-style:dashed}
-.chip.flag.on{border-style:solid}
-.count{font-size:13px;color:var(--muted);margin-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.count b{font-family:'Newsreader',serif;font-size:22px;font-weight:500;color:var(--plum);margin-right:6px}
-.clear{font-size:12.5px;color:var(--mulberry);border-bottom:1px solid var(--blush-2)}
+/* filters */
+.side{border-right:1px solid var(--line);background:var(--sub);padding:16px 14px 24px}
+.fh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.fh h3{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--tx3);text-transform:uppercase}
+.clear{font-size:12px;color:var(--tl7);font-weight:500}
+.fg{margin-bottom:18px}
+.fi{display:flex;align-items:center;gap:9px;padding:5px 6px;border-radius:7px;font-size:13px;color:var(--tx2);cursor:pointer;user-select:none;width:100%;text-align:left}
+.fi:hover{background:#fff}
+.cb{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--line3);background:#fff;flex:none;display:grid;place-items:center}
+.fi.on .cb{background:var(--tl);border-color:var(--tl)}
+.fi.on .cb::after{content:"";width:7px;height:4px;border:1.8px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.fi.on{color:var(--tx)}
+.fi .lb{flex:1}
+.fi .n{font-size:12px;color:var(--tx3);min-width:16px;text-align:right}
+.fi .bar2{width:34px;height:4px;border-radius:2px;background:var(--line2);overflow:hidden}
+.fi .bar2 span{display:block;height:100%;background:var(--tl3)}
+.fi.zero{opacity:.45}
+.dsw{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.bm{margin:2px -4px 6px}
+.bm svg{width:100%;height:auto;display:block}
+.bm .sil{fill:#e3e9ee}
+.bm .ld{stroke:#c3cdd5;stroke-width:1}
+.bm .lt{font:500 11.5px 'IBM Plex Sans',sans-serif;fill:var(--tx2)}
+.bm .lt tspan{fill:var(--tx3);font-weight:400}
+.bm .hs{cursor:pointer}
+.bm .hs .c{fill:var(--tl);stroke:#fff;stroke-width:2}
+.bm .hs.on .c{fill:var(--navy)}
+.bm .hs.on .lt{fill:var(--navy);font-weight:600}
+.bm .hs.z .c{fill:#fff;stroke:#b5c1ca;stroke-dasharray:2 2;stroke-width:1.3}
+.bm .hs.z .lt{fill:var(--tx3);font-weight:400}
+.bm .hs:hover .lt{fill:var(--tl)}
+.hp{fill:var(--tl);transform-box:fill-box;transform-origin:center;animation:hp 2.6s ease-out infinite}
+@keyframes hp{0%{opacity:.4;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.6)}}
+.bmcap{font-size:11.5px;color:var(--tx3);margin:0 0 4px;line-height:1.45}
 
-/* ---------- reading list ---------- */
-.list{margin-top:8px;border-top:1px solid var(--line)}
-.item{display:grid;grid-template-columns:86px 1fr;gap:18px;padding:20px 0 20px;border-bottom:1px solid var(--line);
-  scroll-margin-top:16px}
-.item.flash{animation:flash 1.6s ease-out}
-@keyframes flash{0%{background:var(--blush)}100%{background:transparent}}
-.when{font-family:'Newsreader',serif;line-height:1.1;padding-top:2px}
-.when .m{display:block;font-size:15px;color:var(--muted)}
-.when .y{display:block;font-size:22px;font-weight:500;color:var(--plum)}
-.when .nd{font-size:13px;color:var(--faint)}
-.meta{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;font-size:12.5px;color:var(--faint);margin-bottom:6px}
-.meta .jr{font-style:italic;color:var(--muted)}
-.meta .kind{color:var(--mulberry);font-weight:500}
-.meta .newtag{color:var(--mulberry);font-weight:600;display:inline-flex;align-items:center;gap:5px}
-.meta .newtag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--mulberry)}
-.item h3{font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:19px;line-height:1.35;letter-spacing:-.003em}
-.item h3 a{text-decoration:none;background-image:linear-gradient(var(--blush-2),var(--blush-2));
-  background-size:100% 1px;background-position:0 96%;background-repeat:no-repeat}
-.item h3 a:hover{background-image:linear-gradient(var(--mulberry),var(--mulberry))}
-.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:11px}
-.acc{font-size:11.5px;font-weight:500;padding:3px 10px;border-radius:100px;text-decoration:none;white-space:nowrap}
-.acc.full{background:var(--teal-tint);color:var(--teal)}
-.acc.pub{background:var(--blush);color:var(--mulberry)}
-.acc.closed{color:var(--faint);border:1px solid var(--line)}
-.dom{font-size:11.5px;color:var(--muted);padding:3px 9px;border-radius:100px;background:#F4EEF1}
-.tags .fl{margin:0}
-.mapbtn{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--mulberry);
-  border:1px solid var(--blush-2);border-radius:100px;padding:6px 14px;background:#fff;white-space:nowrap}
-.mapbtn:hover:not(:disabled){border-color:var(--mulberry)}
-.mapbtn:disabled{opacity:.55;cursor:default}
-.more{display:block;margin:26px auto 0;font-size:13.5px;font-weight:600;color:var(--mulberry);
-  border:1px solid var(--blush-2);border-radius:100px;padding:10px 22px;background:#fff}
+/* list */
+.lh{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);min-height:54px;flex-wrap:wrap}
+.lh .cnt{font-size:13px;color:var(--tx2);margin-right:4px}.lh .cnt b{color:var(--tx);font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--tl1);color:var(--tl7);border-radius:999px;padding:3px 6px 3px 10px;font-size:12px;font-weight:500}
+.chip button{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;color:var(--tl5);font-size:13px;line-height:1}
+.chip button:hover{background:var(--tl2)}
+.lh .sp{flex:1}
+.rows{overflow:auto;flex:1}
+.row{display:grid;grid-template-columns:78px minmax(0,1fr) 70px;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line2);cursor:pointer;position:relative}
+.row:hover{background:var(--tl0)}
+.row.on{background:var(--tl1)}
+.row.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--tl)}
+.row.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{background:var(--tl2)}100%{background:var(--tl1)}}
+.row .dt{font-size:12px;color:var(--tx3);line-height:1.35;padding-top:2px}
+.row .dt b{display:block;color:var(--tx2);font-weight:500;font-size:12.5px}
+.row .ti{font-size:14px;font-weight:500;line-height:1.38;color:var(--tx)}
+.row .mt{font-size:12.5px;color:var(--tx3);margin-top:3px;display:flex;flex-wrap:wrap;gap:0 6px;align-items:center}
+.row .mt .j{font-style:italic;color:var(--tx2)}
+.row .bd{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.row .nn{text-align:right;padding-top:1px}
+.row .nn b{display:block;font-size:16px;font-weight:600;color:var(--tx);line-height:1.2}
+.row .nn span{font-size:11px;color:var(--tx3)}
+.row .nn.na b{color:var(--line3);font-weight:500}
+.more{display:block;margin:16px auto 22px}
+.free{display:inline-flex;align-items:center;gap:3px;color:var(--ok);font-size:12px;text-decoration:none}
+a.free:hover{text-decoration:underline}
+.bdg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;border-radius:6px;padding:2px 7px;line-height:1.5;white-space:nowrap}
+.bdg.ds{background:#eef2f5;color:#3b4a58}
+.bdg.ds i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.bdg.con{background:#fff;color:var(--tl7);box-shadow:inset 0 0 0 1px var(--tl2)}
+.bdg.pre{background:#fff;color:var(--slate);box-shadow:inset 0 0 0 1px var(--line3)}
+.bdg.cor{background:var(--red1);color:var(--red)}
+.bdg.out{background:#fff;color:var(--slate);box-shadow:inset 0 0 0 1px var(--line3)}
+.bdg.new{background:var(--navy);color:#fff}
+.bdg.map{background:var(--tl1);color:var(--tl7)}
+.empty{padding:70px 28px;text-align:center;color:var(--tx3)}
+.empty h2{font-size:17px;color:var(--tx);font-weight:600;margin-bottom:6px}
+.empty p{max-width:48ch;margin:0 auto;line-height:1.6}
 
-/* ---------- mind map ---------- */
-.map{margin-top:16px;padding:18px 18px 14px;background:#fff;border:1px solid var(--line);border-radius:14px}
-.mhead{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.mroot{background:var(--plum);color:#fff;font-weight:600;font-size:14px;padding:8px 16px;border-radius:100px}
-.msrc{font-size:11.5px;color:var(--faint)}
-.msrc.deep{color:var(--teal);font-weight:500}
-.outcome{margin:13px 0 4px;padding:13px 15px;background:var(--blush);border-radius:10px;
-  font-family:'Newsreader',serif;font-size:16px;line-height:1.55;color:var(--plum)}
-.outcome span{display:block;font-family:'Instrument Sans',sans-serif;font-size:12px;font-weight:600;
-  color:var(--mulberry);margin-bottom:3px}
-.branches{margin:12px 0 0 15px;padding:6px 0 0 18px;border-left:2px solid var(--line)}
-.br{position:relative;padding-left:14px;margin-bottom:13px}
-.br:last-child{margin-bottom:2px}
-.br::before{content:'';position:absolute;left:-20px;top:10px;width:18px;height:2px;background:var(--bc)}
-.br::after{content:'';position:absolute;left:-4px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--bc)}
-.br h4{font-size:13px;font-weight:600;color:var(--bc);margin-bottom:4px}
+/* detail */
+.det{border-left:1px solid var(--line);background:#fff;min-width:0;display:flex;flex-direction:column}
+.dhd{padding:18px 22px 0}
+.dmeta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tx3);flex-wrap:wrap}
+.dmeta .j{font-weight:600;color:var(--tx2)}
+.dmeta .dot{width:3px;height:3px;border-radius:50%;background:var(--line3)}
+.dti{font-size:19px;font-weight:600;line-height:1.32;margin:10px 0 8px;letter-spacing:-.005em}
+.dti a{text-decoration:none}.dti a:hover{text-decoration:underline}
+.dau{font-size:12.5px;color:var(--tx2)}
+.dbd{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.btns{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap}
+.dtabs{display:flex;gap:20px;border-bottom:1px solid var(--line);padding:0 22px;margin-top:18px}
+.dtabs button{font-size:13px;font-weight:500;color:var(--tx3);padding:10px 0 9px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.dtabs button.on{color:var(--tx);border-color:var(--tl)}
+.dbody{padding:18px 22px 24px;flex:1;animation:fu .24s ease-out}
+@keyframes fu{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.kf{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--sub);margin-bottom:12px}
+.kf h4,.sh{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--tx3);text-transform:uppercase;margin-bottom:8px}
+.kf blockquote{font-size:14px;line-height:1.55;color:var(--tx)}
+.kf .src{font-size:11.5px;color:var(--tx3);margin-top:8px}
+.ai{display:inline-block;font-size:10.5px;font-weight:600;color:var(--tl7);background:var(--tl1);border-radius:4px;padding:0 5px;margin-right:6px;letter-spacing:.02em}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.facts div{background:#fff;padding:10px 13px}
+.facts dt{font-size:11.5px;color:var(--tx3)}
+.facts dd{font-size:13.5px;font-weight:500;margin-top:1px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tag{font-size:12px;color:var(--tx2);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+details.abs{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+details.abs summary{font-size:13px;font-weight:500;color:var(--tl7);cursor:pointer}
+details.abs p{font-size:13px;color:var(--tx2);line-height:1.65;margin-top:10px;white-space:pre-line}
+.rec{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.f{border-bottom:1px solid var(--line2)}
+.f:last-child{border-bottom:0}
+.fr{display:grid;grid-template-columns:112px minmax(0,1fr) 26px;gap:10px;padding:10px 12px 10px 14px;align-items:start;width:100%;text-align:left}
+.fr dt{font-size:12.5px;color:var(--tx3);padding-top:1px}
+.fr dd{font-size:13.5px;color:var(--tx)}
+.para{width:24px;height:22px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;color:var(--tx3);font-size:12px}
+button.fr:hover .para{border-color:var(--tl3);color:var(--tl)}
+.f.open{background:var(--tl0)}
+.f.open .para{background:#fff;border-color:var(--tl);color:var(--tl);font-weight:600}
+.para.no{border-style:dashed;opacity:.55}
+.para.warn{border-color:#e7b4af;color:var(--red)}
+.qt{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.qt>div{overflow:hidden}
+.qt>div>div{padding:0 14px 14px}
+.f.open .qt{grid-template-rows:1fr}
+.qt p{border-left:2px solid var(--tl);padding:2px 0 2px 12px;font-size:13px;line-height:1.6;color:var(--tx2)}
+.qt mark{color:var(--tx);border-radius:3px;padding:0 2px;background:linear-gradient(var(--tl2),var(--tl2)) no-repeat 0 0/0% 100%;transition:background-size .55s ease .18s}
+.f.open .qt mark{background-size:100% 100%}
+.qt .w{font-size:11.5px;color:var(--tx3);margin:6px 0 0 14px}
+.qt .w.bad{color:var(--red)}
+.hint{font-size:12.5px;color:var(--tx3);margin:0 0 10px;line-height:1.55}
+.note{font-size:11.5px;color:var(--tx3);line-height:1.55;margin-top:16px}
+.perr{margin-top:12px;font-size:13px;color:var(--red);background:var(--red1);border-radius:8px;padding:9px 12px}
+.paste{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.paste p{font-size:12.5px;color:var(--tx2);margin-bottom:8px}
+.paste textarea{width:100%;min-height:130px;border:1px solid var(--line3);border-radius:8px;padding:9px 11px;font:13px/1.5 'IBM Plex Sans';color:var(--tx);resize:vertical}
+.paste textarea.badin{border-color:var(--red)}
+.paste .pb{display:flex;gap:8px;margin-top:8px}
+.tl{position:relative;margin-top:6px}
+.tli{position:relative;padding:0 0 18px 28px}
+.tli::before{content:"";position:absolute;left:8px;top:16px;bottom:-2px;width:2px;background:var(--tl)}
+.tli.off::before{background:repeating-linear-gradient(var(--tl3) 0 4px,transparent 4px 8px)}
+.tli:last-child::before{display:none}
+.tli .nd{position:absolute;left:2px;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;border:2.5px solid var(--tl)}
+.tli.off .nd{border-color:var(--tl3);border-style:dashed}
+.tli .wh{font-size:11.5px;font-weight:600;color:var(--tl);letter-spacing:.02em}
+.tli.off .wh{color:var(--tx3)}
+.tli .hd{font-size:15px;font-weight:600;margin-top:1px}
+.tli .dd{font-size:13px;color:var(--tx2);margin-top:2px}
+.tkey{font-size:12px;color:var(--tx3);display:flex;gap:16px;margin-top:4px}
+.tkey span{display:inline-flex;align-items:center;gap:6px}
+.tkey i{width:18px;height:0;border-top:2px solid var(--tl)}.tkey i.d{border-top:2px dashed var(--tl3)}
+.brs{display:grid;gap:10px}
+.br{border:1px solid var(--line);border-left:3px solid var(--tl);border-radius:0 8px 8px 0;padding:10px 13px}
+.br h4{font-size:12.5px;font-weight:600;color:var(--tl7);margin-bottom:4px}
 .br ul{list-style:none}
-.br li{font-family:'Newsreader',serif;font-size:15px;line-height:1.55;color:#40303A;padding-left:13px;position:relative;margin-bottom:3px}
-.br li::before{content:'';position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--line)}
-.mnote{font-size:11.5px;color:var(--faint);margin-top:12px;line-height:1.5}
-.macts{display:flex;gap:16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.mact{font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line)}
-.mact:hover{color:var(--mulberry);border-color:var(--mulberry)}
-.perr{margin-top:12px;padding:10px 12px;background:#FDF2F2;border:1px solid #F3C9C9;border-radius:10px;font-size:13px;color:#9B1C1C}
-.paste{margin-top:12px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
-.paste p{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:9px}
-.paste textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.5;resize:vertical;background:var(--paper)}
-.paste textarea:focus{outline:2px solid var(--orchid);outline-offset:1px}
-.paste .pb{display:flex;gap:10px;margin-top:10px}
-.pgo{background:var(--mulberry);color:#fff;font-weight:600;border-radius:100px;padding:8px 16px;font-size:13px}
-.pcancel{font-size:13px;color:var(--muted)}
+.br li{font-size:13px;color:var(--tx2);line-height:1.5;padding-left:12px;position:relative;margin-top:3px}
+.br li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--tl3)}
 
-/* ---------- tabs ---------- */
-.tabs{display:flex;gap:26px;margin-top:28px;border-bottom:1px solid var(--line)}
-.tabs button{font-family:'Newsreader',serif;font-size:22px;color:var(--faint);padding:4px 0 10px;
-  border-bottom:2px solid transparent;margin-bottom:-1px}
-.tabs button:hover{color:var(--plum)}
-.tabs button.on{color:var(--plum);border-bottom-color:var(--mulberry)}
-
-/* ---------- evidence map ---------- */
-.mv-head{margin-top:26px}
-.mv-head h2{font-family:'Newsreader',serif;font-weight:500;font-size:32px;line-height:1.15;letter-spacing:-.01em}
-.mv-head p{color:var(--muted);margin-top:8px;max-width:64ch}
-.mv-toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.tg{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);background:#fff;
-  border:1px solid var(--line);border-radius:100px;padding:7px 13px;cursor:pointer}
-.tg input{accent-color:var(--mulberry);margin:0}
-.mv-body{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px;align-items:flex-start}
-.mv-main{flex:1 1 100%;min-width:0}
-.mv-side{flex:1 1 100%;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.mv-side h3{grid-column:1/-1;font-family:'Newsreader',serif;font-weight:500;font-size:21px}
-.scroll{overflow-x:auto}
-.em{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid var(--line);border-radius:14px;background:#fff}
-.em th,.em td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:center;font-size:14px}
-.em thead th{font-size:12px;font-weight:600;color:var(--muted);line-height:1.3}
-.em tbody th{text-align:left;font-weight:600;padding-left:14px}
-.em tbody tr:last-child th,.em tbody tr:last-child td{border-bottom:none}
-.em tfoot th,.em tfoot td{border-top:2px solid var(--line);border-bottom:none;background:var(--paper);font-weight:600}
-.em tfoot th{text-align:left;padding-left:14px}
-.em .tot{font-family:'Newsreader',serif;font-size:20px;font-weight:500}
-.em .rowbtn{font-weight:600;text-align:left;color:var(--plum)}
-.em .rowbtn:hover{color:var(--mulberry);text-decoration:underline}
-/* keep topic names in view while the grid scrolls sideways on a phone */
-.em tbody th,.em thead th:first-child,.em tfoot th{position:sticky;left:0;z-index:1}
-.em tbody th,.em thead th:first-child{background:#fff}
-.em tbody th{box-shadow:1px 0 0 var(--line)}
-.cell{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:34px;padding:0 8px;
-  border-radius:9px;font-weight:600;font-size:14.5px}
-button.cell:hover{outline:2px solid var(--orchid);outline-offset:1px}
-.h0{color:#C9B9C3}.h1{background:#F7EAF1;color:#5C0A3F}.h2{background:#EBCADD;color:#4A0A33}
-.h3{background:#C97AA3;color:#2A0F22}.h4{background:#830051;color:#fff}
-.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:12.5px;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:7px}
-.legend i{width:16px;height:14px;border-radius:4px;display:block}
-.defs{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.6;max-width:84ch}
-.defs b{color:var(--plum);font-weight:600}
-.ins{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px}
-.ins .big{font-family:'Newsreader',serif;font-size:30px;line-height:1;color:var(--mulberry)}
-.ins p{margin-top:7px;font-size:14px;color:#40303A;line-height:1.5}
-.ins button{text-align:left;margin-top:9px;font-size:13.5px;font-weight:600;color:var(--mulberry);border-bottom:1px solid var(--blush-2)}
-.ins button:hover{border-color:var(--mulberry)}
-
-/* ---------- drill-down ---------- */
-.back{font-size:13.5px;color:var(--mulberry);border-bottom:1px solid var(--blush-2);margin-top:26px}
-.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.stat{flex:1 1 200px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 17px}
-.stat b{display:block;font-family:'Newsreader',serif;font-size:30px;font-weight:500;line-height:1.15}
-.stat span{font-size:13px;color:var(--muted)}
-.ev{width:100%;min-width:860px;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:20px}
-.ev th,.ev td{border-bottom:1px solid var(--line);padding:14px 13px;vertical-align:top;text-align:left;font-size:14px}
-.ev thead th{font-size:12px;font-weight:600;color:var(--muted)}
-.ev tbody tr:last-child th,.ev tbody tr:last-child td{border-bottom:none}
-.ev .pt{font-family:'Newsreader',serif;font-size:16.5px;line-height:1.35;font-weight:400;color:var(--plum)}
-.ev .pt a{text-decoration:none}.ev .pt a:hover{text-decoration:underline}
-.ev .sub{font-size:12.5px;color:var(--muted);margin-top:3px}
-.ev .num{font-family:'Newsreader',serif;font-size:21px;line-height:1.1}
-.ev .acts{display:flex;gap:12px;margin-top:7px}
-.ev .acts button{font-size:12.5px;color:var(--mulberry);border-bottom:1px solid var(--blush-2)}
-.fl{display:inline-block;font-size:11px;font-weight:500;padding:2px 9px;border-radius:100px;margin:6px 5px 0 0;white-space:nowrap}
-.fl.peer{background:var(--teal-tint);color:var(--teal)}
-.fl.con{background:var(--blush);color:var(--mulberry)}
-.fl.pre{background:#EEF0F6;color:#3D4A6B}
-.fl.red{background:#FDF2F2;color:#9B1C1C}
-.fl.out{background:#FFF4E5;color:#7A4A00}
-.fl.sle{background:#F4EEF1;color:var(--muted)}
-
-/* ---------- empty + footer ---------- */
-.empty{text-align:center;padding:60px 20px 40px}
-.empty h2{font-family:'Newsreader',serif;font-weight:500;font-size:24px;margin-bottom:8px}
-.empty p{color:var(--muted);font-size:14.5px;line-height:1.6;max-width:44ch;margin:0 auto}
-footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--faint);line-height:1.65;max-width:72ch}
-
-@media (max-width:760px){
-  .hero{grid-template-columns:1fr;padding:52px 20px 20px;border-radius:16px}
-  .hero h1{font-size:36px}
-  .settings-toggle{top:18px;right:20px}
-  .progress:empty{min-height:0;margin-top:4px}
-  .radarbox{justify-self:center;max-width:340px;margin-top:-10px}
-  .item{grid-template-columns:58px 1fr;gap:12px}
-  .when .y{font-size:18px}
-  .when .m{font-size:13px}
-  .item h3{font-size:17.5px}
-  .sort{margin-left:0}
-  .mapbtn{margin-left:0}
-  .em{min-width:640px}
-  .em th,.em td{padding:8px 5px}
-  .em tbody th{padding-left:10px;font-size:13px}
-  .mv-head h2{font-size:26px}
-  .item .map{margin-left:-70px}   /* reclaim the date column on phones */
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-}
-@media (max-width:640px){
-.ev,.ev tbody,.ev tr,.ev th,.ev td{display:block;width:auto!important}
-.ev{min-width:0}
-.ev thead{display:none}
-.ev tr{padding:16px 18px;border-bottom:1px solid var(--line)}
-.ev tbody th,.ev td{padding:0!important;border:0!important}
-.ev td{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;margin-top:10px}
-.ev td::before{content:attr(data-l);font-size:12px;color:var(--muted);padding-top:3px}
-.ev td .num{font-size:20px}
-}
-</style>
-</head>
+/* evidence map */
+.mp{padding:18px 20px 24px;min-width:0}
+.mph{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mph h2{font-size:16px;font-weight:600}
+.msub{font-size:13px;color:var(--tx3);margin-top:2px}
+.mqs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mx{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);overflow:auto}
+table.m{border-collapse:separate;border-spacing:0;width:100%;min-width:900px}
+.m th,.m td{border-bottom:1px solid var(--line2);height:58px;padding:0}
+.m thead th{height:auto;padding:10px 8px;font-size:11.5px;font-weight:500;color:var(--tx3);text-align:left;background:var(--sub);border-bottom:1px solid var(--line);vertical-align:bottom;line-height:1.3}
+.m thead th.r{text-align:right;padding-right:14px}
+.m tbody th{text-align:left;font-size:13.5px;font-weight:500;padding:0 12px 0 14px;width:148px;white-space:nowrap}
+.m tbody th button{font-weight:500;text-align:left}
+.m tbody th button:hover{color:var(--tl)}
+.m tbody tr.z th{color:var(--tx3);font-weight:400}
+.m td.c{border-left:1px solid var(--line2);width:108px}
+.cell{width:100%;height:58px;display:flex;align-items:center;gap:4px;padding:0 6px 0 2px;text-align:left}
+.cell:hover{background:var(--tl0)}
+.cell.on{background:var(--tl1);box-shadow:inset 0 0 0 1.5px var(--tl)}
+.cell svg{flex:none}
+.cell .l1{font-size:12px;font-weight:500;line-height:1.25;white-space:nowrap}
+.cell .l2{font-size:11px;color:var(--tx3);white-space:nowrap}
+.m td.s{text-align:right;padding-right:14px;font-size:13.5px;font-weight:500;border-left:1px solid var(--line2);width:86px}
+.m td.s.na{color:var(--line3);font-weight:400}
+.m tr.z td.gap{color:var(--tx3);font-size:12px;font-style:italic;padding-left:10px;border-left:1px solid var(--line2)}
+.m tbody tr:last-child th,.m tbody tr:last-child td{border-bottom:0}
+.m tr.rowon th{color:var(--tl)}
+.lg{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:14px;font-size:12.5px;color:var(--tx2)}
+.lg span{display:inline-flex;align-items:center;gap:7px}
+.defs{font-size:12.5px;color:var(--tx3);line-height:1.6;margin-top:10px;max-width:120ch}
+.defs b{color:var(--tx2);font-weight:500}
+.mtip{position:fixed;pointer-events:none;background:var(--tx);color:#fff;border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.45;max-width:290px;box-shadow:0 8px 24px rgba(20,32,43,.2);opacity:0;z-index:20}
+.mtip b{font-weight:600}.mtip .s{color:#c4cfd8;font-size:11.5px;margin-top:3px}
+.ps{padding:18px 18px 24px;border-left:1px solid var(--line);background:#fff;min-width:0}
+.ps .k{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--tx3);text-transform:uppercase}
+.ps h3{font-size:17px;font-weight:600;margin-top:4px;line-height:1.3}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:14px 0}
+.st div{background:#fff;padding:10px 12px}
+.st b{display:block;font-size:18px;font-weight:600}
+.st span{font-size:11.5px;color:var(--tx3);line-height:1.3;display:block}
+.mini{display:block;width:100%;text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:9px;margin-bottom:8px}
+.mini:hover{border-color:var(--tl3);background:var(--tl0)}
+.mini .t{font-size:13px;font-weight:500;line-height:1.35}
+.mini .m2{font-size:12px;color:var(--tx3);margin-top:4px;display:flex;gap:6px 8px;flex-wrap:wrap;align-items:center}
+.mini .fd{font-size:12.5px;color:var(--tx2);margin-top:6px;line-height:1.5}
+.go{font-size:12px;color:var(--tl7);font-weight:500;margin-top:4px}
+.ins{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:10px}
+.ins b{font-size:20px;font-weight:600;display:block}
+.ins p{font-size:13px;color:var(--tx2);margin-top:2px;line-height:1.5}
+.ins button{font-size:12.5px;color:var(--tl7);font-weight:500;margin-top:6px}
+.grow{transform-box:fill-box;transform-origin:center;animation:grow .5s cubic-bezier(.2,.8,.25,1.25) both}
+@keyframes grow{from{transform:scale(0)}to{transform:scale(1)}}
+.foot{font-size:11.5px;color:var(--tx3);margin-top:16px;line-height:1.6;text-align:center;max-width:90ch;margin-left:auto;margin-right:auto}
+@media (max-width:1180px){.body{grid-template-columns:210px minmax(0,1fr) 380px}.body.map{grid-template-columns:minmax(0,1fr) 300px}}
+@media (max-width:980px){.page{padding:12px 12px 40px}.hero{grid-template-columns:1fr}.hero .copy{padding:30px 24px 8px}.hero h1{font-size:38px}
+.rcap{position:static;text-align:center;padding:0 16px 14px}.radarwrap{padding:10px 12px 6px}.settings{grid-template-columns:1fr}
+.status{display:none}#fbtn{display:inline-flex}.side{display:none}.body.showf .side{display:block}.body.map .side{display:none}
+.body,.body.map{grid-template-columns:1fr;height:auto}.rows,.det,.side,.main,.ps{overflow:visible}
+.side{border-right:0;border-bottom:1px solid var(--line)}.det,.ps{border-left:0;border-top:1px solid var(--line)}
+.row{grid-template-columns:minmax(0,1fr) 54px;gap:4px 12px;padding:14px 16px}.row .dt{grid-column:1/-1;display:flex;gap:5px}.row .dt b{display:inline;font-size:12px}.row .nn{grid-column:2;grid-row:2}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sweep{display:none}}
+</style></head>
 <body>
-<div class="wrap">
-
+<div class="page">
 <section class="hero" aria-labelledby="t">
-  <button class="settings-toggle" id="settingsToggle">Settings</button>
-  <div>
-    <h1 id="t">Anifrolumab Radar</h1>
-    <p class="lede">Every journal paper, preprint and ACR abstract on anifrolumab and Saphnelo, gathered in one place and kept current.</p>
-    <div class="fresh" id="fresh"></div>
-    <div class="heroacts">
-      <button class="btn-main" id="go">Check for new papers</button>
-      <button class="btn-ghost" id="full">Rebuild from scratch</button>
-    </div>
-    <div class="progress" id="progress"></div>
-    <div class="bar" id="bar"><i></i></div>
-  </div>
-  <div class="radarbox">
-    <svg class="radar" id="radar" viewBox="0 0 460 460" role="img" aria-label="Papers plotted by date and topic"></svg>
-    <div class="radarnote" id="radarnote"></div>
-  </div>
+ <div class="copy">
+  <h1 id="t">Anifrolumab Radar</h1>
+  <p class="lede">Every journal paper, preprint and ACR abstract on anifrolumab and Saphnelo, gathered in one place and kept current.</p>
+  <p class="fresh" id="fresh"></p>
+  <div class="acts"><button class="cta" id="go">Check for new papers</button><button class="lnk" id="full">Rebuild from scratch</button></div>
+  <div class="progress" id="progress" role="status"></div>
+  <div class="bar" id="bar"><i></i></div>
+ </div>
+ <div class="radarwrap"><svg class="radar" id="radar" viewBox="0 0 540 420" role="img" aria-label="Papers plotted by date and topic"></svg><div class="rtip" id="rtip"></div></div>
+ <button class="set" id="settingsToggle">Settings</button>
+ <div class="rcap" id="radarnote"></div>
 </section>
 
-<div class="settings" id="settings" hidden>
-  <h2>Settings</h2>
-  <label for="key">Gemini API key, for mind maps only</label>
+<section class="settings" id="settings" hidden>
+ <h2>Settings</h2>
+ <div><label for="key">Gemini API key, for mind maps</label>
   <input id="key" type="password" placeholder="AIza…" autocomplete="off">
-  <div class="note">Free from aistudio.google.com. Kept in this browser only; never put it in the file you upload. On Google's free tier, prompts may be used to improve their products.</div>
-  <label for="mail">Contact email, optional</label>
+  <p>Kept only in this browser and never saved in the page file. On Google's free tier your questions may be used to improve Google's products, so keep them non-confidential. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a free key</a>.</p></div>
+ <div><label for="mail">Your email, for PubMed and Crossref</label>
   <input id="mail" type="email" placeholder="you@example.com" autocomplete="off">
-  <div class="note">Sent to PubMed and Crossref so they can identify your traffic. Both ask for it.</div>
+  <p>Optional. PubMed and Crossref ask regular users to identify themselves. Stored only in this browser.</p></div>
+</section>
+
+<section class="ws" aria-label="Papers and evidence">
+ <div class="tb">
+  <div class="seg" id="tabs" role="tablist"><button data-t="papers" role="tab">Papers <span class="ct" id="tP"></span></button><button data-t="map" role="tab">Evidence map</button></div>
+  <div class="seg sm" id="seg"><button data-w="365">1 year</button><button data-w="1095">3 years</button><button data-w="1825">5 years</button><button data-w="all">All</button></div>
+  <button class="btn" id="fbtn">Filters</button>
+  <div class="sp"></div>
+  <div class="status" id="sources"></div>
+ </div>
+ <div class="body" id="body">
+  <aside class="side" id="side" aria-label="Filters"></aside>
+  <div class="main" id="main"></div>
+  <div class="det" id="right"></div>
+ </div>
+</section>
+<p class="foot">Internal current-awareness tool for the Medical team. Not a pharmacovigilance system: report any adverse event through the standard AZ safety reporting channel. Mind maps are AI-generated and may be wrong; read the paper before citing it. Sources: PubMed (NCBI), Europe PMC (EMBL-EBI), Crossref and ACR Meeting Abstracts.</p>
 </div>
-
-<div class="sources" id="sources"></div>
-
-<nav class="tabs" id="tabs" aria-label="Views" hidden>
-  <button data-t="papers">Papers</button>
-  <button data-t="map">Evidence map</button>
-</nav>
-
-<div class="controls" id="controls" hidden>
-  <div class="row1">
-    <div class="seg" id="seg">
-      <button data-w="365">1 year</button>
-      <button data-w="1095">3 years</button>
-      <button data-w="1825">5 years</button>
-      <button data-w="all">All</button>
-    </div>
-    <select class="sort" id="sort" aria-label="Sort order">
-      <option value="new">Newest first</option>
-      <option value="old">Oldest first</option>
-    </select>
-  </div>
-  <div class="chips" id="chips"></div>
-</div>
-
-<div id="papersView">
-  <div class="count" id="count"></div>
-  <div class="list" id="list"></div>
-  <button class="more" id="more" hidden>Show more</button>
-</div>
-<section id="mapView" aria-label="Evidence map" hidden></section>
-
-<div class="empty" id="empty" hidden>
-  <h2>Nothing on the radar yet</h2>
-  <p>Press Check for new papers. The first run pulls everything ever published on anifrolumab and Saphnelo, which takes about a minute. After that, each check only fetches what's new.</p>
-</div>
-
-<footer>
-  Internal current-awareness only. Not a pharmacovigilance system: report any adverse event through the standard AZ safety reporting channel.
-  Mind maps are AI-generated and may be wrong; read the paper before citing it.
-  Sources: PubMed (NCBI), Europe PMC (EMBL-EBI), Crossref and ACR Meeting Abstracts.
-</footer>
-
-</div>
-
+<div class="mtip" id="mtip"></div>
 <script>
+
 /* =====================================================================
    Anifrolumab Radar
    ===================================================================== */
@@ -386,10 +372,9 @@ const DRUG=/\b(anifrolumab|saphnelo)\b/i;
 const DAY=864e5;
 
 let papers=[], meta={}, searching=false;
-let view={win:'1095',sort:'new',domain:'',newOnly:false,freeOnly:false,congress:false,
-          tab:'papers',drill:null,mapCongress:true,mapOutside:true};
-let drillN=60;
-let showN=40;
+let view={win:'1095',sort:'new',topics:[],designs:[],kinds:[],freeOnly:false,newOnly:false,hideOutside:false,
+          tab:'papers',sel:'',dtab:'overview',cell:null,mapCongress:true,mapOutside:true};
+let showN=60, cellN=40;
 let srcState={};
 
 const $=id=>document.getElementById(id);
@@ -449,7 +434,15 @@ function re(t){
   }
   return reCache[t];
 }
-function clearCache(p){delete p._dom;delete p._des;delete p._n;delete p._ind;}
+function clearCache(p){delete p._dom;delete p._des;delete p._n;delete p._ind;delete p._dq;delete p._nq;delete p._iq;}
+/* The sentence around a match, so every automatic value can show where it came from. */
+function sentenceAt(text,idx){
+  const t=String(text||'').replace(/\s+/g,' ');if(!t)return '';
+  const parts=t.split(/(?<=[.!?])\s+(?=[A-Z0-9(«"\u00C0-\u017F])/);let pos=0;
+  for(const s of parts){const st=t.indexOf(s,pos),en=st+s.length;if(idx>=st&&idx<en)return s.trim().slice(0,700);pos=en;}
+  return (parts[0]||'').slice(0,700);
+}
+const fval=x=>x&&typeof x==='object'?String(x.value||''):String(x||'');
 function domainsOf(p){
   if(p._dom)return p._dom;
   const title=norm(p.title);
@@ -483,20 +476,23 @@ function designOf(p){
   if(p._des)return p._des;
   const t=norm(p.title), b=norm(p.abstract||p.pasted||'');
   const types=(p.ptypes||[]).concat(p.ptype?[p.ptype]:[]).map(norm);
-  let d='';
-  for(const [k,,rx] of DESIGNS.slice(0,5)){if(rx.test(t)){d=k;break;}}
-  if(!d&&/case rep/.test(norm(p.journal)))d='case';
+  let d='',q=null;
+  for(const [k,,rx] of DESIGNS.slice(0,5)){if(rx.test(t)){d=k;q={q:p.title,src:'Title'};break;}}
+  if(!d&&/case rep/.test(norm(p.journal))){d='case';q={q:p.journal,src:'Journal name'};}
   if(!d){
-    if(types.some(x=>/meta-analysis|systematic review/.test(x)))d='meta';
-    else if(types.some(x=>/randomized controlled trial|clinical trial, phase/.test(x)))d='rct';
-    else if(types.some(x=>/case reports/.test(x)))d='case';
-    else if(types.some(x=>/observational study|multicenter study/.test(x)))d='rwe';
+    const pt=rx=>(p.ptypes||[]).concat(p.ptype?[p.ptype]:[]).find(x=>rx.test(norm(x)));
+    let f;
+    if((f=pt(/meta-analysis|systematic review/)))d='meta';
+    else if((f=pt(/randomized controlled trial|clinical trial, phase/)))d='rct';
+    else if((f=pt(/case reports/)))d='case';
+    else if((f=pt(/observational study|multicenter study/)))d='rwe';
+    if(d)q={q:'Publication type: '+f,src:'PubMed record'};
   }
   if(!d&&!types.some(x=>/^review$|editorial|comment/.test(x))){
-    for(const [k,,rx] of DESIGNS.slice(0,5)){if(rx.test(b)){d=k;break;}}
+    for(const [k,,rx] of DESIGNS.slice(0,5)){const m=rx.exec(b);if(m){d=k;q={q:sentenceAt(p.abstract||p.pasted||'',m.index),src:p.abstract?'Abstract':'Pasted text'};break;}}
   }
   if(!d)d='other';
-  p._des=d;
+  p._des=d;p._dq=q;
   return d;
 }
 
@@ -505,20 +501,22 @@ function designOf(p){
    extracted number wins when there is one. */
 function patientsOf(p){
   if(p._n!==undefined)return p._n;
-  let n=null;
-  const mr=p.map&&p.map.record&&String(p.map.record.patients||'').match(/\d[\d,]*/);
-  if(mr)n=parseInt(mr[0].replace(/,/g,''),10);
-  if(n===null){
+  let n=null;p._nq=null;
+  const rp=p.map&&p.map.record&&p.map.record.patients;
+  const mr=fval(rp).match(/\d[\d,]*/);
+  if(mr){n=parseInt(mr[0].replace(/,/g,''),10);if(rp&&rp.quote)p._nq={q:rp.quote,src:p.map.src||'Mind map',ok:rp.ok!==false,ai:true};}
+  if(n===null||!p._nq){
     const W={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,
       thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50};
     const rx=/\b(\d{1,3}(?:,\d{3})+|\d{1,5}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty)\s+(?:consecutive\s+|adult\s+|female\s+|eligible\s+)?(?:patients|patientes|participants|subjects|adults|individuals|women|children|cases)\b|\bn\s*=\s*(\d{1,5})\b/i;
     for(const src of [p.title,p.abstract]){
-      const m=norm(src).match(rx);
-      if(m){const v=m[1]||m[2];n=W[v]||parseInt(v.replace(/,/g,''),10);break;}
+      const m=rx.exec(norm(src));
+      if(m){const v=m[1]||m[2],nv=W[v]||parseInt(v.replace(/,/g,''),10);
+        if(n===null||nv===n){n=nv;p._nq={q:src===p.title?p.title:sentenceAt(src,m.index),src:src===p.title?'Title':'Abstract',ok:true};}break;}
     }
   }
-  if(n===null&&designOf(p)==='case'&&/case report|\ba case of|\bin a (?:woman|man|patient)|chez une patiente|chez un patient/.test(norm(p.title)))n=1;
-  if(n!==null&&(n<1||n>200000))n=null;
+  if(n===null&&designOf(p)==='case'&&/case report|\ba case of|\bin a (?:woman|man|patient)|chez une patiente|chez un patient/.test(norm(p.title))){n=1;p._nq={q:p.title,src:'Title (case report)',ok:true};}
+  if(n!==null&&(n<1||n>200000)){n=null;p._nq=null;}
   p._n=n;
   return n;
 }
@@ -530,8 +528,12 @@ const OUTSIDE=/non[\s-]?systemi|without (?:systemic|sle)|isolated cutaneous|morp
 const SLE=/systemic lupus|\bsle\b|lupus systemi|lupus erythemateux systemi|lupus erythematosus, systemic/;
 function indicationOf(p){
   if(p._ind!==undefined)return p._ind;
-  const t=norm(p.title+' '+(p.abstract||'')+' '+(p.pasted||'')+' '+((p.map&&p.map.record&&p.map.record.population)||''));
+  const pop=fval(p.map&&p.map.record&&p.map.record.population);
+  const t=norm(p.title+' '+(p.abstract||'')+' '+(p.pasted||'')+' '+pop);
   p._ind=OUTSIDE.test(t)?'outside':SLE.test(t)?'sle':'';
+  p._iq=null;
+  if(p._ind==='outside')for(const [src,lab] of [[p.title,'Title'],[p.abstract,'Abstract'],[p.pasted,'Pasted text'],[pop,'Mind map']]){
+    const m=OUTSIDE.exec(norm(src||''));if(m){p._iq={q:lab==='Title'?src:sentenceAt(src,m.index),src:lab,ok:true};break;}}
   return p._ind;
 }
 function sourceKind(p){
@@ -619,12 +621,14 @@ function parsePubmed(xml){
       const l=t.getAttribute('Label');ab.push((l?l+': ':'')+t.textContent.trim());
     });
     const types=[...a.querySelectorAll('PublicationType')].map(x=>x.textContent.trim());
+    const au=[...a.querySelectorAll('AuthorList > Author')].map(x=>{const l=x.querySelector('LastName'),ini=x.querySelector('Initials'),c=x.querySelector('CollectiveName');
+      return l?l.textContent.trim()+(ini?' '+ini.textContent.trim():''):(c?c.textContent.trim():'');}).filter(Boolean);
     const ptype=['Randomized Controlled Trial','Meta-Analysis','Systematic Review','Case Reports',
       'Review','Letter','Editorial','Comment'].find(t=>types.includes(t))||'';
     const ptypes=types.filter(t=>/trial|meta-analysis|systematic review|case reports|observational|multicenter|review|letter|editorial|comment/i.test(t));
     const updates=[...a.querySelectorAll('CommentsCorrections')]
       .map(x=>x.getAttribute('RefType')).filter(t=>UPDATE_LABEL[t]);
-    out.push({pmid,doi,pmcid,inpmc:pmcid?1:0,oa:pmcid?1:0,ptype,ptypes,updates:[...new Set(updates)],
+    out.push({pmid,doi,pmcid,inpmc:pmcid?1:0,oa:pmcid?1:0,ptype,ptypes,updates:[...new Set(updates)],au:au.slice(0,3),nau:au.length,
       title:g('ArticleTitle')||'[No title]',
       journal:g('Journal > ISOAbbreviation')||g('Journal > Title')||'',
       date,abstract:ab.join('\n\n'),src:'PubMed'});
@@ -658,7 +662,8 @@ function mapEpmc(x){
   const open=urls.find(u=>/open|free/i.test(u.availability||''));
   const types=(((x.pubTypeList||{}).pubType)||[]);
   const isPre=x.source==='PPR';
-  return {
+  const au=String(x.authorString||'').replace(/\.$/,'').split(/,\s*/).map(s=>s.trim()).filter(Boolean);
+  return {au:au.slice(0,3),nau:au.length,
     pmid:x.pmid||'',doi:x.doi||'',pmcid:x.pmcid||'',
     inpmc:x.inEPMC==='Y'?1:0,
     oa:(x.isOpenAccess==='Y'||x.inEPMC==='Y')?1:0,
@@ -697,7 +702,8 @@ async function srcEpmc(since,report){
    relevance order and stop once a page stops yielding papers that name the drug. */
 function mapCross(x){
   const dp=((x.published||{})['date-parts']||[])[0]||((x.created||{})['date-parts']||[])[0]||[];
-  return {pmid:'',doi:x.DOI||'',title:textOf((x.title||[])[0])||'[No title]',
+  const au=(x.author||[]).map(a=>a.family?a.family+(a.given?' '+a.given.split(/[\s.-]+/).filter(Boolean).map(s=>s[0]).join(''):''):(a.name||'')).filter(Boolean);
+  return {au:au.slice(0,3),nau:au.length,pmid:'',doi:x.DOI||'',title:textOf((x.title||[])[0])||'[No title]',
     journal:(x['container-title']||[])[0]||'',date:dp.join('-'),
     kind:x.type==='posted-content'?'preprint':'',
     abstract:textOf(x.abstract),src:'Crossref'};
@@ -706,7 +712,7 @@ async function srcCrossref(since,report){
   let cursor='*',out=[],guard=0;
   while(guard++<10){
     const p=new URLSearchParams({'query.bibliographic':'anifrolumab saphnelo',rows:'200',cursor,
-      select:'DOI,title,container-title,published,created,abstract,type'});
+      select:'DOI,title,container-title,published,created,abstract,type,author'});
     if(since)p.set('filter','from-index-date:'+ymd(since,'-'));
     if(mail())p.set('mailto',mail());
     const j=await getJSON(CROSS+'?'+p);
@@ -801,6 +807,7 @@ function merge(recs,runTs){
       if(it.ptypes&&it.ptypes.length){ex.ptypes=[...new Set((ex.ptypes||[]).concat(it.ptypes))];clearCache(ex);}
       if(it.updates&&it.updates.length)ex.updates=[...new Set((ex.updates||[]).concat(it.updates))];
       if((!ex.journal)&&it.journal)ex.journal=it.journal;
+      if(!(ex.au&&ex.au.length)&&it.au&&it.au.length){ex.au=it.au;ex.nau=it.nau;}
       if(it.oa)ex.oa=1;
       if(it.inpmc)ex.inpmc=1;
       if(ex.kind==='preprint'&&!it.kind)ex.kind='';   // a journal version supersedes the preprint
@@ -832,10 +839,10 @@ async function runSearch(mode){
   const prev=meta.lastSearch||0;
   const since=full?0:Math.max(0,prev-45*DAY);   // 45 days back covers indexing lag
   const runTs=Date.now();
-  $('go').disabled=true;$('full').disabled=true;$('bar').style.display='block';
+  $('go').disabled=true;$('full').disabled=true;$('bar').style.display='block';$('radar').classList.add('fast');
   srcState={};
   SOURCES.forEach(s=>srcState[s.id]={state:'wait',n:0});
-  renderSources();
+  renderSources();renderEmpty();
 
   const all=[];
   for(const s of SOURCES){
@@ -867,7 +874,7 @@ async function runSearch(mode){
   meta.sources=srcState;
   save();
   searching=false;
-  $('go').disabled=false;$('full').disabled=false;$('bar').style.display='none';
+  $('go').disabled=false;$('full').disabled=false;$('bar').style.display='none';$('radar').classList.remove('fast');
   const failed=SOURCES.filter(s=>srcState[s.id].state==='err');
   if(!coreOk&&!papers.length){
     setProgress('PubMed and Europe PMC could not be reached. This page has to run from a web address, not opened as a file.');
@@ -879,393 +886,6 @@ async function runSearch(mode){
 }
 function setProgress(t){$('progress').textContent=t||'';}
 
-/* =====================================================================
-   VIEW
-   ===================================================================== */
-const isNew=p=>!!(meta.newSince&&p.addedAt&&p.addedAt>meta.newSince);
-const fetchable=p=>!!(p.inpmc&&p.pmcid);
-const linkOf=p=>p.url||(p.pmid?'https://pubmed.ncbi.nlm.nih.gov/'+p.pmid+'/':(p.doi?'https://doi.org/'+p.doi:'#'));
-const inWindow=p=>{const c=cutoff(view.win);return !c||dkey(p)>=c||dkey(p)===0;};
-
-function shown(){
-  const list=papers.filter(p=>inWindow(p)
-    &&(!view.domain||domainsOf(p).includes(view.domain))
-    &&(!view.newOnly||isNew(p))
-    &&(!view.freeOnly||p.oa)
-    &&(!view.congress||p.kind==='abstract'));
-  list.sort((a,b)=>view.sort==='new'?dkey(b)-dkey(a):dkey(a)-dkey(b));
-  return list;
-}
-
-function fmtWhen(t){
-  const d=new Date(t),now=new Date();
-  const hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-  if(d.toDateString()===now.toDateString())return 'today at '+hm;
-  const y=new Date(now.getTime()-DAY);
-  if(d.toDateString()===y.toDateString())return 'yesterday at '+hm;
-  return d.getDate()+' '+MNAME[d.getMonth()+1]+(d.getFullYear()!==now.getFullYear()?' '+d.getFullYear():'')+' at '+hm;
-}
-
-function renderHero(){
-  const n=papers.length, nNew=papers.filter(isNew).length;
-  $('go').textContent=meta.fullDone?'Check for new papers':'Pull everything published';
-  $('full').hidden=!meta.fullDone;
-  if(!meta.lastSearch){
-    $('fresh').innerHTML=n?'<b>'+n+'</b> records saved from an earlier version. Pull everything once to fill the gaps.':'';
-    return;
-  }
-  $('fresh').innerHTML='<b>'+n+'</b> records. Updated '+fmtWhen(meta.lastSearch)+'.'+
-    (nNew?' <span class="newn">'+nNew+' new</span> since the check before.':'');
-}
-
-function renderSources(){
-  const box=$('sources');
-  const st=Object.keys(srcState).length?srcState:(meta.sources||{});
-  if(!Object.keys(st).length){box.innerHTML='';return;}
-  box.innerHTML=SOURCES.map(s=>{
-    const x=st[s.id]||{state:'wait',n:0};
-    if(x.state==='err'&&s.id==='acr'){
-      return '<span class="src err"><i></i>ACR abstracts blocked this page. '+
-        '<a href="'+ACR+'/?s=anifrolumab" target="_blank" rel="noopener">Search them on ACR</a></span>';
-    }
-    const label=x.state==='run'?'searching':x.state==='err'?'no response':x.state==='ok'?'<b>'+x.n+'</b>':'waiting';
-    return '<span class="src '+x.state+'"><i></i>'+s.name+' '+label+'</span>';
-  }).join('');
-}
-
-/* ---------- the radar ----------
-   Centre is today; distance from the centre is age, within the chosen period.
-   Each sector is a topic. Every dot is a real paper. */
-function renderRadar(){
-  const svg=$('radar');
-  const C=230,R0=16,R=168;
-  const set=papers.filter(inWindow);
-  const now=Date.now();
-  let start;
-  if(view.win==='all'){
-    const ks=set.map(dkey).filter(Boolean);
-    start=ks.length?new Date(Math.floor(Math.min(...ks)/10000),0,1).getTime():now-5*365*DAY;
-  }else start=now-parseInt(view.win,10)*DAY;
-  const span=Math.max(DAY,now-start);
-  const rOf=t=>R0+Math.min(1,Math.max(0,(now-t)/span))*(R-R0);
-
-  // sectors: topics present in this period, plus "Other"
-  const counts={};
-  set.forEach(p=>{const d=domainsOf(p)[0]||'Other';counts[d]=(counts[d]||0)+1;});
-  const secs=DOMAINS.map(d=>d[0]).filter(d=>counts[d]);
-  if(counts.Other)secs.push('Other');
-  const nS=Math.max(secs.length,1),step=2*Math.PI/nS;
-
-  let g='';
-  // year rings
-  const yNow=new Date().getFullYear();
-  for(let y=yNow;y>=1990;y--){
-    const t=new Date(y,0,1).getTime();
-    if(t<start)break;
-    const r=rOf(t);
-    g+='<circle class="ring yr" cx="'+C+'" cy="'+C+'" r="'+r.toFixed(1)+'"/>';
-    g+='<text class="ylab" x="'+(C+4)+'" y="'+(C-r-3).toFixed(1)+'">'+y+'</text>';
-  }
-  g+='<circle class="ring" cx="'+C+'" cy="'+C+'" r="'+R+'"/>';
-  // spokes and labels
-  secs.forEach((s,i)=>{
-    const a=-Math.PI/2+i*step;
-    g+='<line class="spoke" x1="'+(C+R0*Math.cos(a)).toFixed(1)+'" y1="'+(C+R0*Math.sin(a)).toFixed(1)+
-       '" x2="'+(C+R*Math.cos(a)).toFixed(1)+'" y2="'+(C+R*Math.sin(a)).toFixed(1)+'"/>';
-    const mid=a+step/2, lr=R+16;
-    const x=C+lr*Math.cos(mid), y=C+lr*Math.sin(mid);
-    const anchor=Math.abs(Math.cos(mid))<.2?'middle':(Math.cos(mid)>0?'start':'end');
-    g+='<text class="slab'+(view.domain===s?' on':'')+'" data-d="'+esc(s)+'" x="'+x.toFixed(1)+'" y="'+(y+3.5).toFixed(1)+
-       '" text-anchor="'+anchor+'">'+esc(s)+'</text>';
-  });
-  // sweep, drawn once on load
-  g+='<g class="sweep"><path d="M'+C+' '+C+' L'+C+' '+(C-R)+' A'+R+' '+R+' 0 0 1 '+
-     (C+R*Math.sin(.5)).toFixed(1)+' '+(C-R*Math.cos(.5)).toFixed(1)+' Z" fill="url(#sw)"/></g>';
-  // dots
-  const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0)/4294967295;};
-  set.forEach(p=>{
-    const d=domainsOf(p)[0]||'Other';
-    const si=secs.indexOf(d); if(si<0)return;
-    const t=dkey(p)?keyToTime(dkey(p)):now-span*.98;
-    const r=rOf(t);
-    const a=-Math.PI/2+si*step+step*(.12+.76*hash(fp(p)));
-    const cls='dot'+(isNew(p)?' new':'')+(p.oa?' free':'')+
-      (view.domain&&!domainsOf(p).includes(view.domain)?' dim':'');
-    g+='<circle class="'+cls+'" data-i="'+papers.indexOf(p)+'" cx="'+(C+r*Math.cos(a)).toFixed(1)+
-       '" cy="'+(C+r*Math.sin(a)).toFixed(1)+'" r="3.4"><title>'+esc(p.title)+'</title></circle>';
-  });
-  g+='<circle class="core" cx="'+C+'" cy="'+C+'" r="4"/>';
-  svg.innerHTML='<defs><radialGradient id="sw" cx="'+C+'" cy="'+C+'" r="'+R+'" gradientUnits="userSpaceOnUse">'+
-    '<stop offset="0" stop-color="#F5B8D6" stop-opacity=".0"/><stop offset="1" stop-color="#F5B8D6" stop-opacity=".22"/>'+
-    '</radialGradient></defs>'+g;
-  $('radarnote').textContent=set.length?'Centre is today. Tap a dot to open its paper, or a topic to filter.':'';
-}
-
-function renderControls(){
-  $('controls').hidden=!papers.length;
-  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.w===view.win));
-  $('sort').value=view.sort;
-  const inWin=papers.filter(inWindow);
-  const counts={};
-  inWin.forEach(p=>domainsOf(p).forEach(d=>counts[d]=(counts[d]||0)+1));
-  const nNew=inWin.filter(isNew).length, nFree=inWin.filter(p=>p.oa).length,
-        nCon=inWin.filter(p=>p.kind==='abstract').length;
-  let h='';
-  DOMAINS.forEach(([d])=>{
-    if(counts[d])h+='<button class="chip'+(view.domain===d?' on':'')+'" data-d="'+esc(d)+'">'+esc(d)+'<em>'+counts[d]+'</em></button>';
-  });
-  if(nNew)h+='<button class="chip flag'+(view.newOnly?' on':'')+'" data-f="newOnly">New<em>'+nNew+'</em></button>';
-  if(nFree)h+='<button class="chip flag'+(view.freeOnly?' on':'')+'" data-f="freeOnly">Free to read<em>'+nFree+'</em></button>';
-  if(nCon)h+='<button class="chip flag'+(view.congress?' on':'')+'" data-f="congress">Congress abstracts<em>'+nCon+'</em></button>';
-  $('chips').innerHTML=h;
-}
-
-const BC=['#830051','#2E6E73','#5B2A86','#B5487F','#1F4E79','#4A3F47'];
-function mapHTML(m){
-  const br=(m.branches||[]).map((b,n)=>
-    '<div class="br" style="--bc:'+BC[n%BC.length]+'"><h4>'+esc(b.label)+'</h4><ul>'+
-    (b.points||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
-  return '<div class="map">'+
-    '<div class="mhead"><span class="mroot">'+esc(m.centre||'Summary')+'</span>'+
-    (m.deep?'<span class="msrc deep">Read from the full text</span>':'<span class="msrc">Read from the abstract</span>')+'</div>'+
-    (m.outcome?'<div class="outcome"><span>Outcome</span>'+esc(m.outcome)+'</div>':'')+
-    '<div class="branches">'+br+'</div>'+
-    '<div class="mnote">AI-generated. Check it against the paper before citing.</div>'+
-    '<div class="macts"><button class="mact" data-a="open">Open record</button>'+
-    '<button class="mact" data-a="redo">Redo</button><button class="mact" data-a="drop">Remove</button></div></div>';
-}
-
-function itemHTML(p){
-  const i=papers.indexOf(p), k=dkey(p);
-  const y=Math.floor(k/10000), m=Math.floor(k/100)%100;
-  const when=k?'<span class="m">'+(m?MNAME[m]:'')+'</span><span class="y">'+y+'</span>':'<span class="nd">No date</span>';
-  const src=p.kind==='abstract'?'ACR abstract':p.kind==='preprint'?'Preprint':
-    ({'Letter':'Letter','Editorial':'Editorial','Comment':'Comment','Review':'Review'}[p.ptype]||'');
-  const des=designOf(p);
-  const kind=[src,des==='other'?'':DESIGN_LABEL[des]].filter(Boolean).join(', ');
-  const freeLink=p.pmcid?'https://www.ncbi.nlm.nih.gov/pmc/articles/'+p.pmcid+'/':(p.freeUrl||linkOf(p));
-  const acc=fetchable(p)?'<a class="acc full" href="'+freeLink+'" target="_blank" rel="noopener">Free full text</a>'
-    :p.kind==='abstract'?'<a class="acc pub" href="'+esc(linkOf(p))+'" target="_blank" rel="noopener">Free on ACR</a>'
-    :p.oa?'<a class="acc pub" href="'+esc(freeLink)+'" target="_blank" rel="noopener">Free at publisher</a>'
-    :'<span class="acc closed">Abstract only</span>';
-  const hasText=fetchable(p)||(p.abstract&&p.abstract.length>60)||p.pasted;
-  const label=fetchable(p)?'Map full text':p.pasted?'Map pasted text':hasText?'Map abstract':'Paste text to map';
-  return '<article class="item" data-i="'+i+'" id="p'+i+'">'+
-    '<div class="when">'+when+'</div><div>'+
-    '<div class="meta">'+(isNew(p)?'<span class="newtag">New</span>':'')+
-      (kind?'<span class="kind">'+kind+'</span>':'')+
-      (p.journal?'<span class="jr">'+esc(p.journal)+'</span>':'')+
-      (p.pmid?'<span>PMID '+esc(p.pmid)+'</span>':'')+'</div>'+
-    '<h3><a href="'+esc(linkOf(p))+'" target="_blank" rel="noopener">'+esc(p.title)+'</a></h3>'+
-    '<div class="tags">'+acc+flagsHTML(p,true)+domainsOf(p).map(d=>'<span class="dom">'+esc(d)+'</span>').join('')+
-      (p.map?'':'<button class="mapbtn" data-a="map"'+(hasText?'':' data-paste="1"')+'>'+label+'</button>')+'</div>'+
-    (p.map?mapHTML(p.map):'')+
-    '</div></article>';
-}
-
-function renderList(){
-  const list=shown();
-  $('empty').hidden=!!papers.length||searching;
-  const filtered=view.domain||view.newOnly||view.freeOnly||view.congress;
-  $('count').innerHTML=papers.length?'<span><b>'+list.length+'</b> '+(list.length===1?'paper':'papers')+'</span>'+
-    (filtered?'<button class="clear" id="clearf">Clear filters</button>':''):'';
-  $('list').innerHTML=list.slice(0,showN).map(itemHTML).join('');
-  $('more').hidden=list.length<=showN;
-  if(list.length>showN)$('more').textContent='Show '+Math.min(40,list.length-showN)+' more of '+(list.length-showN);
-}
-
-/* =====================================================================
-   EVIDENCE MAP
-   ===================================================================== */
-const MAP_TOPICS=DOMAINS.map(d=>d[0]).filter(n=>n!=='Trials'&&n!=='Real-world');
-const COLS=COL_ORDER;
-const PLURAL={meta:['meta-analysis','meta-analyses'],posthoc:['post hoc analysis','post hoc analyses'],
-  rct:['randomised trial','randomised trials'],rwe:['real-world cohort','real-world cohorts'],
-  case:['case report or series','case reports or series'],other:['review or other record','reviews or other records']};
-const plural=(k,n)=>n+' '+PLURAL[k][n===1?0:1];
-const listJoin=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
-
-function flagsHTML(p,compact){
-  let h='';
-  if(!compact)h+='<span class="fl '+(p.kind==='abstract'?'con':p.kind==='preprint'?'pre':'peer')+'">'+sourceKind(p)+'</span>';
-  (p.updates||[]).forEach(u=>{h+='<span class="fl red">'+UPDATE_LABEL[u]+'</span>';});
-  const ind=indicationOf(p);
-  if(ind==='outside')h+='<span class="fl out">Outside approved use</span>';
-  else if(ind==='sle'&&!compact)h+='<span class="fl sle">Approved indication</span>';
-  return h;
-}
-function mapSet(){
-  return papers.filter(p=>inWindow(p)&&(view.mapCongress||p.kind!=='abstract')&&(view.mapOutside||indicationOf(p)!=='outside'));
-}
-function levels(max){
-  if(max<=7)return [1,3,6];
-  const a=Math.max(1,Math.round(max*.12)),b=Math.max(a+1,Math.round(max*.33)),c=Math.max(b+1,Math.round(max*.66));
-  return [a,b,c];
-}
-const shade=(n,L)=>!n?'h0':n<=L[0]?'h1':n<=L[1]?'h2':n<=L[2]?'h3':'h4';
-const range=(a,b)=>a===b?String(a):a+'–'+b;
-
-function renderMap(){
-  const box=$('mapView');
-  if(view.drill){box.innerHTML=drillHTML();return;}
-  const set=mapSet();
-  const grid={},rowTot={},colTot={};
-  MAP_TOPICS.forEach(t=>{grid[t]={};COLS.forEach(c=>grid[t][c]=0);rowTot[t]=0;});
-  COLS.forEach(c=>colTot[c]=0);
-  set.forEach(p=>{
-    const d=designOf(p);colTot[d]++;
-    domainsOf(p).forEach(t=>{if(grid[t]){grid[t][d]++;rowTot[t]++;}});
-  });
-  let max=0;MAP_TOPICS.forEach(t=>COLS.forEach(c=>{if(grid[t][c]>max)max=grid[t][c];}));
-  const L=levels(max);
-
-  let rows='';
-  MAP_TOPICS.forEach(t=>{
-    rows+='<tr><th scope="row"><button class="rowbtn" data-act="topic" data-t="'+esc(t)+'">'+esc(t)+'</button></th>';
-    COLS.forEach(c=>{
-      const n=grid[t][c];
-      rows+='<td>'+(n?'<button class="cell '+shade(n,L)+'" data-act="cell" data-t="'+esc(t)+'" data-d="'+c+
-        '" aria-label="'+esc(t)+', '+esc(DESIGN_LABEL[c])+': '+n+'">'+n+'</button>':'<span class="cell h0">–</span>')+'</td>';
-    });
-    rows+='<td class="tot">'+rowTot[t]+'</td></tr>';
-  });
-  const head='<tr><th scope="col" style="width:20%;text-align:left;padding-left:14px">Topic</th>'+
-    COLS.map(c=>'<th scope="col" style="width:11%">'+esc(DESIGN_LABEL[c])+'</th>').join('')+
-    '<th scope="col" style="width:14%">Records</th></tr>';
-  const foot='<tr><th scope="row">All records</th>'+COLS.map(c=>'<td>'+colTot[c]+'</td>').join('')+
-    '<td class="tot">'+set.length+'</td></tr>';
-  const legend=[['h1',range(1,L[0])],['h2',range(L[0]+1,L[1])],['h3',range(L[1]+1,L[2])],['h4',(L[2]+1)+' or more']]
-    .map(([c,t])=>'<span><i class="'+c+'"></i>'+t+(t==='1'?' record':'')+'</span>').join('');
-
-  // insights
-  const winAll=papers.filter(p=>inWindow(p)&&(view.mapCongress||p.kind!=='abstract'));
-  let ins='';
-  const ranked=MAP_TOPICS.filter(t=>rowTot[t]).sort((a,b)=>rowTot[b]-rowTot[a]);
-  if(ranked.length){
-    const t=ranked[0],n=rowTot[t],soft=grid[t].rwe+grid[t].case,hard=grid[t].rct+grid[t].posthoc+grid[t].meta;
-    ins+='<div class="ins"><div class="big">'+n+' of '+set.length+'</div><p>'+esc(t)+' has the deepest evidence base. '+
-      (soft>=n/2?soft+' of its records are real-world cohorts or case reports.':
-       hard+' of its records come from randomised trials, post hoc analyses or meta-analyses.')+'</p>'+
-      '<button data-act="topic" data-t="'+esc(t)+'">See the '+esc(t.toLowerCase())+' papers</button></div>';
-  }
-  const hn=rowTot['Haematological']||0;
-  const parts=COLS.filter(c=>grid['Haematological'][c]).map(c=>plural(c,grid['Haematological'][c]));
-  ins+='<div class="ins"><div class="big">'+hn+'</div><p>'+(hn?'Haematological rests on '+(hn===1?'one record':hn+' records')+': '+listJoin(parts)+'.':
-    'No haematological records in this period.')+'</p>'+
-    (hn?'<button data-act="topic" data-t="Haematological">See the haematological papers</button>':'')+'</div>';
-  const nOut=winAll.filter(p=>indicationOf(p)==='outside').length;
-  if(nOut)ins+='<div class="ins"><div class="big">'+nOut+'</div><p>'+(nOut===1?'record describes':'records describe')+
-    ' use outside the approved SLE indication'+(view.mapOutside?'.':', hidden from the map.')+'</p>'+
-    '<button data-act="flag" data-f="outside">See them</button></div>';
-  const nUpd=winAll.filter(p=>(p.updates||[]).length).length;
-  if(nUpd)ins+='<div class="ins"><div class="big">'+nUpd+'</div><p>'+(nUpd===1?'record has':'records have')+
-    ' a published correction, retraction or expression of concern.</p>'+
-    '<button data-act="flag" data-f="updates">See them</button></div>';
-
-  box.innerHTML=
-    '<div class="mv-head"><h2>Where the evidence is deep, and where it is thin</h2>'+
-    '<p>Every record in the chosen period, counted by topic and by study design. Select a number to see the papers behind it.</p></div>'+
-    '<div class="mv-toggles">'+
-      '<label class="tg"><input type="checkbox" id="mapCon"'+(view.mapCongress?' checked':'')+'> Include congress abstracts</label>'+
-      '<label class="tg"><input type="checkbox" id="mapOut"'+(view.mapOutside?' checked':'')+'> Include outside approved use</label></div>'+
-    '<div class="mv-body"><div class="mv-main">'+
-      '<div class="scroll"><table class="em"><thead>'+head+'</thead><tbody>'+rows+'</tbody><tfoot>'+foot+'</tfoot></table></div>'+
-      '<div class="legend">'+legend+'</div>'+
-      '<div class="defs"><b>Randomised trial</b> includes phase 2 and 3 studies. <b>Post hoc analysis</b> is a later analysis of trial data. '+
-      '<b>Real-world cohort</b> covers registries and observational studies, congress abstracts included. '+
-      '<b>Review or other</b> covers reviews, commentaries and laboratory work. A record can cover several topics, so topic rows add up to more than the last row; '+
-      'records with no topic appear only in the last row. Topic, design and indication are assigned automatically from each title and abstract, so check the paper before relying on a count.</div>'+
-    '</div><aside class="mv-side"><h3>What the map shows</h3>'+ins+'</aside></div>';
-}
-
-function findingOf(p){
-  if(p.map&&p.map.outcome)return {t:p.map.outcome,s:'From the mind map'};
-  const a=(p.abstract||'').replace(/\s+/g,' ').trim();
-  if(!a)return {t:'',s:''};
-  let m=a.match(/(?:conclusions?|interpretation)\s*:\s*(.+)$/i),txt=m?m[1]:'';
-  if(!txt){m=a.match(/results?\s*:\s*(.+?)(?:\s(?:conclusions?|discussion)\s*:|$)/i);txt=m?m[1]:'';}
-  const split=x=>x.split(/(?<=[.!?])\s+(?=[A-Z0-9(])/).filter(Boolean);
-  if(!txt){const ss=split(a);txt=ss[ss.length-1];}
-  const ss=split(txt);
-  let out=ss[0];if(ss[1]&&(out+' '+ss[1]).length<250)out+=' '+ss[1];
-  if(out.length>290)out=out.slice(0,287).replace(/\s\S*$/,'')+'…';
-  return {t:out.trim(),s:'From the abstract'};
-}
-
-function drillSet(){
-  const d=view.drill;
-  let set=d.f?papers.filter(p=>inWindow(p)&&(view.mapCongress||p.kind!=='abstract')):mapSet();
-  if(d.t)set=set.filter(p=>domainsOf(p).includes(d.t));
-  if(d.d)set=set.filter(p=>designOf(p)===d.d);
-  if(d.f==='outside')set=set.filter(p=>indicationOf(p)==='outside');
-  if(d.f==='updates')set=set.filter(p=>(p.updates||[]).length);
-  return set.sort((a,b)=>DESIGN_RANK[designOf(a)]-DESIGN_RANK[designOf(b)]||dkey(b)-dkey(a));
-}
-function drillHTML(){
-  const d=view.drill,set=drillSet();
-  const title=d.f==='outside'?'Outside approved use':d.f==='updates'?'Corrections and retractions':(d.t||'All topics');
-  const sub=d.d?DESIGN_LABEL[d.d]:'';
-  const withN=set.map(patientsOf).filter(n=>n!==null);
-  const total=withN.reduce((a,b)=>a+b,0),largest=withN.length?Math.max(...withN):0;
-  const designsHere=COLS.filter(c=>set.some(p=>designOf(p)===c)).map(c=>plural(c,set.filter(p=>designOf(p)===c).length));
-  const rows=set.slice(0,drillN).map(p=>{
-    const i=papers.indexOf(p),n=patientsOf(p),f=findingOf(p);
-    return '<tr><th scope="row" style="font-weight:400">'+
-      '<div class="pt"><a href="'+esc(linkOf(p))+'" target="_blank" rel="noopener">'+esc(p.title)+'</a></div>'+
-      '<div class="sub">'+[p.journal?'<i>'+esc(p.journal)+'</i>':'',esc(fmtDate(p))].filter(Boolean).join(', ')+'</div>'+
-      '<div>'+flagsHTML(p,false)+'</div>'+
-      '<div class="acts"><button data-act="list" data-i="'+i+'">Show in papers</button>'+
-      (p.map?'<button data-act="record" data-i="'+i+'">Open record</button>':'')+'</div></th>'+
-      '<td data-l="Design"><div>'+esc(DESIGN_LABEL[designOf(p)])+'</div></td>'+
-      '<td data-l="Patients"><div>'+(n!==null?'<div class="num">'+n.toLocaleString('en-GB')+'</div>':'<div class="sub">Not stated</div>')+'</div></td>'+
-      '<td data-l="What it found"><div>'+(f.t?esc(f.t)+'<div class="sub">'+f.s+'</div>':'<div class="sub">No abstract available</div>')+'</div></td></tr>';
-  }).join('');
-  return '<button class="back" data-act="back">Evidence map</button>'+
-    '<div class="mv-head" style="margin-top:12px"><h2>'+esc(title)+(sub?'<span style="color:var(--muted)">, '+esc(sub.toLowerCase())+'</span>':'')+'</h2>'+
-    (designsHere.length?'<p>'+esc(listJoin(designsHere))+'.</p>':'')+'</div>'+
-    '<div class="stats">'+
-      '<div class="stat"><b>'+set.length+'</b><span>'+(set.length===1?'record':'records')+'</span></div>'+
-      '<div class="stat"><b>'+total.toLocaleString('en-GB')+'</b><span>patients across the '+withN.length+' '+(withN.length===1?'record that reports':'records that report')+' a number</span></div>'+
-      '<div class="stat"><b>'+largest.toLocaleString('en-GB')+'</b><span>patients in the largest</span></div></div>'+
-    (set.length?'<div class="scroll"><table class="ev"><thead><tr>'+
-      '<th scope="col" style="width:38%">Paper</th><th scope="col" style="width:13%">Design</th>'+
-      '<th scope="col" style="width:10%">Patients</th><th scope="col" style="width:39%">What it found</th></tr></thead>'+
-      '<tbody>'+rows+'</tbody></table></div>':'<p class="defs" style="margin-top:20px">Nothing matches in this period.</p>')+
-    (set.length>drillN?'<button class="more" data-act="more">Show '+Math.min(60,set.length-drillN)+' more of '+(set.length-drillN)+'</button>':'')+
-    '<div class="defs" style="margin-top:12px"><b>Peer-reviewed</b> means published in a journal. <b>Congress abstract</b> means presented at a meeting and not peer-reviewed. '+
-    '<b>Correction published</b> means the journal issued an erratum; read it alongside the paper. <b>Approved indication</b> means the record concerns SLE; '+
-    '<b>Outside approved use</b> means it concerns another condition or cutaneous lupus without SLE. Patient numbers are the first sample size stated in the title or abstract.</div>';
-}
-function fmtDate(p){const k=dkey(p);if(!k)return '';const y=Math.floor(k/10000),m=Math.floor(k/100)%100;return (m?MNAME[m]+' ':'')+y;}
-
-function renderTabs(){
-  $('tabs').hidden=!papers.length;
-  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===view.tab));
-  const map=view.tab==='map';
-  $('papersView').hidden=map;$('mapView').hidden=!map;
-  $('chips').hidden=map;$('sort').hidden=map;
-}
-function render(){
-  renderHero();renderSources();renderRadar();renderTabs();renderControls();
-  if(view.tab==='map')renderMap();else renderList();
-}
-
-function jumpTo(i){
-  const p=papers[i]; if(!p)return;
-  view.tab='papers';view.drill=null;
-  let list=shown();
-  if(!list.includes(p)){view.domain='';view.newOnly=false;view.freeOnly=false;view.congress=false;list=shown();}
-  if(!list.includes(p)){view.win='all';list=shown();}
-  const pos=list.indexOf(p);
-  if(pos>=showN)showN=pos+10;
-  saveView();render();
-  const el=document.getElementById('p'+i);
-  if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1700);}
-}
-
-/* =====================================================================
-   MIND MAPS (Gemini, free tier)
-   ===================================================================== */
 async function fullText(pmcid){
   if(!pmcid)return null;
   try{
@@ -1310,21 +930,565 @@ async function pickModel(key){
   return best;
 }
 
-async function makeMap(i,btn){
-  const p=papers[i];
+
+/* =====================================================================
+   VIEW
+   ===================================================================== */
+const isNew=p=>!!(meta.newSince&&p.addedAt&&p.addedAt>meta.newSince);
+const fetchable=p=>!!(p.inpmc&&p.pmcid);
+const linkOf=p=>p.url||(p.pmid?'https://pubmed.ncbi.nlm.nih.gov/'+p.pmid+'/':(p.doi?'https://doi.org/'+p.doi:'#'));
+const freeLinkOf=p=>p.pmcid?'https://www.ncbi.nlm.nih.gov/pmc/articles/'+p.pmcid+'/':(p.freeUrl||linkOf(p));
+const inWindow=p=>{const c=cutoff(view.win);return !c||dkey(p)>=c||dkey(p)===0;};
+const keyOf=p=>fp(p);
+const byKey=k=>papers.find(p=>fp(p)===k);
+const reduced=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const ORGANS=[
+ {t:'Neuropsychiatric',lab:'Brain',x:118,y:27,lx:8,ly:27,a:'start'},
+ {t:'Haematological',lab:'Blood',x:69,y:117,lx:8,ly:104,a:'start'},
+ {t:'Joints',lab:'Joints',x:98,y:230,lx:8,ly:230,a:'start'},
+ {t:'Cardiopulmonary',lab:'Heart, lungs',x:126,y:88,lx:228,ly:70,a:'end'},
+ {t:'Renal',lab:'Kidneys',x:118,y:138,lx:228,ly:128,a:'end'},
+ {t:'Skin',lab:'Skin',x:171,y:150,lx:228,ly:186,a:'end'}];
+const OTHER_T=['Safety','Steroid sparing','Disease activity','Biomarker','Pregnancy','Dosing'];
+const MAP_TOPICS=DOMAINS.map(d=>d[0]).filter(n=>n!=='Trials'&&n!=='Real-world');
+const COLS=COL_ORDER;
+const DES_COL={rct:'#0b2239',posthoc:'#2b4a6b',meta:'#4f7a99',rwe:'#0e7c7b',case:'#6fb7b4',other:'#c4cdd5'};
+const KIND_LABEL={peer:'Peer-reviewed',abstract:'Congress abstract',preprint:'Preprint'};
+const kindOf=p=>p.kind==='abstract'?'abstract':p.kind==='preprint'?'preprint':'peer';
+const PLURAL={meta:['meta-analysis','meta-analyses'],posthoc:['post hoc analysis','post hoc analyses'],
+  rct:['randomised trial','randomised trials'],rwe:['real-world cohort','real-world cohorts'],
+  case:['case report or series','case reports or series'],other:['review or other record','reviews or other records']};
+const plural=(k,n)=>n+' '+PLURAL[k][n===1?0:1];
+const listJoin=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const ICON={ext:'<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9 3h4v4M13 3L7 9M12 9.5V13H3V4h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ map:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.5"/><circle cx="2.8" cy="3.5" r="1.4" stroke="currentColor" stroke-width="1.3"/><circle cx="13.2" cy="3.5" r="1.4" stroke="currentColor" stroke-width="1.3"/><circle cx="2.8" cy="12.5" r="1.4" stroke="currentColor" stroke-width="1.3"/><circle cx="13.2" cy="12.5" r="1.4" stroke="currentColor" stroke-width="1.3"/><path d="M6.3 6.6L4 4.6M9.7 6.6L12 4.6M6.3 9.4L4 11.4M9.7 9.4L12 11.4" stroke="currentColor" stroke-width="1.2"/></svg>',
+ copy:'<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 3.2V2.8A1.3 1.3 0 0 0 9.2 1.5H3.3A1.8 1.8 0 0 0 1.5 3.3v5.9a1.3 1.3 0 0 0 1.3 1.3h.4" stroke="currentColor" stroke-width="1.5"/></svg>',
+ lock:'<svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 4.9-.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'};
+
+function base(){
+  return papers.filter(p=>inWindow(p)&&(!view.kinds.length||view.kinds.includes(kindOf(p)))
+    &&(!view.freeOnly||p.oa)&&(!view.newOnly||isNew(p))&&(!view.hideOutside||indicationOf(p)!=='outside'));
+}
+function shown(){
+  const list=base().filter(p=>(!view.topics.length||domainsOf(p).some(t=>view.topics.includes(t)))
+    &&(!view.designs.length||view.designs.includes(designOf(p))));
+  const n=p=>patientsOf(p)??-1;
+  if(view.sort==='old')list.sort((a,b)=>dkey(a)-dkey(b));
+  else if(view.sort==='n')list.sort((a,b)=>n(b)-n(a)||dkey(b)-dkey(a));
+  else if(view.sort==='des')list.sort((a,b)=>DESIGN_RANK[designOf(a)]-DESIGN_RANK[designOf(b)]||dkey(b)-dkey(a));
+  else list.sort((a,b)=>dkey(b)-dkey(a));
+  return list;
+}
+const anyFilter=()=>view.topics.length||view.designs.length||view.kinds.length||view.freeOnly||view.newOnly||view.hideOutside;
+function clearFilters(){view.topics=[];view.designs=[];view.kinds=[];view.freeOnly=view.newOnly=view.hideOutside=false;}
+
+function fmtWhen(t){
+  const d=new Date(t),now=new Date();
+  const hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  if(d.toDateString()===now.toDateString())return 'today at '+hm;
+  const y=new Date(now.getTime()-DAY);
+  if(d.toDateString()===y.toDateString())return 'yesterday at '+hm;
+  return d.getDate()+' '+MNAME[d.getMonth()+1]+(d.getFullYear()!==now.getFullYear()?' '+d.getFullYear():'')+' at '+hm;
+}
+function fmtDate(p){const k=dkey(p);if(!k)return '';const y=Math.floor(k/10000),m=Math.floor(k/100)%100,d=k%100;return (d&&m?d+' ':'')+(m?MNAME[m]+' ':'')+y;}
+function dateCell(p){const k=dkey(p);if(!k)return '<b>No date</b>';const y=Math.floor(k/10000),m=Math.floor(k/100)%100,d=k%100;
+  return '<b>'+(m?(d?d+' ':'')+MNAME[m]:'')+'</b>'+y;}
+function authLine(p){
+  if(!p.au||!p.au.length)return '';
+  const more=(p.nau||p.au.length)-p.au.length;
+  return p.au.join(', ')+(more>0?', … +'+more:'');
+}
+function badges(p){
+  const d=designOf(p);
+  let h='<span class="bdg ds" style="--c:'+DES_COL[d]+'"><i></i>'+esc(DESIGN_LABEL[d])+'</span>';
+  if(isNew(p))h='<span class="bdg new">New</span>'+h;
+  if(p.kind==='abstract')h+='<span class="bdg con">Congress abstract</span>';
+  if(p.kind==='preprint')h+='<span class="bdg pre">Preprint</span>';
+  (p.updates||[]).forEach(u=>{h+='<span class="bdg cor">'+esc(UPDATE_LABEL[u])+'</span>';});
+  if(indicationOf(p)==='outside')h+='<span class="bdg out">Outside approved use</span>';
+  if(p.map)h+='<span class="bdg map">Mind map</span>';
+  return h;
+}
+function countUp(root){
+  if(reduced())return;
+  root.querySelectorAll('[data-count]').forEach(el=>{
+    const to=+el.dataset.count;if(!(to>0))return;const t0=performance.now(),D=650;
+    const step=t=>{const k=Math.min(1,(t-t0)/D),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString('en-GB');if(k<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);});
+}
+
+/* ---------- hero ---------- */
+function renderHero(){
+  const n=papers.length,nNew=papers.filter(isNew).length;
+  if(!searching)$('go').textContent=meta.fullDone?'Check for new papers':'Pull everything published';
+  $('full').hidden=!meta.fullDone;
+  if(!meta.lastSearch){
+    $('fresh').innerHTML=n?'<b>'+n+'</b> records saved from an earlier version. Pull everything once to fill the gaps.':'';
+    return;
+  }
+  $('fresh').innerHTML='<b>'+n+'</b> records. Updated '+fmtWhen(meta.lastSearch)+'.'+
+    (nNew?' <span class="nw">'+nNew+' new</span> since the check before.':'');
+}
+function renderSources(){
+  const box=$('sources');
+  const st=Object.keys(srcState).length?srcState:(meta.sources||{});
+  let h=meta.lastSearch?'<span>Last scan '+fmtWhen(meta.lastSearch)+'</span>':'';
+  if(Object.keys(st).length)h+=SOURCES.map(s=>{
+    const x=st[s.id]||{state:'wait',n:0};
+    if(x.state==='err'&&s.id==='acr')return '<span class="pill err"><i></i>ACR blocked · <a href="'+ACR+'/?s=anifrolumab" target="_blank" rel="noopener">search on ACR</a></span>';
+    const lab=x.state==='run'?'searching':x.state==='err'?'no response':x.state==='ok'?x.n:'waiting';
+    return '<span class="pill '+x.state+'" title="'+esc(s.name)+': '+esc(String(lab))+'"><i></i>'+esc(s.name.replace(' abstracts',''))+'</span>';
+  }).join('');
+  box.innerHTML=h;
+}
+
+/* ---------- radar ----------
+   Centre is today; distance from the centre is age within the chosen period.
+   Each sector is a topic. Every dot is a real paper. A sweep circles it, and each
+   dot flashes as the sweep passes. */
+let radarSig='';
+const CX=270,CY=210,RR=168,R0=14;
+function renderRadar(){
+  const sig=papers.length+'|'+view.win+'|'+(meta.lastSearch||0)+'|'+papers.filter(p=>p.map).length;
+  if(sig===radarSig){radarSel();return;}
+  radarSig=sig;
+  const svg=$('radar'),set=papers.filter(inWindow),now=Date.now();
+  let start;
+  if(view.win==='all'){const ks=set.map(dkey).filter(Boolean);start=ks.length?new Date(Math.floor(Math.min(...ks)/10000),0,1).getTime():now-5*365*DAY;}
+  else start=now-parseInt(view.win,10)*DAY;
+  const span=Math.max(DAY,now-start);
+  const rOf=t=>R0+Math.min(1,Math.max(0,(now-t)/span))*(RR-R0);
+  const counts={};
+  set.forEach(p=>{const d=domainsOf(p)[0]||'Other';counts[d]=(counts[d]||0)+1;});
+  const secs=DOMAINS.map(d=>d[0]).filter(d=>counts[d]);
+  if(counts.Other)secs.push('Other');
+  const nS=Math.max(secs.length,1),step=360/nS;
+  let g='';
+  const yNow=new Date().getFullYear(),years=[];
+  for(let y=yNow;y>=1990;y--){const t=new Date(y,0,1).getTime();if(t<start)break;years.push([y,rOf(t)]);}
+  const every=years.length>12?2:1;
+  years.forEach(([y,r],i)=>{g+='<circle cx="'+CX+'" cy="'+CY+'" r="'+r.toFixed(1)+'" fill="none" stroke="rgba(170,220,232,.13)"/>';
+    if(i%every===0)g+='<text class="yl" x="'+(CX+3)+'" y="'+(CY-r+10).toFixed(1)+'">'+y+'</text>';});
+  g+='<circle cx="'+CX+'" cy="'+CY+'" r="'+RR+'" fill="none" stroke="rgba(170,220,232,.34)"/>';
+  const pt=(deg,r)=>[CX+r*Math.sin(deg*Math.PI/180),CY-r*Math.cos(deg*Math.PI/180)];
+  secs.forEach((s,i)=>{
+    const [x1,y1]=pt(i*step,R0),[x2,y2]=pt(i*step,RR);
+    g+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="rgba(170,220,232,.1)"/>';
+    const mid=i*step+step/2,[lx,ly]=pt(mid,RR+18),sn=Math.sin(mid*Math.PI/180);
+    g+='<text class="sl" data-d="'+esc(s)+'" x="'+lx.toFixed(1)+'" y="'+(ly+3.5).toFixed(1)+'" text-anchor="'+(sn>.25?'start':sn<-.25?'end':'middle')+'">'+esc(s)+'</text>';
+  });
+  g+='<g class="sweep">';
+  for(let i=0;i<10;i++){const a0=-44+i*4.4,a1=a0+4.8,[x0,y0]=pt(a0,RR),[x1,y1]=pt(a1,RR);
+    g+='<path d="M'+CX+' '+CY+'L'+x0.toFixed(1)+' '+y0.toFixed(1)+'A'+RR+' '+RR+' 0 0 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+'Z" fill="rgba(95,209,201,'+(0.012+i*0.016).toFixed(3)+')"/>';}
+  g+='<line x1="'+CX+'" y1="'+CY+'" x2="'+CX+'" y2="'+(CY-RR)+'" stroke="rgba(127,224,216,.75)" stroke-width="1.2"/></g>';
+  const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0)/4294967295;};
+  let pings='',dots='';
+  set.forEach(p=>{
+    const si=secs.indexOf(domainsOf(p)[0]||'Other');if(si<0)return;
+    const t=dkey(p)?keyToTime(dkey(p)):now-span*.98;
+    const r=rOf(t),deg=si*step+step*(.12+.76*hash(fp(p))),[x,y]=pt(deg,r);
+    if(set.length<=400)pings+='<circle class="ping" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4" fill="none" stroke="#7fe0d8" stroke-width="1.4" style="animation-delay:'+(deg/360*6).toFixed(2)+'s"/>';
+    dots+='<circle class="dot" data-k="'+esc(fp(p))+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.6"/>';
+  });
+  g+=pings+dots+'<circle cx="'+CX+'" cy="'+CY+'" r="3.5" fill="#7fe0d8"/>';
+  svg.innerHTML=g;
+  $('radarnote').textContent=set.length?'Centre is today. Select a dot to open its paper, or a topic to filter.':'';
+  radarSel();
+}
+function radarSel(){
+  const vis=new Set(shown().map(fp));
+  document.querySelectorAll('#radar .dot').forEach(d=>{
+    const p=byKey(d.dataset.k);if(!p)return;const on=d.dataset.k===view.sel&&view.tab==='papers';
+    d.setAttribute('r',on?6:3.6);d.setAttribute('fill',on?'#fff':isNew(p)?'#5fd1c9':'#d3e4ea');
+    if(on){d.setAttribute('stroke','#5fd1c9');d.setAttribute('stroke-width','3');}else d.removeAttribute('stroke');
+    d.classList.toggle('dim',view.tab==='papers'&&anyFilter()&&!vis.has(d.dataset.k));
+  });
+  document.querySelectorAll('#radar .sl').forEach(l=>l.classList.toggle('on',view.topics.length===1&&view.topics[0]===l.dataset.d));
+}
+$('radar').addEventListener('mousemove',e=>{
+  const d=e.target.closest&&e.target.closest('.dot'),t=$('rtip');if(!d){t.style.opacity=0;return;}
+  const p=byKey(d.dataset.k);if(!p)return;
+  t.innerHTML='<b>'+esc(p.title.length>110?p.title.slice(0,108)+'…':p.title)+'</b><br>'+esc([p.journal,fmtDate(p)].filter(Boolean).join(' · '));
+  const b=$('radar').parentElement.getBoundingClientRect();
+  t.style.left=Math.max(4,Math.min(e.clientX-b.left+12,b.width-280))+'px';t.style.top=(e.clientY-b.top+14)+'px';t.style.opacity=1;
+});
+$('radar').addEventListener('mouseleave',()=>{$('rtip').style.opacity=0;});
+$('radar').addEventListener('click',e=>{
+  const d=e.target.closest('.dot');if(d){selectPaper(d.dataset.k,true);return;}
+  const l=e.target.closest('.sl');if(!l)return;
+  const s=l.dataset.d;view.tab='papers';
+  if(MAP_TOPICS.includes(s)){const on=view.topics.length===1&&view.topics[0]===s;view.topics=on?[]:[s];view.designs=[];}
+  else if(s==='Trials'){view.topics=[];view.designs=['rct','posthoc'];}
+  else if(s==='Real-world'){view.topics=[];view.designs=['rwe','case'];}
+  else{view.topics=[];view.designs=[];}
+  showN=60;saveView();render();scrollWs();
+});
+const scrollWs=()=>{const w=document.querySelector('.ws');if(w&&w.scrollIntoView)w.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});};
+
+/* ---------- filters + body map ---------- */
+function bodyMap(b){
+  let h='<svg viewBox="0 0 236 300" role="group" aria-label="Body map. Select an organ to filter."><g class="sil">'+
+   '<circle cx="118" cy="28" r="17"/><rect x="111" y="42" width="14" height="14" rx="4"/>'+
+   '<path d="M84 60Q118 52 152 60L147 150Q118 158 89 150Z"/><path d="M89 148L147 148L150 178L86 178Z"/></g>'+
+   '<g stroke="#e3e9ee" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M88 66L71 118L62 168" stroke-width="13"/><path d="M148 66L165 118L174 168" stroke-width="13"/>'+
+   '<path d="M103 176L99 232L97 288" stroke-width="17"/><path d="M133 176L137 232L139 288" stroke-width="17"/></g>';
+  ORGANS.forEach((o,i)=>{
+    const n=b.filter(p=>domainsOf(p).includes(o.t)).length,on=view.topics.includes(o.t);
+    const r=n?Math.min(13,4.5+1.9*Math.sqrt(n)):4.5;
+    const w=String(o.lab+' '+n).length*6.2;
+    const ex=o.a==='start'?o.lx+w+4:o.lx-w-4;
+    const bend=o.a==='start'?Math.min(ex+6,o.x-r-2):Math.max(ex-6,o.x+r+2);
+    h+='<g class="hs'+(on?' on':'')+(n?'':' z')+'" data-t="'+o.t+'" role="button" tabindex="0" aria-pressed="'+on+'" aria-label="'+o.t+', '+n+' records">'+
+      '<title>'+o.t+': '+n+' '+(n===1?'record':'records')+'</title>'+
+      '<polyline class="ld" fill="none" points="'+ex.toFixed(0)+','+(o.ly-4)+' '+bend.toFixed(0)+','+(o.ly-4)+' '+o.x+','+o.y+'"/>'+
+      (n?'<circle class="hp" cx="'+o.x+'" cy="'+o.y+'" r="'+r.toFixed(1)+'" style="animation-delay:'+(i*.4)+'s"/>':'')+
+      '<circle class="c" cx="'+o.x+'" cy="'+o.y+'" r="'+r.toFixed(1)+'"/>'+
+      '<text class="lt" x="'+o.lx+'" y="'+o.ly+'" text-anchor="'+o.a+'">'+o.lab+' <tspan>'+n+'</tspan></text>'+
+      '<circle cx="'+o.x+'" cy="'+o.y+'" r="15" fill="transparent"/></g>';
+  });
+  return '<div class="bm">'+h+'</svg></div><p class="bmcap">Select an organ to filter. Dot size follows the number of records; a dashed dot means none yet.</p>';
+}
+function renderSide(){
+  const b=base(),pb=papers.filter(inWindow);
+  const maxT=Math.max(1,...OTHER_T.map(t=>b.filter(p=>domainsOf(p).includes(t)).length));
+  const fi=(on,lab,n,attr,bar)=>'<button class="fi'+(on?' on':'')+(n===0?' zero':'')+'" '+attr+' aria-pressed="'+on+'"><span class="cb"></span><span class="lb">'+lab+'</span>'+
+    (bar!=null?'<span class="bar2"><span style="width:'+Math.round(100*bar)+'%"></span></span>':'')+'<span class="n">'+n+'</span></button>';
+  let h='<div class="fg"><div class="fh"><h3>Organ</h3>'+(anyFilter()?'<button class="clear" data-a="clear">Clear all</button>':'')+'</div>'+bodyMap(b)+'</div>';
+  h+='<div class="fg"><div class="fh"><h3>Other topics</h3></div>';
+  OTHER_T.forEach(t=>{const n=b.filter(p=>domainsOf(p).includes(t)).length;h+=fi(view.topics.includes(t),esc(t),n,'data-f="t" data-v="'+esc(t)+'"',n/maxT);});
+  h+='</div><div class="fg"><div class="fh"><h3>Study design</h3></div>';
+  COLS.forEach(d=>{const n=b.filter(p=>designOf(p)===d).length;h+=fi(view.designs.includes(d),'<span class="dsw" style="background:'+DES_COL[d]+'"></span>'+esc(DESIGN_LABEL[d]),n,'data-f="d" data-v="'+d+'"');});
+  h+='</div><div class="fg"><div class="fh"><h3>Source</h3></div>';
+  ['peer','abstract','preprint'].forEach(k=>{const n=pb.filter(p=>kindOf(p)===k).length;if(n||view.kinds.includes(k))h+=fi(view.kinds.includes(k),KIND_LABEL[k],n,'data-f="k" data-v="'+k+'"');});
+  h+='</div><div class="fg"><div class="fh"><h3>Show</h3></div>'+
+    fi(view.newOnly,'New since the last check',pb.filter(isNew).length,'data-f="new"')+
+    fi(view.freeOnly,'Free to read only',pb.filter(p=>p.oa).length,'data-f="free"')+
+    fi(view.hideOutside,'Hide outside approved use',pb.filter(p=>indicationOf(p)==='outside').length,'data-f="out"')+'</div>';
+  $('side').innerHTML=h;
+}
+function toggleIn(arr,v){const i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else arr.push(v);}
+$('side').addEventListener('click',e=>{
+  if(e.target.closest('[data-a="clear"]')){clearFilters();showN=60;saveView();render();return;}
+  const hs=e.target.closest('.hs');if(hs){toggleIn(view.topics,hs.dataset.t);showN=60;saveView();render();return;}
+  const b=e.target.closest('.fi');if(!b)return;const f=b.dataset.f,v=b.dataset.v;
+  if(f==='t')toggleIn(view.topics,v);else if(f==='d')toggleIn(view.designs,v);else if(f==='k')toggleIn(view.kinds,v);
+  else if(f==='new')view.newOnly=!view.newOnly;else if(f==='free')view.freeOnly=!view.freeOnly;else if(f==='out')view.hideOutside=!view.hideOutside;
+  showN=60;saveView();render();
+});
+$('side').addEventListener('keydown',e=>{const hs=e.target.closest('.hs');if(hs&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleIn(view.topics,hs.dataset.t);saveView();render();}});
+
+/* ---------- papers list ---------- */
+function renderEmpty(){
+  if(view.tab!=='papers'||papers.length)return;
+  $('main').innerHTML='<div class="empty"><h2>Nothing on the radar yet</h2><p>'+(searching?'Searching now. The first run pulls everything ever published on anifrolumab and Saphnelo, which takes about a minute.':
+    'Press Pull everything published. The first run gathers everything on anifrolumab and Saphnelo from PubMed, Europe PMC, Crossref and ACR abstracts, which takes about a minute. After that, each check only fetches what is new.')+'</p></div>';
+}
+function renderList(){
+  if(!papers.length){renderEmpty();return;}
+  const list=shown();
+  if(!list.some(p=>fp(p)===view.sel))view.sel=list[0]?fp(list[0]):'';
+  const chip=(lab,x,v)=>'<span class="chip">'+esc(lab)+'<button data-x="'+x+'"'+(v!=null?' data-v="'+esc(v)+'"':'')+' aria-label="Remove filter '+esc(lab)+'">×</button></span>';
+  const chips=view.topics.map(t=>chip(t,'t',t)).join('')+view.designs.map(d=>chip(DESIGN_LABEL[d],'d',d)).join('')+
+    view.kinds.map(k=>chip(KIND_LABEL[k],'k',k)).join('')+(view.newOnly?chip('New','new'):'')+(view.freeOnly?chip('Free to read','free'):'')+(view.hideOutside?chip('Approved use only','out'):'');
+  const o=(v,l)=>'<option value="'+v+'"'+(view.sort===v?' selected':'')+'>'+l+'</option>';
+  let h='<div class="lh"><span class="cnt"><b>'+list.length+'</b> '+(list.length===1?'paper':'papers')+'</span>'+chips+'<span class="sp"></span>'+
+    '<select class="sel" id="sort" aria-label="Sort order">'+o('new','Newest first')+o('old','Oldest first')+o('n','Most patients')+o('des','By study design')+'</select></div><div class="rows" id="rows">';
+  if(!list.length)h+='<div class="empty"><h2>No papers match</h2><p>Try a longer period, or clear the filters.</p></div>';
+  list.slice(0,showN).forEach(p=>{
+    const n=patientsOf(p),au=authLine(p);
+    h+='<div class="row'+(fp(p)===view.sel?' on':'')+'" data-k="'+esc(fp(p))+'" tabindex="0"><div class="dt">'+dateCell(p)+'</div><div>'+
+      '<div class="ti">'+esc(p.title)+'</div>'+
+      '<div class="mt">'+(au?'<span>'+esc(au)+'</span><span>·</span>':'')+(p.journal?'<span class="j">'+esc(p.journal)+'</span>':'')+
+      (p.oa?'<span>·</span><span class="free">'+ICON.lock+'Free to read</span>':'')+'</div>'+
+      '<div class="bd">'+badges(p)+'</div></div>'+
+      '<div class="nn'+(n==null?' na':'')+'"><b>'+(n==null?'–':n.toLocaleString('en-GB'))+'</b><span>'+(n==null?'not stated':n===1?'patient':'patients')+'</span></div></div>';
+  });
+  if(list.length>showN)h+='<button class="btn more" data-a="more">Show '+Math.min(60,list.length-showN)+' more of '+(list.length-showN)+'</button>';
+  h+='</div>';
+  $('main').innerHTML=h;
+  $('sort').onchange=e=>{view.sort=e.target.value;saveView();renderList();renderDetail();};
+}
+function selectPaper(k,scroll){
+  const p=byKey(k);if(!p)return;
+  view.tab='papers';view.sel=k;view.dtab='overview';
+  if(!shown().includes(p)){clearFilters();}
+  if(!shown().includes(p)){view.win='all';}
+  const pos=shown().indexOf(p);if(pos>=showN)showN=pos+10;
+  saveView();render();
+  if(scroll){scrollWs();const el=[...document.querySelectorAll('.row')].find(r=>r.dataset.k===k);
+    if(el){el.scrollIntoView({block:'nearest'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1500);}}
+}
+$('main').addEventListener('click',e=>{
+  const x=e.target.closest('[data-x]');
+  if(x){const f=x.dataset.x,v=x.dataset.v;
+    if(f==='t')view.topics=view.topics.filter(t=>t!==v);else if(f==='d')view.designs=view.designs.filter(t=>t!==v);
+    else if(f==='k')view.kinds=view.kinds.filter(t=>t!==v);else if(f==='new')view.newOnly=false;else if(f==='free')view.freeOnly=false;else if(f==='out')view.hideOutside=false;
+    saveView();render();return;}
+  if(e.target.closest('[data-a="more"]')){showN+=60;renderList();return;}
+  const r=e.target.closest('.row');
+  if(r){view.sel=r.dataset.k;view.dtab='overview';openQ.clear();saveView();
+    document.querySelectorAll('.row.on').forEach(x=>x.classList.remove('on'));r.classList.add('on');
+    renderDetail();radarSel();if(window.innerWidth<980)$('right').scrollIntoView({behavior:reduced()?'auto':'smooth'});return;}
+  const c=e.target.closest('.cell');if(c){view.cell={t:c.dataset.t,d:c.dataset.d};cellN=40;saveView();renderMap();renderMapSide();return;}
+  const t=e.target.closest('[data-row]');if(t){view.cell={t:t.dataset.row,d:''};cellN=40;saveView();renderMap();renderMapSide();return;}
+  const q=e.target.closest('[data-q]');if(q){view.cell={t:'',d:'',f:q.dataset.q};cellN=40;saveView();renderMap();renderMapSide();return;}
+  const mt=e.target.closest('[data-mt]');
+  if(mt){if(mt.dataset.mt==='con')view.mapCongress=!view.mapCongress;else view.mapOutside=!view.mapOutside;saveView();renderMap();renderMapSide();}
+});
+$('main').addEventListener('keydown',e=>{const r=e.target.closest('.row');if(r&&e.key==='Enter')r.click();});
+
+/* ---------- detail panel ---------- */
+const openQ=new Set();
+let busy=null,perr=null,pasteFor=null,lastShown='';
+function findingOf(p){
+  const a=(p.abstract||'').replace(/\s+/g,' ').trim();
+  if(!a)return null;
+  let m=a.match(/(?:conclusions?|interpretation)\s*:\s*(.+)$/i),txt=m?m[1]:'',src=m?'Abstract · Conclusion':'';
+  if(!txt){m=a.match(/results?\s*:\s*(.+?)(?:\s(?:conclusions?|discussion)\s*:|$)/i);txt=m?m[1]:'';src=m?'Abstract · Results':'';}
+  const split=x=>x.split(/(?<=[.!?])\s+(?=[A-Z0-9(])/).filter(Boolean);
+  if(!txt){const ss=split(a);txt=ss[ss.length-1];src='Abstract · last sentence';}
+  const ss=split(txt);
+  let out=ss[0]||'';if(ss[1]&&(out+' '+ss[1]).length<260)out+=' '+ss[1];
+  if(out.length>320)out=out.slice(0,317).replace(/\s\S*$/,'')+'…';
+  return {t:out.trim(),s:src};
+}
+function hasText(p){return fetchable(p)||(p.abstract&&p.abstract.length>60)||!!p.pasted;}
+function mapLabel(p){return fetchable(p)?'Mind map from full text':p.pasted?'Mind map from pasted text':hasText(p)?'Mind map from abstract':'Paste text for a mind map';}
+function quoteHTML(f){
+  if(!f.q)return '';
+  let q=esc(f.q);
+  if(f.hl){const i=f.q.toLowerCase().indexOf(String(f.hl).toLowerCase());if(i>=0)q=esc(f.q.slice(0,i))+'<mark>'+esc(f.q.slice(i,i+String(f.hl).length))+'</mark>'+esc(f.q.slice(i+String(f.hl).length));}
+  return '<div class="qt"><div><div><p>“'+q+'”</p><div class="w'+(f.ok===false?' bad':'')+'">'+esc(f.src||'')+
+    (f.ok===false?' · not found word for word in the text, so check the paper':'')+'</div></div></div></div>';
+}
+function recordFields(p){
+  const r=(p.map&&p.map.record)||{},msrc=(p.map&&p.map.src)||'Mind map';
+  const mf=(k,lab)=>{const x=r[k];const v=fval(x).trim();if(!v)return null;
+    return {k:lab,v,q:x&&typeof x==='object'?x.quote||'':'',ok:x&&typeof x==='object'?x.ok!==false:undefined,src:'Mind map · '+msrc,ai:true};};
+  designOf(p);const n=patientsOf(p);indicationOf(p);
+  const out=[];
+  const md=mf('design','Design');
+  out.push(md&&md.q?md:{k:'Design',v:md?md.v:DESIGN_LABEL[designOf(p)],ai:!!md,q:p._dq&&p._dq.q,src:p._dq&&p._dq.src,ok:true});
+  out.push({k:'Patients',v:n==null?'Not stated':n.toLocaleString('en-GB'),q:p._nq&&p._nq.q,src:p._nq&&(p._nq.ai?'Mind map · '+msrc:p._nq.src),ok:p._nq?p._nq.ok:undefined,hl:n!=null?String(n):'',count:n});
+  const ind=indicationOf(p);
+  out.push({k:'Indication',v:ind==='outside'?'Outside approved use':ind==='sle'?'SLE (approved indication)':'Not stated',q:p._iq&&p._iq.q,src:p._iq&&p._iq.src,ok:true});
+  [['population','Population'],['prior_treatment','Prior treatment'],['outcome_measure','Outcome measure'],['follow_up','Follow-up'],['limitations','Limitations']]
+    .forEach(([k,l])=>{const f=mf(k,l);if(f)out.push(f);});
+  return out;
+}
+function renderDetail(){
+  const box=$('right');box.className='det';
+  if(view.tab!=='papers')return;
+  const p=byKey(view.sel);
+  if(!p){box.innerHTML=papers.length?'<div class="empty"><p>Select a paper to see its record.</p></div>':'';return;}
+  const k=fp(p),d=fmtDate(p),m=p.map,au=authLine(p);
+  const isBusy=busy&&busy.k===k;
+  let h='<div class="dhd"><div class="dmeta">'+(p.journal?'<span class="j">'+esc(p.journal)+'</span>':'')+(d?'<span class="dot"></span><span>'+esc(d)+'</span>':'')+
+    (p.pmid?'<span class="dot"></span><span>PMID '+esc(p.pmid)+'</span>':'')+
+    (fetchable(p)?'<span class="dot"></span><a class="free" href="'+esc(freeLinkOf(p))+'" target="_blank" rel="noopener">'+ICON.lock+'Free full text</a>':
+     p.oa?'<span class="dot"></span><a class="free" href="'+esc(freeLinkOf(p))+'" target="_blank" rel="noopener">'+ICON.lock+(p.kind==='abstract'?'Free on ACR':'Free at publisher')+'</a>':'<span class="dot"></span><span>Abstract only</span>')+'</div>'+
+    '<h2 class="dti"><a href="'+esc(linkOf(p))+'" target="_blank" rel="noopener">'+esc(p.title)+'</a></h2>'+
+    (au?'<div class="dau">'+esc(au)+'</div>':'')+'<div class="dbd">'+badges(p)+'</div>'+
+    '<div class="btns"><a class="btn p" href="'+esc(linkOf(p))+'" target="_blank" rel="noopener">Open paper '+ICON.ext+'</a>'+
+    (m?'<button class="btn" data-a="tabmind">'+ICON.map+'Mind map</button>':
+      '<button class="btn" data-a="map"'+(isBusy?' disabled':'')+'>'+ICON.map+'<span>'+esc(isBusy?busy.msg:mapLabel(p))+'</span></button>')+
+    '<button class="btn" data-a="cite">'+ICON.copy+'<span>Copy citation</span></button></div>'+
+    (perr&&perr.k===k?'<div class="perr" role="alert">'+esc(perr.msg)+'</div>':'')+
+    (pasteFor===k?'<div class="paste"><p>There is no abstract or readable full text for this record. Open the paper, copy its text, and paste it here.</p>'+
+      '<textarea id="pasteTa" aria-label="Paper text" placeholder="Paste the paper text…"></textarea><div class="pb"><button class="btn p sm" data-a="pgo">Make mind map</button><button class="btn sm" data-a="pcancel">Cancel</button></div></div>':'')+
+    '</div>';
+  const tabs=[['overview','Overview'],['record','Record']];
+  if(m&&Array.isArray(m.timeline)&&m.timeline.length)tabs.push(['timeline','Timeline']);
+  if(m)tabs.push(['mind','Mind map']);
+  if(!tabs.some(t=>t[0]===view.dtab))view.dtab='overview';
+  h+='<div class="dtabs" role="tablist">'+tabs.map(t=>'<button role="tab" data-dt="'+t[0]+'" class="'+(view.dtab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div><div class="dbody">';
+  if(view.dtab==='overview'){
+    const f=findingOf(p);
+    h+='<div class="kf"><h4>Key finding</h4>'+(f&&f.t?'<blockquote>“'+esc(f.t)+'”</blockquote><div class="src">'+esc(f.s)+'</div>':
+      '<blockquote style="color:var(--tx3)">No abstract was captured for this record. Open the paper for its results'+(m?'':', or paste its text to make a mind map')+'.</blockquote>')+'</div>';
+    if(m&&m.outcome)h+='<div class="kf"><h4>Mind map outcome</h4><blockquote>'+esc(m.outcome)+'</blockquote><div class="src"><span class="ai">AI</span>'+
+      esc('Mind map · '+(m.src||(m.deep?'Full text':'Abstract')))+(m.outcome_quote?(m.outcome_ok?' · source sentence found in the text':' · check against the paper'):'')+'</div></div>';
+    const n=patientsOf(p),ind=indicationOf(p);
+    h+='<dl class="facts"><div><dt>Design</dt><dd>'+esc(DESIGN_LABEL[designOf(p)])+'</dd></div><div><dt>Patients</dt><dd'+(n!=null?' data-count="'+n+'"':'')+'>'+(n==null?'Not stated':n.toLocaleString('en-GB'))+'</dd></div>'+
+      '<div><dt>Source</dt><dd>'+esc(KIND_LABEL[kindOf(p)])+'</dd></div><div><dt>Indication</dt><dd>'+(ind==='outside'?'Outside approved use':ind==='sle'?'SLE (approved)':'Not stated')+'</dd></div></dl>';
+    const doms=domainsOf(p).filter(t=>MAP_TOPICS.includes(t));
+    if(doms.length)h+='<div class="tags">'+doms.map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div>';
+    if(p.abstract)h+='<details class="abs"><summary>Read the abstract</summary><p>'+esc(p.abstract)+'</p></details>';
+  }else if(view.dtab==='record'){
+    h+='<p class="hint">Select <b style="color:var(--tx2)">¶</b> to see the sentence each value came from.'+(m?'':' Make a mind map to add population, prior treatment, outcome measure, follow-up and limitations.')+'</p><dl class="rec">';
+    recordFields(p).forEach((f,i)=>{
+      const key=k+':'+i,open=openQ.has(key)&&f.q;
+      const pcls=f.q?(f.ok===false?' warn':''):' no';
+      h+='<div class="f'+(open?' open':'')+'"><button class="fr" data-f="'+esc(key)+'"'+(f.q?'':' disabled')+' aria-expanded="'+(!!open)+'"><dt>'+esc(f.k)+(f.ai?' <span class="ai">AI</span>':'')+'</dt><dd>'+esc(f.v)+'</dd>'+
+        '<span class="para'+pcls+'" title="'+(f.q?(f.ok===false?'Quote not found word for word':'Show the source sentence'):'No source sentence')+'">¶</span></button>'+quoteHTML(f)+'</div>';
+    });
+    h+='</dl><p class="note">Design, patients and indication are read automatically from the title, abstract and PubMed record. Fields marked AI come from the mind map, which must quote the sentence it used; a red ¶ means that quote was not found word for word. A dashed ¶ means there is no source sentence. Check the paper before quoting.</p>';
+  }else if(view.dtab==='timeline'){
+    h+='<div class="tl">'+m.timeline.slice(0,8).map(s=>'<div class="tli'+(s.on_drug===false?' off':'')+'"><span class="nd"></span><div class="wh">'+esc(s.when)+'</div><div class="hd">'+esc(s.headline)+'</div><div class="dd">'+esc(s.detail)+'</div></div>').join('')+'</div>'+
+      '<div class="tkey"><span><i></i>On anifrolumab</span><span><i class="d"></i>Paused or stopped</span></div><p class="note"><span class="ai">AI</span>Built by the mind map from the '+esc((m.src||'abstract').toLowerCase())+'; check it against the paper before citing.</p>';
+  }else{
+    h+='<p class="hint"><span class="ai">AI</span>'+esc(m.centre||'Mind map')+' · read from the '+esc((m.src||(m.deep?'full text':'abstract')).toLowerCase())+'.</p><div class="brs">'+
+      (m.branches||[]).filter(b=>!/timeline/i.test(b.label||'')||!(m.timeline||[]).length).map(b=>'<div class="br"><h4>'+esc(b.label)+'</h4><ul>'+(b.points||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('')+'</div>'+
+      '<div class="btns"><button class="btn sm" data-a="open">Printable record '+ICON.ext+'</button><button class="btn sm" data-a="redo"'+(isBusy?' disabled':'')+'>'+(isBusy?esc(busy.msg):'Redo')+'</button><button class="btn sm" data-a="drop">Remove</button></div>'+
+      '<p class="note">AI-generated. Check it against the paper before citing.</p>';
+  }
+  h+='</div>';
+  box.innerHTML=h;
+  if(lastShown!==k){lastShown=k;countUp(box);}
+}
+$('right').addEventListener('click',e=>{
+  const t=e.target.closest('[data-dt]');if(t){view.dtab=t.dataset.dt;saveView();renderDetail();return;}
+  const fr=e.target.closest('.fr');
+  if(fr&&!fr.disabled){const k=fr.dataset.f;openQ.has(k)?openQ.delete(k):openQ.add(k);const on=openQ.has(k);fr.parentElement.classList.toggle('open',on);fr.setAttribute('aria-expanded',on);return;}
+  const b=e.target.closest('[data-a]');if(b&&$('right').className==='det'){
+    const p=byKey(view.sel);if(!p)return;const a=b.dataset.a;
+    if(a==='cite'){copyCite(p,b);return;}
+    if(a==='tabmind'){view.dtab='mind';renderDetail();return;}
+    if(a==='map'){if(!hasText(p)){pasteFor=fp(p);renderDetail();const ta=$('pasteTa');if(ta)ta.focus();return;}makeMap(p);return;}
+    if(a==='pcancel'){pasteFor=null;renderDetail();return;}
+    if(a==='pgo'){const ta=$('pasteTa'),v=ta?ta.value.trim():'';if(v.length<80){ta.classList.add('badin');ta.focus();return;}
+      p.pasted=v.slice(0,26000);clearCache(p);save();pasteFor=null;makeMap(p);return;}
+    if(a==='open'){openMap(p);return;}
+    if(a==='drop'){delete p.map;clearCache(p);save();view.dtab='overview';render();return;}
+    if(a==='redo'){makeMap(p,true);return;}
+  }
+  const mini=e.target.closest('.mini');if(mini){selectPaper(mini.dataset.k,false);return;}
+  const ib=e.target.closest('[data-q]');if(ib){view.cell={t:ib.dataset.t||'',d:'',f:ib.dataset.q==='topic'?'':ib.dataset.q};if(ib.dataset.q==='topic')view.cell={t:ib.dataset.t,d:''};cellN=40;saveView();renderMap();renderMapSide();return;}
+  if(e.target.closest('[data-a="cmore"]')){cellN+=40;renderMapSide();}
+});
+function copyCite(p,btn){
+  const au=p.au&&p.au.length?p.au.join(', ')+((p.nau||0)>p.au.length?', et al':'')+'. ':'';
+  const txt=au+p.title.replace(/\.$/,'')+'. '+(p.journal?p.journal+'. ':'')+(fmtDate(p)?fmtDate(p)+'. ':'')+(p.pmid?'PMID '+p.pmid+'.':p.doi?'doi:'+p.doi:'');
+  const done=()=>{const s=btn.querySelector('span');if(s){s.textContent='Copied';setTimeout(()=>{s.textContent='Copy citation';},1400);}};
+  try{navigator.clipboard.writeText(txt).then(done,()=>{prompt('Copy the citation:',txt);});}catch(_){prompt('Copy the citation:',txt);}
+}
+
+/* ---------- evidence map ---------- */
+const PT_MAX=500,rad=n=>4.5+17*Math.sqrt(Math.min(n,PT_MAX)/PT_MAX);
+let animMap=false,GI=0;
+function mapSet(){return papers.filter(p=>inWindow(p)&&(view.mapCongress||p.kind!=='abstract')&&(view.mapOutside||indicationOf(p)!=='outside'));}
+function cellSet(c){
+  if(!c)return [];
+  let s=c.f?papers.filter(p=>inWindow(p)&&(view.mapCongress||p.kind!=='abstract')):mapSet();
+  if(c.t)s=s.filter(p=>domainsOf(p).includes(c.t));
+  if(c.d)s=s.filter(p=>designOf(p)===c.d);
+  if(c.f==='outside')s=s.filter(p=>indicationOf(p)==='outside');
+  if(c.f==='updates')s=s.filter(p=>(p.updates||[]).length);
+  return s.sort((a,b)=>DESIGN_RANK[designOf(a)]-DESIGN_RANK[designOf(b)]||dkey(b)-dkey(a));
+}
+const ptsTrial=s=>s.filter(p=>designOf(p)==='rct'&&patientsOf(p)!=null).reduce((a,p)=>a+patientsOf(p),0);
+const ptsRW=s=>s.filter(p=>(designOf(p)==='rwe'||designOf(p)==='case')&&patientsOf(p)!=null).reduce((a,p)=>a+patientsOf(p),0);
+function bubble(c){
+  const g=animMap?' class="grow" style="animation-delay:'+(GI++*24)+'ms"':'';
+  if(c.n>0)return '<svg width="44" height="44" aria-hidden="true"><circle'+g+' cx="22" cy="22" r="'+rad(c.n).toFixed(1)+'" fill="#0e7c7b" fill-opacity=".88"/></svg>';
+  return '<svg width="44" height="44" aria-hidden="true"><circle'+g+' cx="22" cy="22" r="6" fill="none" stroke="#0e7c7b" stroke-width="1.6"/></svg>';
+}
+function renderMap(){
+  const set=mapSet(),c=view.cell||{};
+  const cd=(t,d)=>{const s=set.filter(p=>domainsOf(p).includes(t)&&(!d||designOf(p)===d)),kn=s.filter(p=>patientsOf(p)!=null);
+    return {s,k:s.length,n:kn.reduce((a,p)=>a+patientsOf(p),0),nk:kn.length};};
+  const win=papers.filter(p=>inWindow(p)&&(view.mapCongress||p.kind!=='abstract'));
+  const nOut=win.filter(p=>indicationOf(p)==='outside').length,nUpd=win.filter(p=>(p.updates||[]).length).length;
+  const tg=(on,mt,lab)=>'<button class="fi'+(on?' on':'')+'" data-mt="'+mt+'" style="width:auto;padding:3px 6px" aria-pressed="'+on+'"><span class="cb"></span><span class="lb">'+lab+'</span></button>';
+  let h='<div class="mp"><div class="mph"><h2>Evidence by topic and study design</h2><span style="flex:1"></span>'+
+    tg(view.mapCongress,'con','Congress abstracts')+tg(view.mapOutside,'out','Outside approved use')+'</div>'+
+    '<p class="msub">'+set.length+' records in this period. Bubble size shows patients. Select a bubble or a topic to list its papers.</p>';
+  if(nOut||nUpd)h+='<div class="mqs">'+(nOut?'<button class="btn sm" data-q="outside">'+nOut+' outside approved use</button>':'')+(nUpd?'<button class="btn sm" data-q="updates">'+nUpd+' with a correction or retraction</button>':'')+'</div>';
+  h+='<div class="mx"><table class="m"><thead><tr><th scope="col">Topic</th>'+COLS.map(d=>'<th scope="col">'+esc(DESIGN_LABEL[d])+'</th>').join('')+
+    '<th scope="col" class="r">Records</th><th scope="col" class="r">Patients in trials</th><th scope="col" class="r">Patients, real-world</th></tr></thead><tbody>';
+  MAP_TOPICS.forEach(t=>{
+    const all=cd(t,null),z=!all.k;
+    h+='<tr class="'+(z?'z':'')+(c.t===t&&!c.d&&!c.f?' rowon':'')+'"><th scope="row">'+(z?esc(t):'<button data-row="'+esc(t)+'">'+esc(t)+'</button>')+'</th>';
+    if(z)h+='<td class="gap" colspan="6">No records in this period</td>';
+    else COLS.forEach(d=>{const x=cd(t,d);
+      h+='<td class="c">'+(x.k?'<button class="cell'+(c.t===t&&c.d===d?' on':'')+'" data-t="'+esc(t)+'" data-d="'+d+'" aria-label="'+esc(t)+', '+esc(DESIGN_LABEL[d])+': '+x.k+' records">'+bubble(x)+
+        '<span><span class="l1">'+x.k+' '+(x.k===1?'record':'records')+'</span><br><span class="l2">'+(x.n?x.n.toLocaleString('en-GB')+(x.n===1?' pt':' pts'):'no count')+'</span></span></button>':'')+'</td>';});
+    const tr=ptsTrial(all.s),rw=ptsRW(all.s);
+    h+='<td class="s'+(z?' na':'')+'">'+all.k+'</td><td class="s'+(tr?'':' na')+'">'+(tr?tr.toLocaleString('en-GB'):'–')+'</td><td class="s'+(rw?'':' na')+'">'+(rw?rw.toLocaleString('en-GB'):'–')+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<div class="lg">'+[1,50,450].map(n=>{const r=rad(n);return '<span><svg width="'+Math.ceil(2*r+2)+'" height="'+Math.ceil(2*r+2)+'" aria-hidden="true"><circle cx="'+(r+1)+'" cy="'+(r+1)+'" r="'+r.toFixed(1)+'" fill="#0e7c7b" fill-opacity=".88"/></svg>'+n+' '+(n===1?'patient':'patients')+'</span>';}).join('')+
+    '<span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="#0e7c7b" stroke-width="1.6"/></svg>Records that give no patient count</span></div>';
+  h+='<p class="defs"><b>Bubble area</b> is proportional to the patients in the records that state a number (pts = patients). <b>Patients in trials</b> adds randomised trials; <b>Patients, real-world</b> adds cohorts, case reports and series. '+
+    'Post hoc analyses and meta-analyses are left out of both totals because they re-use trial patients, and the same group can report overlapping patients in more than one paper. '+
+    '<b>Randomised trial</b> includes phase 2 and 3 studies. <b>Review or other</b> covers reviews, commentaries and laboratory work. A record can cover several topics. '+
+    'Topic, design and patient numbers are assigned automatically from each title and abstract; check the paper before quoting a number.</p></div>';
+  $('main').innerHTML=h;animMap=false;GI=0;
+}
+let lastCell='';
+function renderMapSide(){
+  const box=$('right');box.className='ps';
+  const c=view.cell;
+  if(!c||(!c.t&&!c.f)){
+    const set=mapSet();
+    const cnt=t=>set.filter(p=>domainsOf(p).includes(t)).length;
+    const ranked=MAP_TOPICS.filter(cnt).sort((a,b)=>cnt(b)-cnt(a));
+    let h='<div class="k">Overview</div><h3>What the map shows</h3><div style="margin-top:12px">';
+    if(ranked.length){const t=ranked[0],s=set.filter(p=>domainsOf(p).includes(t));const parts=COLS.filter(d=>s.some(p=>designOf(p)===d)).map(d=>plural(d,s.filter(p=>designOf(p)===d).length));
+      h+='<div class="ins"><b>'+s.length+' of '+set.length+'</b><p>'+esc(t)+' has the deepest evidence base: '+esc(listJoin(parts))+'.</p><button data-q="topic" data-t="'+esc(t)+'">See them</button></div>';}
+    const hs=set.filter(p=>domainsOf(p).includes('Haematological'));
+    h+='<div class="ins"><b>'+hs.length+'</b><p>'+(hs.length?'Haematological rests on '+esc(listJoin(COLS.filter(d=>hs.some(p=>designOf(p)===d)).map(d=>plural(d,hs.filter(p=>designOf(p)===d).length))))+'.':'No haematological records in this period.')+'</p>'+
+      (hs.length?'<button data-q="topic" data-t="Haematological">See them</button>':'')+'</div>';
+    const gaps=MAP_TOPICS.filter(t=>!cnt(t));
+    if(gaps.length)h+='<div class="ins"><b>'+gaps.length+'</b><p>'+(gaps.length===1?'topic has':'topics have')+' no records in this period: '+esc(listJoin(gaps.map(t=>t.toLowerCase())))+'.</p></div>';
+    box.innerHTML=h+'</div>';lastCell='';return;
+  }
+  const s=cellSet(c),tr=ptsTrial(s),rw=ptsRW(s);
+  const title=c.f==='outside'?'Outside approved use':c.f==='updates'?'Corrections and retractions':esc(c.t)+(c.d?' · '+esc(DESIGN_LABEL[c.d]):'');
+  let h='<div class="k">'+(c.f?'Flag':c.d?'Cell':'Topic')+'</div><h3>'+title+'</h3>'+
+    '<div class="st"><div><b data-count="'+s.length+'">'+s.length+'</b><span>'+(s.length===1?'record':'records')+'</span></div>'+
+    '<div><b'+(tr?' data-count="'+tr+'"':'')+'>'+(tr?tr.toLocaleString('en-GB'):'–')+'</b><span>patients in trials</span></div>'+
+    '<div><b'+(rw?' data-count="'+rw+'"':'')+'>'+(rw?rw.toLocaleString('en-GB'):'–')+'</b><span>patients, real-world</span></div></div>';
+  if(!s.length)h+='<p class="hint">No records here in this period.</p>';
+  s.slice(0,cellN).forEach(p=>{const n=patientsOf(p),f=findingOf(p);
+    h+='<button class="mini" data-k="'+esc(fp(p))+'"><div class="t">'+esc(p.title)+'</div><div class="m2"><span>'+esc([p.journal,fmtDate(p)].filter(Boolean).join(', '))+'</span>'+
+      '<span class="bdg ds" style="--c:'+DES_COL[designOf(p)]+'"><i></i>'+esc(DESIGN_LABEL[designOf(p)])+'</span>'+(n!=null?'<span>'+n.toLocaleString('en-GB')+' pts</span>':'')+
+      (p.kind==='abstract'?'<span class="bdg con">Congress</span>':'')+((p.updates||[]).length?'<span class="bdg cor">Correction</span>':'')+(indicationOf(p)==='outside'?'<span class="bdg out">Outside approved use</span>':'')+'</div>'+
+      (f&&f.t?'<div class="fd">“'+esc(f.t.length>180?f.t.slice(0,178).replace(/\s\S*$/,'')+'…':f.t)+'”</div>':'')+'<div class="go">Open in Papers →</div></button>';});
+  if(s.length>cellN)h+='<button class="btn sm" data-a="cmore">Show '+Math.min(40,s.length-cellN)+' more of '+(s.length-cellN)+'</button>';
+  box.innerHTML=h;
+  const key=JSON.stringify(c);if(key!==lastCell){lastCell=key;countUp(box);}
+}
+document.addEventListener('mousemove',e=>{
+  const c=e.target.closest&&e.target.closest('.cell'),t=$('mtip');if(!c){t.style.opacity=0;return;}
+  const s=mapSet().filter(p=>domainsOf(p).includes(c.dataset.t)&&designOf(p)===c.dataset.d),kn=s.filter(p=>patientsOf(p)!=null),n=kn.reduce((a,p)=>a+patientsOf(p),0);
+  t.innerHTML='<b>'+esc(c.dataset.t)+' · '+esc(DESIGN_LABEL[c.dataset.d])+'</b><br>'+s.length+' '+(s.length===1?'record':'records')+
+    (n?' · '+n.toLocaleString('en-GB')+' patients in '+kn.length+' that report a number':' · no patient count stated')+
+    '<div class="s">'+s.slice(0,3).map(p=>esc([p.journal,Math.floor(dkey(p)/10000)||''].filter(Boolean).join(', '))).join(' · ')+(s.length>3?' …':'')+'</div>';
+  t.style.left=Math.min(e.clientX+14,window.innerWidth-300)+'px';t.style.top=(e.clientY+14)+'px';t.style.opacity=1;
+});
+
+/* ---------- shell ---------- */
+function render(){
+  document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===view.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.w===view.win));
+  $('tP').textContent=papers.length?shown().length:'';
+  $('body').classList.toggle('map',view.tab==='map');
+  renderHero();renderSources();renderSide();
+  if(view.tab==='map'){renderMap();renderMapSide();}else{renderList();renderDetail();}
+  renderRadar();
+}
+
+/* =====================================================================
+   MIND MAPS (Gemini, free tier)
+   ===================================================================== */
+const normQ=s=>norm(s).replace(/[“”"'‘’«»]/g,'').replace(/[‐-―]/g,'-').replace(/\s+/g,' ').trim();
+async function makeMap(p,redo){
+  const k=fp(p);
   const key=$('key').value.trim();
-  const card=btn.closest('.item');
-  card.querySelectorAll('.perr,.paste').forEach(x=>x.remove());
-  if(!key){$('settings').hidden=false;$('key').focus();showErr(card,'Add a Gemini API key in Settings to make mind maps.');return;}
-  btn.disabled=true;btn.textContent='Reading…';
+  perr=null;
+  if(!key){$('settings').hidden=false;$('key').focus();perr={k,msg:'Add a Gemini API key in Settings to make mind maps.'};renderDetail();return;}
+  const set=msg=>{busy={k,msg};if(view.sel===k&&view.tab==='papers')renderDetail();};
+  set('Reading…');
   try{
     const model=await pickModel(key);
-    let body=null,deep=false;
-    if(fetchable(p)){btn.textContent='Fetching full text…';body=await fullText(p.pmcid);if(body)deep=true;}
-    if(!body&&p.pasted){body=p.pasted;deep=true;}
+    let body=null,deep=false,src='Abstract';
+    if(fetchable(p)){set('Fetching full text…');body=await fullText(p.pmcid);if(body){deep=true;src='Full text';}}
+    if(!body&&p.pasted){body=p.pasted;deep=true;src='Pasted text';}
     if(!body)body=p.abstract||'';
-    if(body.length<60){btn.disabled=false;btn.textContent='Paste text to map';showPaste(card,i);return;}
-    btn.textContent='Mapping…';
+    if(body.length<60){busy=null;pasteFor=k;renderDetail();return;}
+    set('Mapping…');
     const prompt=`Break this published record into a mind map for an internal Medical Affairs reader following anifrolumab (Saphnelo). You are not writing promotional content and not making clinical recommendations.
 
 RULES
@@ -1338,14 +1502,17 @@ RULES
 - No dosing advice, no guidance on individual patient management.
 - Write everything in English, even when the source is in another language.
 - Use "" for any field the text does not state. Never guess.
+- Every "quote" must be ONE sentence copied word for word from the text below, in its original language, unchanged. If no single sentence supports the value, use "".
 
 Return ONLY valid JSON:
 {"centre":"4-7 word core subject",
  "outcome":"one sentence: what actually happened or what the paper found, with the key number if given",
+ "outcome_quote":"the sentence from the text that supports outcome, copied exactly",
  "branches":[{"label":"2-3 words","points":["short phrase","short phrase"]}],
- "record":{"design":"e.g. Retrospective multicentre cohort","patients":"number of patients, digits only","population":"who was studied",
-   "prior_treatment":"treatments before anifrolumab","outcome_measure":"main measure, e.g. CLASI-A, SLEDAI-2K","follow_up":"length of follow-up",
-   "limitations":"limitations the authors state"},
+ "record":{"design":{"value":"e.g. Retrospective multicentre cohort","quote":""},"patients":{"value":"number of patients, digits only","quote":""},
+   "population":{"value":"who was studied","quote":""},"prior_treatment":{"value":"treatments before anifrolumab","quote":""},
+   "outcome_measure":{"value":"main measure, e.g. CLASI-A, SLEDAI-2K","quote":""},"follow_up":{"value":"length of follow-up","quote":""},
+   "limitations":{"value":"limitations the authors state","quote":""}},
  "timeline":[{"when":"Start / Week 7 / Month 6","headline":"2-4 words or a score, e.g. CLASI-A 26","detail":"one short sentence","on_drug":true}]}
 
 "timeline" is only for a record that follows anifrolumab treatment over time (start, response, interruption, flare, restart), in order, at most 6 steps; "on_drug" says whether anifrolumab was being given at that step. Otherwise return [].
@@ -1356,20 +1523,16 @@ Give ${deep?'4 to 6':'3 to 5'} branches, each with ${deep?'2 to 4':'1 to 3'} poi
 TITLE: ${p.title}
 SOURCE: ${p.journal||''} (${p.date||'no date'})${p.kind==='abstract'?' — congress abstract':''}
 ${deep?'FULL TEXT':'ABSTRACT'}: ${body}`;
-    const cfg={temperature:.1,maxOutputTokens:deep?5200:3400,responseMimeType:'application/json'};
-    const call=c=>fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+encodeURIComponent(key),
+    const cfg={temperature:.1,maxOutputTokens:deep?6400:4200,responseMimeType:'application/json'};
+    const call=(mdl,c)=>fetch('https://generativelanguage.googleapis.com/v1beta/models/'+mdl+':generateContent?key='+encodeURIComponent(key),
       {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:c})});
     // Gemini 2.5 "thinks" by default and that comes out of the output budget; switch it off.
-    let r=await call({...cfg,thinkingConfig:{thinkingBudget:0}});
-    if(r.status===400)r=await call(cfg);
+    let r=await call(model,{...cfg,thinkingConfig:{thinkingBudget:0}});
+    if(r.status===400)r=await call(model,cfg);
     if(r.status===404){
       markBad(model);localStorage.removeItem(K.model);
       const alt=await pickModel(key);
-      if(alt!==model){
-        r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+alt+':generateContent?key='+encodeURIComponent(key),
-          {method:'POST',headers:{'Content-Type':'application/json'},
-           body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{...cfg,thinkingConfig:{thinkingBudget:0}}})});
-      }
+      if(alt!==model)r=await call(alt,{...cfg,thinkingConfig:{thinkingBudget:0}});
     }
     if(!r.ok){
       if(r.status===429)throw new Error('Gemini rate limit reached. Wait a minute, then try again.');
@@ -1386,88 +1549,71 @@ ${deep?'FULL TEXT':'ABSTRACT'}: ${body}`;
     const clean=raw.replace(/```json|```/g,'').trim();
     const a=clean.indexOf('{'),b=clean.lastIndexOf('}');
     if(a<0||b<0)throw new Error('Gemini\'s answer could not be read. Try again.');
-    let map; try{map=JSON.parse(clean.slice(a,b+1));}catch(e){throw new Error('Gemini\'s answer was cut off. Try again.');}
+    let map;try{map=JSON.parse(clean.slice(a,b+1));}catch(e){throw new Error('Gemini\'s answer was cut off. Try again.');}
     if(!map.branches||!map.branches.length)throw new Error('Gemini returned an empty map.');
-    map.deep=deep;
-    p.map=map;clearCache(p);save();render();
+    // Keep a quote only if it really is in the text.
+    const nb=normQ(body+' '+p.title);
+    const found=q=>{const n=normQ(q);return n.length>=12&&nb.includes(n);};
+    if(map.record&&typeof map.record==='object')for(const f in map.record){
+      const v=map.record[f];
+      if(v&&typeof v==='object'){v.value=String(v.value||'');v.quote=String(v.quote||'').trim();v.ok=v.quote?found(v.quote):undefined;}
+      else map.record[f]={value:String(v||''),quote:''};
+    }
+    map.outcome_ok=!!(map.outcome_quote&&found(map.outcome_quote));
+    map.deep=deep;map.src=src;
+    p.map=map;clearCache(p);save();busy=null;
+    if(view.sel===k){view.dtab='overview';}
+    render();
   }catch(e){
-    btn.disabled=false;
-    btn.textContent=fetchable(p)?'Map full text':(p.abstract&&p.abstract.length>60)||p.pasted?'Map abstract':'Paste text to map';
-    showErr(card,e.message);
+    busy=null;perr={k,msg:e.message};renderDetail();
   }
 }
-function showErr(card,msg){
-  const d=document.createElement('div');d.className='perr';d.textContent=msg;
-  card.querySelector(':scope > div:last-child').appendChild(d);
-}
-function showPaste(card,i){
-  card.querySelectorAll('.paste').forEach(x=>x.remove());
-  const box=document.createElement('div');box.className='paste';
-  box.innerHTML='<p>There is no abstract or readable full text for this record. Open the paper, copy its text, and paste it here.</p>'+
-    '<textarea aria-label="Paper text" placeholder="Paste the paper text…"></textarea>'+
-    '<div class="pb"><button class="pgo">Map this text</button><button class="pcancel">Cancel</button></div>';
-  card.querySelector(':scope > div:last-child').appendChild(box);
-  const ta=box.querySelector('textarea');ta.focus();
-  box.querySelector('.pcancel').onclick=()=>box.remove();
-  box.querySelector('.pgo').onclick=()=>{
-    const v=ta.value.trim();
-    if(v.length<80){ta.style.borderColor='#C0392B';return;}
-    papers[i].pasted=v.slice(0,26000);clearCache(papers[i]);save();box.remove();
-    const b=card.querySelector('.mapbtn');if(b)makeMap(i,b);
-  };
-}
 
-function openMap(i){
-  const p=papers[i],m=p.map; if(!m)return;
-  const r=m.record||{},tl=Array.isArray(m.timeline)?m.timeline:[];
-  const n=patientsOf(p);
-  const flags=[sourceKind(p)].concat((p.updates||[]).map(u=>UPDATE_LABEL[u]))
+function openMap(p){
+  const m=p.map;if(!m)return;
+  const tl=Array.isArray(m.timeline)?m.timeline:[];
+  const flags=[KIND_LABEL[kindOf(p)]].concat((p.updates||[]).map(u=>UPDATE_LABEL[u]))
     .concat(indicationOf(p)==='outside'?['Outside approved use']:indicationOf(p)==='sle'?['Approved indication']:[])
     .concat([DESIGN_LABEL[designOf(p)]]).concat(domainsOf(p).filter(d=>MAP_TOPICS.includes(d)));
-  const fcls=f=>/Correction|Retract|concern/.test(f)?'red':f==='Outside approved use'?'out':f==='Peer-reviewed'?'peer':f==='Congress abstract'?'con':'';
-  const rows=[['Design',r.design||DESIGN_LABEL[designOf(p)]],['Patients',r.patients||(n!==null?String(n):'')],['Population',r.population],
-    ['Prior treatment',r.prior_treatment],['Outcome measure',r.outcome_measure],['Follow-up',r.follow_up],['Limitations',r.limitations]]
-    .filter(x=>x[1]&&String(x[1]).trim());
-  const steps=tl.slice(0,6).map(t=>'<div class="st'+(t.on_drug===false?' off':'')+'"><div class="w">'+esc(t.when)+'</div>'+
-    '<div class="hd">'+esc(t.headline)+'</div><p>'+esc(t.detail)+'</p></div>').join('');
-  const br=(m.branches||[]).filter(b=>!/timeline/i.test(b.label||'')||!tl.length).map((b,k)=>
-    '<div class="b" style="--c:'+BC[k%BC.length]+'"><h3>'+esc(b.label)+'</h3><ul>'+
-    (b.points||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
+  const fcls=f=>/Correction|Retract|concern/.test(f)?'red':f==='Outside approved use'?'out':'';
+  const rows=recordFields(p).filter(f=>f.v&&f.v!=='Not stated');
+  const steps=tl.slice(0,8).map(t=>'<div class="st'+(t.on_drug===false?' off':'')+'"><div class="w">'+esc(t.when)+'</div><div class="hd">'+esc(t.headline)+'</div><p>'+esc(t.detail)+'</p></div>').join('');
+  const br=(m.branches||[]).filter(b=>!/timeline/i.test(b.label||'')||!tl.length).map(b=>'<div class="b"><h3>'+esc(b.label)+'</h3><ul>'+(b.points||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
+  const au=authLine(p);
   const html='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
 '<title>'+esc(p.title.slice(0,80))+'</title>'+
-'<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">'+
-'<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Instrument Sans",sans-serif;background:#FCF9FB;color:#2A0F22;line-height:1.5}'+
-'.top{background:#2A0F22;color:#fff;padding:14px 24px;font-family:Newsreader,serif;font-size:21px}'+
-'.w{max-width:1080px;margin:0 auto;padding:30px 24px 60px}.src{font-size:13.5px;color:#6E5A67}'+
-'h1{font-family:Newsreader,Georgia,serif;font-size:32px;font-weight:500;line-height:1.22;margin-top:8px;max-width:36ch}h1 a{color:inherit;text-decoration:none}'+
-'.fls{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.fl{font-size:12px;font-weight:500;padding:3px 10px;border-radius:100px;background:#F4EEF1;color:#6E5A67}'+
-'.fl.peer{background:#E5F0F0;color:#2E6E73}.fl.con{background:#F7EAF1;color:#830051}.fl.red{background:#FDF2F2;color:#9B1C1C}.fl.out{background:#FFF4E5;color:#7A4A00}'+
-'.o{margin-top:24px;padding:18px 22px;background:#F7EAF1;border-radius:14px;max-width:880px}.o span{display:block;font-size:12.5px;font-weight:600;color:#830051}'+
-'.o p{font-family:Newsreader,serif;font-size:20px;line-height:1.5;margin-top:4px}'+
-'h2{font-family:Newsreader,serif;font-weight:500;font-size:24px;margin-top:34px}'+
-'.tl{display:flex;flex-wrap:wrap;margin-top:16px}.st{flex:1 1 170px;min-width:0;border-top:3px solid #830051;padding:13px 16px 6px 0}'+
-'.st.off{border-top:3px dashed #C97AA3}.st .w{font-size:12.5px;font-weight:600;color:#830051;padding:0;max-width:none;margin:0}.st.off .w{color:#6E5A67}'+
-'.st .hd{font-family:Newsreader,serif;font-size:24px;line-height:1.2;margin-top:3px}.st p{font-size:14px;color:#40303A;margin-top:5px}'+
-'.key{font-size:12.5px;color:#6E5A67;margin-top:8px}'+
-'dl{margin-top:8px}.r{display:flex;flex-wrap:wrap;gap:4px 18px;padding:11px 0;border-bottom:1px solid #EADDE5}.r:last-child{border-bottom:none}'+
-'dt{flex:0 0 150px;font-size:13px;color:#6E5A67}dd{flex:1 1 300px}'+
-'.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:16px}'+
-'.b{background:#fff;border:1px solid #EADDE5;border-top:3px solid var(--c);border-radius:14px;padding:15px 17px}'+
-'.b h3{font-size:14px;font-weight:600;color:var(--c);margin-bottom:8px}.b ul{list-style:none}'+
-'.b li{font-family:Newsreader,serif;font-size:16px;line-height:1.55;color:#40303A;padding-left:15px;position:relative;margin-bottom:5px}'+
-'.b li:before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--c);opacity:.4}'+
-'.f{margin-top:32px;padding-top:16px;border-top:1px solid #EADDE5;font-size:12px;color:#9C8A95;line-height:1.6}'+
+'<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">'+
+'<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"IBM Plex Sans",sans-serif;background:#f2f5f7;color:#14202b;line-height:1.5}'+
+'.top{background:#0b2239;color:#fff;padding:14px 24px;font-family:Newsreader,serif;font-size:21px}'+
+'.w{max-width:1040px;margin:0 auto;padding:28px 24px 60px}.src{font-size:13px;color:#4a5865}'+
+'h1{font-size:26px;font-weight:600;line-height:1.28;margin-top:8px;max-width:44ch}h1 a{color:inherit;text-decoration:none}.au{font-size:13px;color:#4a5865;margin-top:6px}'+
+'.fls{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.fl{font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;background:#eef2f5;color:#3b4a58}'+
+'.fl.red{background:#fdf0ef;color:#b42318}.fl.out{background:#fff;box-shadow:inset 0 0 0 1px #cbd4db}'+
+'.o{margin-top:22px;padding:16px 20px;background:#e8f5f4;border-radius:12px}.o span{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#0a5f5f}'+
+'.o p{font-size:17px;line-height:1.5;margin-top:4px}'+
+'h2{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7f8d99;margin-top:30px}'+
+'.tl{display:flex;flex-wrap:wrap;margin-top:12px}.st{flex:1 1 160px;min-width:0;border-top:3px solid #0e7c7b;padding:12px 16px 6px 0}'+
+'.st.off{border-top:3px dashed #9fd6d3}.st .w{font-size:12px;font-weight:600;color:#0e7c7b;padding:0;max-width:none;margin:0}.st.off .w{color:#7f8d99}'+
+'.st .hd{font-size:18px;font-weight:600;margin-top:2px}.st p{font-size:13.5px;color:#4a5865;margin-top:4px}.key{font-size:12px;color:#7f8d99;margin-top:8px}'+
+'dl{margin-top:8px;background:#fff;border:1px solid #e2e8ec;border-radius:10px}.r{display:flex;flex-wrap:wrap;gap:4px 18px;padding:11px 16px;border-bottom:1px solid #edf1f4}.r:last-child{border-bottom:none}'+
+'dt{flex:0 0 150px;font-size:13px;color:#7f8d99}dd{flex:1 1 300px}dd q{display:block;font-size:12.5px;color:#4a5865;margin-top:4px;border-left:2px solid #0e7c7b;padding-left:10px}dd q.bad{border-color:#b42318}'+
+'.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}'+
+'.b{background:#fff;border:1px solid #e2e8ec;border-left:3px solid #0e7c7b;border-radius:0 10px 10px 0;padding:13px 16px}'+
+'.b h3{font-size:13.5px;font-weight:600;color:#0a5f5f;margin-bottom:6px}.b ul{list-style:none}'+
+'.b li{font-size:14px;line-height:1.55;color:#4a5865;padding-left:13px;position:relative;margin-bottom:4px}'+
+'.b li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#9fd6d3}'+
+'.f{margin-top:30px;padding-top:14px;border-top:1px solid #e2e8ec;font-size:12px;color:#7f8d99;line-height:1.6}'+
 '@media print{.top{display:none}body{background:#fff}.b,.st{break-inside:avoid}}</style></head><body>'+
 '<div class="top">Anifrolumab Radar</div><div class="w">'+
-'<div class="src">'+[p.journal?'<i>'+esc(p.journal)+'</i>':'',esc(fmtDate(p)),p.pmid?'PMID '+esc(p.pmid):''].filter(Boolean).join(' &nbsp; ')+'</div>'+
-'<h1><a href="'+esc(linkOf(p))+'" target="_blank" rel="noopener">'+esc(p.title)+'</a></h1>'+
+'<div class="src">'+[p.journal?'<i>'+esc(p.journal)+'</i>':'',esc(fmtDate(p)),p.pmid?'PMID '+esc(p.pmid):''].filter(Boolean).join(' &nbsp;·&nbsp; ')+'</div>'+
+'<h1><a href="'+esc(linkOf(p))+'" target="_blank" rel="noopener">'+esc(p.title)+'</a></h1>'+(au?'<div class="au">'+esc(au)+'</div>':'')+
 '<div class="fls">'+flags.map(f=>'<span class="fl '+fcls(f)+'">'+esc(f)+'</span>').join('')+'</div>'+
-(m.outcome?'<div class="o"><span>Outcome</span><p>'+esc(m.outcome)+'</p></div>':'')+
+(m.outcome?'<div class="o"><span>Outcome (AI)</span><p>'+esc(m.outcome)+'</p></div>':'')+
 (steps?'<h2>Treatment timeline</h2><div class="tl">'+steps+'</div><div class="key">Solid line: on anifrolumab. Dashed line: anifrolumab paused or stopped.</div>':'')+
-(rows.length?'<h2>Structured record</h2><dl>'+rows.map(x=>'<div class="r"><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>').join('')+'</dl>':'')+
+(rows.length?'<h2>Structured record</h2><dl>'+rows.map(x=>'<div class="r"><dt>'+esc(x.k)+(x.ai?' (AI)':'')+'</dt><dd>'+esc(x.v)+(x.q?'<q'+(x.ok===false?' class="bad"':'')+'>'+esc(x.q)+'</q>':'')+'</dd></div>').join('')+'</dl>':'')+
 '<h2>Mind map: '+esc(m.centre||'')+'</h2><div class="g">'+br+'</div>'+
 '<div class="f">Internal current-awareness only. Not a pharmacovigilance system: report any adverse event through the standard AZ safety reporting channel. '+
-'AI-generated '+(m.deep?'from the full text':'from the abstract')+'; check it against the paper before citing.</div></div></body></html>';
+'AI-generated from the '+esc((m.src||(m.deep?'full text':'abstract')).toLowerCase())+'; check it against the paper before citing.</div></div></body></html>';
   const url=URL.createObjectURL(new Blob([html],{type:'text/html'}));
   if(!window.open(url,'_blank'))setProgress('Your browser blocked the new tab. Allow pop-ups for this page.');
   setTimeout(()=>URL.revokeObjectURL(url),60000);
@@ -1478,61 +1624,19 @@ function openMap(i){
    ===================================================================== */
 $('go').onclick=()=>runSearch(meta.fullDone?'auto':'full');
 $('full').onclick=()=>{if(confirm('Pull the full history again from every source? Saved mind maps are kept.'))runSearch('full');};
-$('settingsToggle').onclick=()=>{$('settings').hidden=!$('settings').hidden;};
+$('settingsToggle').onclick=()=>{$('settings').hidden=!$('settings').hidden;if(!$('settings').hidden)$('key').focus();};
 $('key').onchange=e=>{const v=e.target.value.trim();v?localStorage.setItem(K.key,v):localStorage.removeItem(K.key);
   localStorage.removeItem(K.model);localStorage.removeItem(K.bad);};
 $('mail').onchange=e=>{const v=e.target.value.trim();v?localStorage.setItem(K.mail,v):localStorage.removeItem(K.mail);};
-$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;view.win=b.dataset.w;showN=40;saveView();render();};
-$('sort').onchange=e=>{view.sort=e.target.value;saveView();renderList();};
-$('chips').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.d)view.domain=view.domain===b.dataset.d?'':b.dataset.d;
-  if(b.dataset.f)view[b.dataset.f]=!view[b.dataset.f];
-  showN=40;saveView();render();
-};
-$('count').onclick=e=>{if(e.target.id==='clearf'){view.domain='';view.newOnly=view.freeOnly=view.congress=false;saveView();render();}};
-$('more').onclick=()=>{showN+=40;renderList();};
-$('radar').onclick=e=>{
-  const t=e.target;
-  if(t.classList.contains('dot'))jumpTo(parseInt(t.dataset.i,10));
-  if(t.classList.contains('slab')){view.tab='papers';view.drill=null;view.domain=view.domain===t.dataset.d?'':t.dataset.d;showN=40;saveView();render();}
-};
-$('list').onclick=e=>{
-  const b=e.target.closest('button');if(!b||!b.dataset.a)return;   // paste-box buttons handle themselves
-  const card=b.closest('.item');if(!card)return;
-  const i=parseInt(card.dataset.i,10),p=papers[i];
-  const a=b.dataset.a;
-  if(a==='map'){if(b.dataset.paste){showPaste(card,i);return;}makeMap(i,b);}
-  if(a==='open')openMap(i);
-  if(a==='drop'){delete p.map;clearCache(p);save();render();}
-  if(a==='redo'){
-    delete p.map;clearCache(p);save();render();
-    const nb=document.querySelector('#p'+i+' .mapbtn');
-    if(nb)makeMap(i,nb);
-  }
-};
-
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;view.tab=b.dataset.t;view.drill=null;saveView();render();};
-$('mapView').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const a=b.dataset.act;
-  if(a==='cell'||a==='topic'){view.drill={t:b.dataset.t,d:b.dataset.d||''};drillN=60;}
-  else if(a==='flag'){view.drill={t:'',d:'',f:b.dataset.f};drillN=60;}
-  else if(a==='back')view.drill=null;
-  else if(a==='more'){drillN+=60;}
-  else if(a==='list'){jumpTo(parseInt(b.dataset.i,10));return;}
-  else if(a==='record'){openMap(parseInt(b.dataset.i,10));return;}
-  else return;
-  saveView();renderMap();
-  if(a!=='more')$('tabs').scrollIntoView({behavior:'smooth',block:'start'});
-};
-$('mapView').onchange=e=>{
-  if(e.target.id==='mapCon')view.mapCongress=e.target.checked;
-  if(e.target.id==='mapOut')view.mapOutside=e.target.checked;
-  saveView();renderMap();
-};
+$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;view.win=b.dataset.w;showN=60;cellN=40;if(view.tab==='map')animMap=true;saveView();render();};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='map'&&view.tab!=='map')animMap=true;view.tab=b.dataset.t;saveView();render();};
+$('fbtn').onclick=()=>$('body').classList.toggle('showf');
 
 load();
+if(!Array.isArray(view.topics))view.topics=[];if(!Array.isArray(view.designs))view.designs=[];if(!Array.isArray(view.kinds))view.kinds=[];
+if(view.domain){if(MAP_TOPICS.includes(view.domain))view.topics=[view.domain];delete view.domain;}
+['drill','congress'].forEach(x=>delete view[x]);
+if(view.cell&&typeof view.cell!=='object')view.cell=null;
 render();
 // Keep it current without anyone having to remember: refresh on open after 12 hours.
 if(meta.fullDone&&meta.lastSearch&&Date.now()-meta.lastSearch>12*3600*1000)runSearch('auto');
