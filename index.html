@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Radar">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png">
 <title>Anifrolumab Radar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
 <style>
 :root{
- --ink:#16202b;--tx2:#2a3540;--mut:#5b6670;--mut2:#8a949d;
+ --ink:#16202b;--tx2:#2a3540;--mut:#5b6670;--mut2:#666f78;
  --rule:#c9cfd5;--rule2:#e3e6e9;--shade:#f3f4f5;
  --acc:#0b5b6e;--acc2:#d7e8ec;--acc3:#eef5f7;--bl:#8a2c1d;
  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'Source Sans 3','Segoe UI',system-ui,sans-serif;
@@ -81,7 +84,7 @@ h2{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.005e
 
 /* radar (light) */
 .radar{display:block;width:100%;height:auto;overflow:visible}
-.radar .yl{font:10px var(--sans);fill:#8a949d}
+.radar .yl{font:10px var(--sans);fill:#666f78}
 .radar .sl{font:13px var(--sans);fill:#3b4650;cursor:pointer}
 .radar .sl:hover{fill:var(--acc);text-decoration:underline}
 .radar .dot{cursor:pointer;transition:r .15s}
@@ -357,6 +360,76 @@ table.yt{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);bor
  .setgrid{grid-template-columns:1fr;gap:24px}
  .foot{margin-top:24px}
 }
+
+/* ===== personal layer, sharing, digest ===== */
+.sv{color:var(--acc);font-weight:700}
+.sv:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:5px;vertical-align:1px}
+.sd{color:var(--ink);font-weight:700}
+.visit{font-size:14.5px;color:var(--tx2);margin-bottom:12px;padding:9px 12px;background:var(--acc3);border-left:3px solid var(--acc)}
+.visit b{color:var(--ink)}
+.note{font-size:15px;color:var(--tx2);margin-top:16px;padding:10px 14px;background:var(--acc3);border-left:3px solid var(--acc)}
+.sep{color:var(--mut2);margin:0 4px}
+.digl{font-size:14px;margin-top:8px}
+.digl button:before{content:'✉ ';text-decoration:none;display:inline-block;margin-right:2px}
+.own{margin-top:34px}
+.own h2{font-size:21px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.own h2 span{font-weight:400;font-style:italic;color:var(--mut);font-size:16px;margin-left:6px}
+.own .items{border-top:0;margin-top:0}
+.hint{font-size:14px;color:var(--mut);margin-top:28px;padding-top:12px;border-top:1px solid var(--rule2)}
+.ev td.k .no{font-size:16px}
+.folw{font-size:13.5px;margin-left:6px}
+.folw.on{color:var(--acc);font-weight:600}
+.fixl{font-size:13.5px;color:var(--mut);margin:-16px 0 28px}
+.fixf{border:1px solid var(--ink);padding:14px 14px 12px;margin:-14px 0 28px}
+.fixf h3{border:0;padding:0;margin-bottom:6px;font-size:16px}
+.fixf label{display:block;font-size:13px;font-weight:600;margin-top:10px}
+.fixf select,.fixf input[type=number],.fixf textarea{width:100%;font:14px var(--sans);padding:6px 8px;border:1px solid var(--rule);background:#fff;margin-top:3px}
+.fixf fieldset{border:0;margin-top:10px}
+.fixf legend{font-size:13px;font-weight:600}
+.fixf label.ck,.settings label.ck{display:inline-flex;align-items:center;gap:6px;font-weight:400;font-size:14px;margin:6px 14px 0 0}
+.fixf .pb{display:flex;gap:14px;align-items:center;margin-top:12px}
+.dacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.share-only{display:none}
+.can-share .share-only{display:inline-flex}
+.dgt{white-space:pre-wrap;font:15.5px/1.55 var(--serif);color:var(--tx2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:16px 0;margin-top:18px;max-width:780px}
+.mini{display:none}
+.ovl{position:fixed;inset:0;z-index:50;background:#fff;overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 18px 30px}
+.ovl[hidden]{display:none}
+.ovl .oh{display:flex;align-items:center;justify-content:space-between;padding:6px 0 10px;border-bottom:3px solid var(--ink)}
+.ovl .oh b{font-family:var(--serif);font-size:22px}
+.ovl .oh button{font-size:15px;font-weight:600;padding:6px 2px}
+.ovl .r{max-width:620px;margin:14px auto 0}
+.ovl .cap{max-width:620px;margin:8px auto 0}
+body.noscroll{overflow:hidden}
+.fbar{display:none}
+.fdone{display:none}
+.settings .blk{margin-top:6px}
+@media (max-width:900px){
+ :root{--pt:calc(52px + env(safe-area-inset-top))}
+ .ptop{height:var(--pt);padding-top:env(safe-area-inset-top)}
+ .ev tr.g{top:var(--pt)}
+ .desk-fig{display:none}
+ .mini{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:10px 12px;border:1px solid var(--rule);background:#fff}
+ .mini .mr{width:112px;flex:none}
+ .mini .mr svg{pointer-events:none}
+ .mini .mr .sl,.mini .mr .yl{display:none}
+ .mini .mt{display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--mut)}
+ .mini .mt b{font-family:var(--serif);font-size:17px;color:var(--ink)}
+ .mini .go{color:var(--acc);font-weight:600}
+ .fbar{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+ .fbtn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;border:1px solid var(--ink);padding:7px 12px;white-space:nowrap}
+ .fbtn.on{background:var(--ink);color:#fff}
+ .fc{background:var(--acc);color:#fff;border-radius:9px;min-width:18px;height:18px;line-height:18px;font-size:11.5px;text-align:center;padding:0 5px}
+ .fsum{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+ .filt{display:none}
+ .filt.open{display:block;padding-top:4px;padding-bottom:14px;background:var(--shade);margin:0;padding-left:18px;padding-right:18px}
+ .filt.open .g{flex-wrap:wrap;white-space:normal;overflow:visible;gap:8px 14px;padding:12px 0}
+ .filt.open .g>span{width:100%;font-size:12.5px;font-weight:600;color:var(--ink)}
+ .filt.open .g button{font-size:15px;padding:3px 0}
+ .fdone{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+ .fixl{margin-top:-10px}
+ .dacts .btn{flex:1;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -379,12 +452,16 @@ table.yt{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);bor
     <div><h3>Searching</h3><label for="mail">Your email, for PubMed and Crossref</label><input id="mail" type="email" placeholder="you@example.com" autocomplete="off">
      <p>Optional. PubMed and Crossref ask regular users to identify themselves. Stored only in this browser.</p></div>
     <div><h3>Sources</h3><div class="srcs" id="sources"></div><p><button class="lk" id="full">Rebuild the library from scratch</button>. Saved mind maps are kept.</p></div>
+    <div><h3>On your phone</h3><div id="installBox"></div></div>
+    <div><h3>Topics you follow</h3><div id="followBox"></div></div>
+    <div><h3>Your reading list and corrections</h3><div id="fixBox"></div></div>
    </div>
   </section>
   <footer class="w"><p class="foot">Internal current-awareness tool for the Medical team. Titles are each paper's own, key results are copied word for word from the abstract, and every number is counted from the records. Level of evidence, topic and patient numbers are assigned automatically from each title and abstract. Mind maps are AI-generated and may be wrong; read the paper before citing it. Sources: PubMed (NCBI), Europe PMC (EMBL-EBI), Crossref and ACR Meeting Abstracts.</p></footer>
  </div>
 </div>
 <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+<div class="ovl" id="ovl" hidden role="dialog" aria-modal="true" aria-label="The radar"><div class="oh"><b>The radar</b><button id="ovlClose">Close ✕</button></div><div id="ovlBody"></div></div>
 <div class="rtip" id="rtip"></div><div class="rtip" id="mtip"></div>
 <script>
 
@@ -994,6 +1071,30 @@ const LEVELS=[
   {k:'l4',d:['case'],name:'Case reports and case series',short:'Case reports',desc:'Single patients or small uncontrolled series'},
   {k:'l5',d:['other'],name:'Narrative reviews and other',short:'Reviews and other',desc:'Reviews, editorials, commentaries and laboratory work'}];
 const levelOf=p=>{const d=designOf(p);return LEVELS.findIndex(l=>l.d.includes(d));};
+
+/* ---------- personal layer, kept only in this browser ---------- */
+const PK='radar:prefs',FK='radar:fixes',VK='radar:visit';
+let prefs={saved:[],follow:[]};
+try{const x=JSON.parse(localStorage.getItem(PK)||'{}');if(Array.isArray(x.saved))prefs.saved=x.saved;if(Array.isArray(x.follow))prefs.follow=x.follow;}catch(_){}
+const savePrefs=()=>{try{localStorage.setItem(PK,JSON.stringify(prefs));}catch(_){}};
+const isSaved=p=>prefs.saved.includes(fp(p));
+const follows=p=>prefs.follow.some(t=>domainsOf(p).includes(t));
+// A visit is one browser session; "since your last visit" compares with the one before.
+let prevVisit=0;
+try{const sv=sessionStorage.getItem(VK);
+  if(sv!==null)prevVisit=+sv;
+  else{prevVisit=+(localStorage.getItem(VK)||0);sessionStorage.setItem(VK,String(prevVisit));}
+  localStorage.setItem(VK,String(Date.now()));}catch(_){}
+const sinceVisit=p=>!!(prevVisit&&p.addedAt&&p.addedAt>prevVisit);
+// Corrections a reader makes to the automatic labels. They apply in this browser and can be exported.
+let FIX={};try{FIX=JSON.parse(localStorage.getItem(FK)||'{}')||{};}catch(_){}
+const saveFix=()=>{try{localStorage.setItem(FK,JSON.stringify(FIX));}catch(_){}};
+const LEVEL_DESIGN=['rct','meta','rwe','case','other'];
+const _designOf=designOf,_patientsOf=patientsOf,_indicationOf=indicationOf,_domainsOf=domainsOf;
+designOf=function(p){const f=FIX[fp(p)];if(f&&f.level!=null){const o=_designOf(p);return LEVELS[f.level].d.includes(o)?o:LEVEL_DESIGN[f.level];}return _designOf(p);};
+patientsOf=function(p){const f=FIX[fp(p)];if(f&&f.n!==undefined)return f.n;return _patientsOf(p);};
+indicationOf=function(p){const f=FIX[fp(p)];if(f&&f.ind!==undefined)return f.ind;return _indicationOf(p);};
+domainsOf=function(p){const f=FIX[fp(p)];if(f&&Array.isArray(f.topics)){const o=_domainsOf(p).filter(t=>t==='Trials'||t==='Real-world');return f.topics.concat(o);}return _domainsOf(p);};
 const TYPE_LABEL={rct:'Randomised trial',posthoc:'Post hoc analysis',meta:'Meta-analysis',rwe:'Real-world cohort',case:'Case report or series',other:'Review or other'};
 
 /* topics */
@@ -1035,11 +1136,30 @@ function findingOf(p){
   if(out.length>320)out=out.slice(0,317).replace(/\s\S*$/,'')+'…';
   return {t:out.trim(),s:src};
 }
+const METHOD=/\b(were|was) (randomi[sz]ed|enrolled|included|recruited|assigned|screened|predominantly)\b|\brandomi[sz]ed \d:\d|\b(mean|median) age\b|\bbaseline characteristics\b/i;
+const BACKGROUND=/\b(remains?|is|are) (still )?(limited|scarce|lacking|unknown|unclear|sparse)\b|little is known|\bhas been (approved|shown)\b|\bis (an?|the) (type i interferon|monoclonal|human|fully human)/i;
+const RESULTISH=/\b(improv|reduc|decreas|increas|achiev|respon|remission|resolv|normali[sz]|taper|discontinu|observed|showed|demonstrat|associated|significant|effective|tolerated|adverse|regrowth|clearance|lower|higher)/i;
+// When the abstract has no labelled result, pick the sentence that most reads like one.
+function bestSentence(p){
+  const a=(p.abstract||'').replace(/\s+/g,' ').trim();
+  if(a.length<120)return null;
+  const ss=a.split(/(?<=[.!?])\s+(?=[A-Z0-9(])/).map(x=>x.replace(/^(background|objectives?|methods?|results?|conclusions?|purpose|introduction|aims?|case (report|presentation)|discussion)\s*:\s*/i,'').trim()).filter(x=>x.length>30&&x.length<420);
+  let best=null,bs=0;
+  ss.forEach((x,i)=>{
+    if(AIM.test(x)||METHOD.test(x)||BACKGROUND.test(x))return;
+    let sc=0;
+    if(/\d+(\.\d+)?\s?%|\bp\s?[<=]\s?0?\.\d|\b95% CI\b/i.test(x))sc+=2;
+    if(RESULTISH.test(x))sc+=2;
+    sc+=i/ss.length;
+    if(sc>bs){bs=sc;best=x;}
+  });
+  return bs>=2?best:null;
+}
 function keyResult(p){
   const f=findingOf(p);
-  const METHOD=/\b(were|was) (randomi[sz]ed|enrolled|included|recruited|assigned|screened|predominantly)\b|\brandomi[sz]ed \d:\d|\b(mean|median) age\b|\bbaseline characteristics\b/i;
-  const BACKGROUND=/\b(remains?|is|are) (still )?(limited|scarce|lacking|unknown|unclear|sparse)\b|little is known|\bhas been (approved|shown)\b|\bis (an?|the) (type i interferon|monoclonal|human|fully human)/i;
   if(f&&f.t&&!AIM.test(f.t)&&f.t.length>25&&!(/last sentence/.test(f.s)&&(METHOD.test(f.t)||BACKGROUND.test(f.t))))return {t:f.t,s:f.s};
+  const b=bestSentence(p);
+  if(b)return {t:b,s:'Abstract · sentence reporting a result'};
   const m=p.map;
   if(m&&m.outcome_quote&&m.outcome_ok)return {t:m.outcome_quote,s:'Sentence chosen by the mind map, found word for word in the '+(m.src||'abstract').toLowerCase()};
   return null;
@@ -1151,6 +1271,9 @@ function filtered(){
     if(view.ind==='sle'&&indicationOf(p)==='outside')return false;
     if(view.ind==='outside'&&indicationOf(p)!=='outside')return false;
     if(q&&!norm(p.title+' '+(p.journal||'')+' '+(p.au||[]).join(' ')).includes(q))return false;
+    if(view.show==='saved'&&!isSaved(p))return false;
+    if(view.show==='since'&&!sinceVisit(p))return false;
+    if(view.show==='follow'&&!follows(p))return false;
     return true;
   }).sort((a,b)=>dkey(b)-dkey(a));
 }
@@ -1166,8 +1289,10 @@ function whatsNewSentence(rec){
 }
 function flagsOf(p,withType){
   const f=[];
+  if(sinceVisit(p))f.push('<span class="sv">Since your last visit</span>');
   if(withType)f.push(TYPE_LABEL[designOf(p)]);
   if(recent(p))f.push('New');
+  if(isSaved(p))f.push('<span class="sd">Saved</span>');
   if(p.kind==='abstract'&&withType)f.push('Congress abstract');
   (p.updates||[]).forEach(u=>f.push('<span class="cr">'+esc(UPDATE_LABEL[u])+'</span>'));
   return f;
@@ -1181,7 +1306,7 @@ function evRow(p){
     (n!=null?'<td class="n">'+fmtN(n)+'</td>':'<td class="n x">NS</td>')+
     '<td class="o">'+esc(tp.join(', ')||'General')+'</td>'+
     '<td class="i'+(out?'':' sle')+'">'+(out?'<span class="bl">Beyond label</span>':'SLE')+'</td>'+
-    '<td class="k">'+(kr?'“'+esc(kr.t)+'”<small>'+esc(kr.s)+'</small>':'<span class="no">No result sentence extracted; open the study</span>')+'</td></tr>';
+    (kr?'<td class="k">“'+esc(kr.t)+'”<small>'+esc(kr.s)+'</small></td>':'<td class="k nk"><span class="no" title="No sentence in the abstract reports a result">–</span></td>')+'</tr>';
 }
 function phead(crumb,title,extra){
   return '<div class="w phead">'+(crumb!==title?'<div class="crumb">'+crumb+'</div>':'')+(extra||'')+'<h1>'+title+'</h1></div>';
@@ -1190,21 +1315,64 @@ function emptyHTML(){
   return '<div class="w empty"><h2>The library is empty</h2><p>'+(searching?'Searching now. The first run gathers everything ever published on anifrolumab and Saphnelo, which takes about a minute.':
       'Press <b>Pull everything published</b>. The first run gathers everything on anifrolumab and Saphnelo from PubMed, Europe PMC, Crossref and ACR abstracts, which takes about a minute. After that, each check fetches only what is new.')+'</p></div>';
 }
+function itemBtn(p){const n=patientsOf(p);
+  const fl=[];if(sinceVisit(p))fl.push('<span class="sv">Since your last visit</span>');
+  fl.push(esc(TYPE_LABEL[designOf(p)])+(n!=null?' · '+fmtN(n)+' '+(n===1?'patient':'patients'):''));
+  if(p.kind==='abstract')fl.push('Congress abstract');
+  if((p.updates||[]).length)fl.push('<span class="cr">'+esc(UPDATE_LABEL[p.updates[0]])+'</span>');
+  if(isSaved(p))fl.push('<span class="sd">Saved</span>');
+  return '<button class="it" data-k="'+esc(fp(p))+'"><div class="ty">'+fl.join(' · ')+'</div>'+
+    '<div class="t">'+esc(p.title)+'</div><div class="m">'+esc([venue(p),fmtDate(p)].filter(Boolean).join(' · '))+'</div></button>';}
+function radarCaption(r3,nrec){
+  return '<b>Figure.</b> The '+fmtN(r3)+' dated records from the last three years. Each dot is a record, placed in the sector of its main topic; the centre is today and the outer ring is three years ago. '+
+    (nrec?'Highlighted dots are the '+numw(nrec)+' from the last three months. ':'')+'Select a dot to open the study, or a topic to see its records.';
+}
 function renderHome(){
   const box=$('view');
   const fr='<p class="fresh phone-only">'+freshHTML()+'</p>';
-  if(!papers.length){box.innerHTML=phead('Home','What\'s new',fr)+emptyHTML();return;}
+  let notice='';
+  if(pendingOpen)notice='<div class="w"><p class="note">'+(searching||!meta.fullDone?'Opening the study that was shared with you. This browser is gathering the library first, which takes about a minute the first time.':
+    'The study that was shared with you is not in this library yet. Press <b>Check</b> to look for it again, or open the link from the message for the paper itself.')+'</p></div>';
+  if(!papers.length){box.innerHTML=phead('Home','What\'s new',fr)+notice+emptyHTML();return;}
   const rec=papers.filter(recent).sort((a,b)=>dkey(b)-dkey(a));
   const glow=new Set(rec.map(fp));
-  const items=rec.slice(0,8).map(p=>{const n=patientsOf(p);
-    return '<button class="it" data-k="'+esc(fp(p))+'"><div class="ty">'+esc(TYPE_LABEL[designOf(p)])+(n!=null?' · '+fmtN(n)+' '+(n===1?'patient':'patients'):'')+(p.kind==='abstract'?' · Congress abstract':'')+((p.updates||[]).length?' · <span class="cr">'+esc(UPDATE_LABEL[p.updates[0]])+'</span>':'')+'</div>'+
-      '<div class="t">'+esc(p.title)+'</div><div class="m">'+esc([venue(p),fmtDate(p)].filter(Boolean).join(' · '))+'</div></button>';}).join('');
   const r3=papers.filter(p=>{const k=dkey(p);return k&&k>=cutoff('1095');}).length;
-  box.innerHTML=phead('Home','What\'s new',fr)+'<div class="w latest"><div><p class="lede" style="margin-top:0">'+esc(whatsNewSentence(rec))+'</p>'+
-    (rec.length?'<div class="items">'+items+'</div><p class="more"><button class="lk" data-a="recent">'+(rec.length>8?'All '+rec.length+' records from the last three months':'See them in the evidence table')+'</button></p>':'<p class="more"><button class="lk" data-a="toev">Open the evidence table</button></p>')+'</div>'+
-    '<figure class="fig"><h2>The radar</h2><div class="r">'+radarSVG({win:'1095',glow})+'</div>'+
-    '<figcaption class="cap"><b>Figure.</b> The '+fmtN(r3)+' dated records from the last three years. Each dot is a record, placed in the sector of its main topic; the centre is today and the outer ring is three years ago. '+
-    (rec.length?'Highlighted dots are the '+numw(rec.length)+' from the last three months. ':'')+'Select a dot to open the study, or a topic to see its records.</figcaption></figure></div>';
+  const sv=papers.filter(sinceVisit);
+  const vd=fmtWhen(prevVisit).replace(/ at .*/,''),von=/^(today|yesterday)$/.test(vd)?vd:'on '+vd;
+  const visitLine=prevVisit?'<p class="visit">'+(sv.length?'<b>'+numw(sv.length,true)+' '+(sv.length===1?'record':'records')+'</b> added since your last visit '+esc(von)+'. <button class="lk" data-a="since">Show '+(sv.length===1?'it':'them')+'</button>':
+    'Nothing new since your last visit '+esc(von)+'.')+'</p>':'';
+  const mini='<button class="mini phone-only" data-a="radar" aria-label="Open the radar"><span class="mr">'+radarSVG({win:'1095',glow})+'</span><span class="mt"><b>The radar</b><span>'+fmtN(r3)+' records from the last three years'+(rec.length?', '+numw(rec.length)+' highlighted':'')+'</span><span class="go">Tap to open</span></span></button>';
+  let h=phead('Home','What\'s new',fr)+notice+'<div class="w latest"><div>'+visitLine+'<p class="lede" style="margin-top:0">'+esc(whatsNewSentence(rec))+'</p>'+mini+
+    (rec.length?'<div class="items">'+rec.slice(0,8).map(itemBtn).join('')+'</div><p class="more"><button class="lk" data-a="recent">'+(rec.length>8?'All '+rec.length+' records from the last three months':'See them in the evidence table')+'</button></p>'+
+      '<p class="digl"><button class="lk" data-a="digest">Make the weekly digest for the team</button></p>':'<p class="more"><button class="lk" data-a="toev">Open the evidence table</button></p><p class="digl"><button class="lk" data-a="digest">Make the weekly digest for the team</button></p>');
+  // the reader's own sections
+  if(prefs.follow.length){
+    const fl=papers.filter(follows).sort((a,b)=>dkey(b)-dkey(a));
+    h+='<div class="own"><h2>Your topics <span>'+esc(listJoin(prefs.follow.map(tLab)))+'</span></h2>'+(fl.length?'<div class="items">'+fl.slice(0,5).map(itemBtn).join('')+'</div>'+
+      '<p class="more"><button class="lk" data-a="showfollow">All '+fmtN(fl.length)+' records in your topics</button> <span class="sep">·</span> <button class="lk" data-nav="settings">Change topics</button></p>':'<p class="more">No records in these topics yet.</p>')+'</div>';
+  }else h+='<p class="hint">Follow the topics you care about, such as haematology or skin, and they will appear here. <button class="lk" data-nav="settings">Choose topics</button></p>';
+  const sav=papers.filter(isSaved).sort((a,b)=>dkey(b)-dkey(a));
+  if(sav.length)h+='<div class="own"><h2>Your reading list <span>'+sav.length+' saved</span></h2><div class="items">'+sav.slice(0,5).map(itemBtn).join('')+'</div>'+
+    (sav.length>5?'<p class="more"><button class="lk" data-a="showsaved">All '+sav.length+' saved records</button></p>':'')+'</div>';
+  h+='</div><figure class="fig desk-fig"><h2>The radar</h2><div class="r">'+radarSVG({win:'1095',glow})+'</div><figcaption class="cap">'+radarCaption(r3,rec.length)+'</figcaption></figure></div>';
+  box.innerHTML=h;
+}
+function openRadar(){
+  const rec=papers.filter(recent),glow=new Set(rec.map(fp));
+  const r3=papers.filter(p=>{const k=dkey(p);return k&&k>=cutoff('1095');}).length;
+  $('ovlBody').innerHTML='<div class="r">'+radarSVG({win:'1095',glow})+'</div><p class="cap">'+radarCaption(r3,rec.length)+'</p>';
+  $('ovl').hidden=false;document.body.classList.add('noscroll');$('ovlClose').focus();
+}
+function closeRadar(){$('ovl').hidden=true;document.body.classList.remove('noscroll');}
+function activeFilters(){
+  const a=[];
+  if(view.show)a.push({saved:'Saved',since:'Since your last visit',follow:'Your topics'}[view.show]);
+  if(view.period!=='all')a.push(view.period==='90'?'3 months':'1 year');
+  if(view.year)a.push(view.year);
+  if(view.topic)a.push(tLab(view.topic));
+  if(view.ind)a.push(view.ind==='sle'?'SLE':'Beyond label');
+  if(view.q)a.push('“'+view.q+'”');
+  return a;
 }
 function renderEvidence(){
   const box=$('view');
@@ -1212,10 +1380,21 @@ function renderEvidence(){
   const all=papers;
   const topics=TOPIC_ORDER.filter(t=>all.some(p=>domainsOf(p).includes(t)));
   const fb=(on,attr,lab)=>'<button class="'+(on?'on':'')+'" '+attr+' aria-pressed="'+on+'">'+lab+'</button>';
-  box.innerHTML=phead('Evidence','Evidence')+'<div class="w filt" id="filt"><div class="g"><span>Period</span>'+[['90','3 months'],['365','1 year'],['all','All']].map(([v,l])=>fb(view.period===v,'data-p="'+v+'"',l)).join('')+'</div>'+
-    '<div class="g"><span>Topic</span>'+fb(!view.topic,'data-t=""','All')+topics.map(t=>fb(view.topic===t,'data-t="'+esc(t)+'"',esc(tLab(t)))).join('')+'</div>'+
+  const nS=papers.filter(isSaved).length,nV=papers.filter(sinceVisit).length;
+  const show=[['','All']];
+  if(prefs.follow.length||view.show==='follow')show.push(['follow','Your topics']);
+  if(nV||view.show==='since')show.push(['since','Since your last visit ('+nV+')']);
+  if(nS||view.show==='saved')show.push(['saved','Saved ('+nS+')']);
+  const af=activeFilters();
+  const fol=view.topic?(prefs.follow.includes(view.topic)?'<button class="lk folw on" data-a="follow">Following '+esc(tLab(view.topic).toLowerCase())+' ✓</button>':'<button class="lk folw" data-a="follow">Follow '+esc(tLab(view.topic).toLowerCase())+'</button>'):'';
+  box.innerHTML=phead('Evidence','Evidence')+
+    '<div class="w fbar phone-only"><button class="fbtn'+(filtersOpen?' on':'')+'" data-a="filters" aria-expanded="'+filtersOpen+'">Filter and search'+(af.length?'<span class="fc">'+af.length+'</span>':'')+'</button><span class="fsum">'+esc(af.join(' · ')||'Showing everything')+'</span></div>'+
+    '<div class="w filt'+(filtersOpen?' open':'')+'" id="filt">'+(show.length>1?'<div class="g"><span>Show</span>'+show.map(([v,l])=>fb((view.show||'')===v,'data-s="'+v+'"',esc(l))).join('')+'</div>':'')+
+    '<div class="g"><span>Period</span>'+[['90','3 months'],['365','1 year'],['all','All']].map(([v,l])=>fb(view.period===v,'data-p="'+v+'"',l)).join('')+'</div>'+
+    '<div class="g"><span>Topic</span>'+fb(!view.topic,'data-t=""','All')+topics.map(t=>fb(view.topic===t,'data-t="'+esc(t)+'"',esc(tLab(t)))).join('')+fol+'</div>'+
     '<div class="g"><span>Indication</span>'+fb(!view.ind,'data-i=""','All')+fb(view.ind==='sle','data-i="sle"','SLE')+fb(view.ind==='outside','data-i="outside"','Beyond label')+'</div>'+
-    '<input class="q" id="q" type="search" placeholder="Search titles, journals and authors" value="'+esc(view.q||'')+'" aria-label="Search"></div>'+
+    '<input class="q" id="q" type="search" placeholder="Search titles, journals and authors" value="'+esc(view.q||'')+'" aria-label="Search">'+
+    '<div class="fdone phone-only">'+(af.length?'<button class="lk" data-a="clearall">Clear all</button>':'<span></span>')+'<button class="btn s" data-a="filters">Show results</button></div></div>'+
     '<div class="w" id="tbl">'+tableHTML()+'</div>';
 }
 function tableHTML(){
@@ -1225,7 +1404,7 @@ function tableHTML(){
   const per={'90':'the last three months','365':'the last year'}[view.period];
   let h='';
   if(view.year)h+='<p class="active">Showing records '+act.join(', ')+'. <button class="lk" data-a="clearyear">Show every year</button></p>';
-  const desc=[per?'from '+per:'',view.topic?'on '+tLab(view.topic).toLowerCase():'',view.ind==='outside'?'describing use beyond the label':view.ind==='sle'?'in SLE':'',view.q?'matching “'+esc(view.q)+'”':''].filter(Boolean).join(', ');
+  const desc=[{saved:'that you saved',since:'added since your last visit',follow:'in the topics you follow'}[view.show]||'',per?'from '+per:'',view.topic?'on '+tLab(view.topic).toLowerCase():'',view.ind==='outside'?'describing use beyond the label':view.ind==='sle'?'in SLE':'',view.q?'matching “'+esc(view.q)+'”':''].filter(Boolean).join(', ');
   h+='<div class="tcap"><b>Table.</b> '+fmtN(list.length)+' '+(list.length===1?'record':'records')+(desc?' '+desc:'')+', by level of evidence, newest first</div>';
   if(!list.length)return h+'<p class="lede" style="margin:6px 0 10px">No records match. Try a longer period or another topic.</p>';
   h+='<table class="ev"><thead><tr class="hd"><th>Study</th><th>Published</th><th class="n">Patients</th><th>Topic</th><th>Indication</th><th>Key result, as written in the abstract</th></tr></thead>';
@@ -1240,30 +1419,42 @@ function tableHTML(){
   });
   h+='</table><div class="notes"><p><b>Levels</b> follow the usual hierarchy of evidence, from randomised trials down to narrative reviews; design is assigned automatically from each title, abstract and PubMed record.</p>'+
     '<p><b>Patients</b> is the number the title or abstract states; NS, not stated. <b>Indication:</b> SLE is the approved indication; beyond label marks records that describe use outside it.</p>'+
-    '<p><b>Key result</b> is the abstract\'s own sentence, copied word for word, with the section it comes from. <b>New</b> marks records published in the last three months.</p></div>';
+    '<p><b>Key result</b> is the abstract\'s own sentence, copied word for word, with the section it comes from; a dash means no sentence in the abstract reports a result, so open the study for the paper itself. <b>New</b> marks records published in the last three months; <b>since your last visit</b> marks records this browser has added since you were last here.</p></div>';
   return h;
 }
 function refreshTable(){const t=$('tbl');if(t)t.innerHTML=tableHTML();}
 
 /* ---------- study page ---------- */
-let busy=null,perr=null,pasteFor=null,backY=0;
+let busy=null,perr=null,pasteFor=null,backY=0,pendingOpen='',fixOpen='',filtersOpen=false;
+const studyHash=k=>'#study/'+encodeURIComponent(k);
+const baseURL=()=>location.href.split('#')[0];
+const studyURL=k=>baseURL()+studyHash(k);
+function clearHash(){try{if(/^#study\//.test(location.hash))history.replaceState(null,'',location.pathname+location.search);}catch(_){}}
+async function shareStudy(p,btn){
+  const kr=keyResult(p),url=studyURL(fp(p));
+  const text=p.title+'\n'+[venue(p),fmtDate(p),TYPE_LABEL[designOf(p)]].filter(Boolean).join(' · ')+(kr?'\nKey result: “'+kr.t+'”':'')+'\nPaper: '+linkOf(p);
+  if(navigator.share){try{await navigator.share({title:p.title,text,url});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  const all=text+'\nOn the Radar: '+url;
+  const done=()=>{btn.textContent='Copied, ready to paste';setTimeout(()=>{btn.textContent='Share';},1800);};
+  try{await navigator.clipboard.writeText(all);done();}catch(_){prompt('Copy this and paste it into Teams, WhatsApp or an email:',all);}
+}
 function openStudy(k,noPush){
   const p=byKey(k);if(!p)return;
   if(view.tab!=='study')backY=window.scrollY||0;
   view.prev=view.tab==='study'?view.prev:view.tab==='settings'?'home':view.tab;
   view.tab='study';view.sel=k;pasteFor=null;perr=null;saveView();
-  if(!noPush)try{history.pushState({sel:k},'','#study');}catch(_){}
+  if(!noPush)try{history.pushState({sel:k},'',studyHash(k));}catch(_){}
   render();
   if(window.scrollTo)try{window.scrollTo(0,0);}catch(_){}
 }
 function goBack(){
-  view.tab=view.prev&&view.prev!=='study'?view.prev:'home';saveView();render();
+  view.tab=view.prev&&view.prev!=='study'&&view.prev!=='digest'?view.prev:'home';clearHash();fixOpen='';saveView();render();
   if(window.scrollTo)try{window.scrollTo(0,backY);}catch(_){}
 }
 window.addEventListener('popstate',e=>{
   const s=e.state;
   if(s&&s.sel&&byKey(s.sel))openStudy(s.sel,true);
-  else if(view.tab==='study')goBack();
+  else if(view.tab==='study'||view.tab==='digest')goBack();
 });
 function markQ(q,hl){
   if(!hl)return esc(q);
@@ -1277,12 +1468,15 @@ function studyRows(p){
   const d=designOf(p),n=patientsOf(p),ind=indicationOf(p);
   const rows=[];
   if(p.map){[['population','Population'],['intervention','Intervention'],['comparator','Comparator'],['outcome_measure','Outcomes']].forEach(([k,l])=>{const f=mf(k,l);if(f)rows.push(f);});}
+  const fx=FIX[fp(p)]||{};
   const md=mf('design','Design');
-  rows.push(md&&md.q?md:{k:'Design',v:md?md.v:DESIGN_LABEL[d],q:p._dq&&p._dq.q,src:p._dq&&p._dq.src});
-  rows.push({k:'Patients',v:n==null?'Not stated':fmtN(n),q:p._nq&&p._nq.q,src:p._nq&&(p._nq.ai?'Mind map (AI) · '+msrc:p._nq.src),ok:p._nq&&p._nq.ai?p._nq.ok:undefined,hl:n!=null?String(n):''});
-  let iq=p._iq;
-  if(!iq&&ind==='sle')for(const [src,lab] of [[p.title,'Title'],[p.abstract,'Abstract']]){const m=SLE.exec(norm(src||''));if(m){iq={q:lab==='Title'?src:sentenceAt(src,m.index),src:lab,hl:m[0]};break;}}
-  rows.push({k:'Indication',v:ind==='outside'?'Beyond the approved label':ind==='sle'?'SLE, the approved indication':'Not stated',q:iq&&iq.q,src:iq&&iq.src,hl:iq&&iq.hl});
+  if(fx.level!=null)rows.push({k:'Design',v:DESIGN_LABEL[d],fix:1});
+  else rows.push(md&&md.q?md:{k:'Design',v:md?md.v:DESIGN_LABEL[d],q:p._dq&&p._dq.q,src:p._dq&&p._dq.src});
+  if(fx.n!==undefined)rows.push({k:'Patients',v:n==null?'Not stated':fmtN(n),fix:1});
+  else rows.push({k:'Patients',v:n==null?'Not stated':fmtN(n),q:p._nq&&p._nq.q,src:p._nq&&(p._nq.ai?'Mind map (AI) · '+msrc:p._nq.src),ok:p._nq&&p._nq.ai?p._nq.ok:undefined,hl:n!=null?String(n):''});
+  let iq=fx.ind!==undefined?null:p._iq;
+  if(!iq&&ind==='sle'&&fx.ind===undefined)for(const [src,lab] of [[p.title,'Title'],[p.abstract,'Abstract']]){const m=SLE.exec(norm(src||''));if(m){iq={q:lab==='Title'?src:sentenceAt(src,m.index),src:lab,hl:m[0]};break;}}
+  rows.push({k:'Indication',v:ind==='outside'?'Beyond the approved label':ind==='sle'?'SLE, the approved indication':'Not stated',q:iq&&iq.q,src:iq&&iq.src,hl:iq&&iq.hl,fix:fx.ind!==undefined?1:0});
   if(p.map)[['safety','Safety'],['follow_up','Follow-up'],['prior_treatment','Prior treatment'],['limitations','Limitations']].forEach(([k,l])=>{const f=mf(k,l);if(f)rows.push(f);});
   return rows;
 }
@@ -1298,7 +1492,7 @@ function picoHTML(p){
       const fi=hl?f.q.toLowerCase().indexOf(String(hl).toLowerCase()):-1,frag=fi<0?'':f.q.slice(fi,fi+String(hl).length);
       if(same)q=(frag?'…<mark>'+esc(frag)+'</mark>…':'')+'<small>Same sentence as '+seen.get(same)+'</small>'+bad;
       else{seen.set(nq,'above');q=markQ(f.q,hl)+'<small>'+esc(f.src||'')+(f.ai&&f.ok?' · found word for word in the text':'')+'</small>'+bad;}
-    }else q='<small>'+(f.v==='Not stated'?'The title and abstract give no number':f.ai?'Mind map (AI) · no single sentence quoted':'No single sentence states this; assigned from the record as a whole')+'</small>';
+    }else q='<small>'+(f.fix?'Corrected by you in this browser':f.v==='Not stated'?'The title and abstract give no number':f.ai?'Mind map (AI) · no single sentence quoted':'No single sentence states this; assigned from the record as a whole')+'</small>';
     return '<div><dt>'+esc(f.k)+'</dt><dd><div class="v">'+esc(f.v)+'</div><div class="q">'+q+'</div></dd></div>';
   }).join('')+'</dl>';
 }
@@ -1313,7 +1507,7 @@ function renderStudy(){
     '<div class="cit">'+cit+(fetchable(p)||p.oa?' <a class="lk" href="'+esc(freeLinkOf(p))+'" target="_blank" rel="noopener">Free full text</a>.':'')+'</div>'+
     '<div class="acts"><a class="btn" href="'+esc(linkOf(p))+'" target="_blank" rel="noopener">Read the paper</a>'+
     (m?'<button class="lk" data-a="tomap">Mind map</button>':'<button class="lk" data-a="map"'+(isBusy?' disabled':'')+'>'+esc(isBusy?busy.msg:mapLabel(p))+'</button>')+
-    '<button class="lk" data-a="cite">Copy citation</button></div>'+
+    '<button class="lk" data-a="save" aria-pressed="'+isSaved(p)+'">'+(isSaved(p)?'Saved ✓':'Save')+'</button><button class="lk" data-a="share">Share</button><button class="lk" data-a="cite">Copy citation</button></div>'+
     (perr&&perr.k===k?'<p class="perr" role="alert">'+esc(perr.msg)+(perr.set?' <button class="lk" data-a="gosettings">Open Settings</button>':'')+'</p>':'')+
     (pasteFor===k?'<div class="paste"><p>There is no abstract or readable full text for this record. Open the paper, copy its text, and paste it here.</p><textarea id="pasteTa" aria-label="Paper text" placeholder="Paste the paper text…"></textarea><div class="pb"><button class="btn s" data-a="pgo">Make the mind map</button><button class="lk" data-a="pcancel">Cancel</button></div></div>':'')+
     '<div class="key"><div class="h">Key result</div>'+(kr?'<p>“'+esc(kr.t)+'”</p><small>'+esc(kr.s)+', copied word for word</small>':'<p class="none">No result sentence was captured for this record. Read the paper for its results.</p>')+'</div>'+
@@ -1336,6 +1530,7 @@ function renderStudy(){
      ['Indication',ind==='outside'?'Beyond the label':ind==='sle'?'SLE (approved)':'Not stated'],['Topics',tp.join(', ')||'General'],
      ['Found in',(p.sources||[]).join(', ')||'–'],['Access',fetchable(p)?'Free full text':p.oa?'Free to read':'Abstract only']]
     .map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+esc(b)+'</dd></div>').join('')+'</dl>';
+  h+=fixHTML(p);
   const shared=x=>topicsOf(x).filter(t=>MAP_TOPICS.includes(t)&&topicsOf(p).includes(t)).length;
   let rel=papers.filter(x=>x!==p&&levelOf(x)===li&&shared(x)).sort((a,b)=>dkey(b)-dkey(a)).slice(0,3),rh='Same level, same topic';
   if(!rel.length){rel=papers.filter(x=>x!==p&&levelOf(x)===li).sort((a,b)=>dkey(b)-dkey(a)).slice(0,3);rh='Same level of evidence';}
@@ -1343,6 +1538,89 @@ function renderStudy(){
   h+='</aside></div>';
   $('view').innerHTML=h;
 }
+function fixHTML(p){
+  const k=fp(p),f=FIX[k];
+  if(fixOpen!==k)return '<p class="fixl">'+(f?'You corrected these labels in this browser. <button class="lk" data-a="fix">Edit</button> · <button class="lk" data-a="unfix">Undo</button>':
+    'Labels are assigned automatically. <button class="lk" data-a="fix">Suggest a correction</button>')+'</p>';
+  const li=levelOf(p),n=patientsOf(p),ind=indicationOf(p),tp=topicsOf(p);
+  return '<div class="fixf"><h3>Correct the labels</h3>'+
+    '<label for="fxL">Level of evidence</label><select id="fxL">'+LEVELS.map((L,i)=>'<option value="'+i+'"'+(i===li?' selected':'')+'>'+L.name+'</option>').join('')+'</select>'+
+    '<label for="fxN">Patients</label><input id="fxN" type="number" min="1" inputmode="numeric" placeholder="Not stated" value="'+(n==null?'':n)+'">'+
+    '<label for="fxI">Indication</label><select id="fxI">'+[['sle','SLE (approved)'],['outside','Beyond the label'],['','Not stated']].map(([v,l])=>'<option value="'+v+'"'+(v===(ind||'')?' selected':'')+'>'+l+'</option>').join('')+'</select>'+
+    '<fieldset><legend>Topics</legend>'+TOPIC_ORDER.map(t=>'<label class="ck"><input type="checkbox" value="'+esc(t)+'"'+(tp.includes(t)?' checked':'')+'> '+esc(tLab(t))+'</label>').join('')+'</fieldset>'+
+    '<label for="fxNote">Note (optional)</label><textarea id="fxNote" rows="2" placeholder="Why, or where in the paper">'+esc((f&&f.note)||'')+'</textarea>'+
+    '<div class="pb"><button class="btn s" data-a="fixsave">Save correction</button><button class="lk" data-a="fixcancel">Cancel</button></div>'+
+    '<p class="small">Applies in this browser only. Export all your corrections from Settings to share them.</p></div>';
+}
+function saveCorrection(p){
+  const k=fp(p);
+  const was={level:(()=>{const d=_designOf(p);return LEVELS.findIndex(l=>l.d.includes(d));})(),n:_patientsOf(p),ind:_indicationOf(p)||'',topics:_domainsOf(p).filter(t=>t!=='Trials'&&t!=='Real-world')};
+  const lv=+$('fxL').value,nv=$('fxN').value.trim(),iv=$('fxI').value;
+  const tv=[...document.querySelectorAll('.fixf input[type=checkbox]:checked')].map(x=>x.value);
+  const f={};
+  if(lv!==was.level)f.level=lv;
+  const nn=nv===''?null:Math.max(1,parseInt(nv,10));
+  if(nn!==was.n)f.n=nn;
+  if(iv!==was.ind)f.ind=iv;
+  if(tv.slice().sort().join('|')!==was.topics.slice().sort().join('|'))f.topics=tv;
+  const note=$('fxNote').value.trim();
+  if(!Object.keys(f).length&&!note){delete FIX[k];}
+  else{f.note=note;f.at=Date.now();f.title=p.title;f.pmid=p.pmid||'';f.doi=p.doi||'';f.was=was;FIX[k]=f;}
+  saveFix();clearCache(p);fixOpen='';renderStudy();
+}
+function exportFixes(){
+  const ks=Object.keys(FIX);if(!ks.length)return;
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const lvl=i=>i==null||i<0?'':LEVELS[i].name;
+  const indl=v=>v==='outside'?'Beyond the label':v==='sle'?'SLE':'Not stated';
+  const rows=[['Title','PMID','DOI','Field','Automatic label','Your correction','Note','Date']];
+  ks.forEach(k=>{const f=FIX[k],w=f.was||{},d=new Date(f.at||Date.now()).toISOString().slice(0,10);
+    const add=(fl,a,b)=>rows.push([f.title,f.pmid,f.doi,fl,a,b,f.note,d]);
+    if(f.level!=null)add('Level of evidence',lvl(w.level),lvl(f.level));
+    if(f.n!==undefined)add('Patients',w.n==null?'Not stated':w.n,f.n==null?'Not stated':f.n);
+    if(f.ind!==undefined)add('Indication',indl(w.ind),indl(f.ind));
+    if(f.topics)add('Topics',(w.topics||[]).map(tLab).join('; '),f.topics.map(tLab).join('; '));
+    if(f.level==null&&f.n===undefined&&f.ind===undefined&&!f.topics)add('Note only','','');
+  });
+  const csv='\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='radar-corrections-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+
+/* ---------- weekly digest ---------- */
+function digestSet(){
+  const days=parseInt(view.dg||'7',10),c=cutoff(String(days)),since=Date.now()-days*DAY;
+  const first=papers.reduce((m,p)=>p.addedAt&&(!m||p.addedAt<m)?p.addedAt:m,0);
+  return papers.filter(p=>{const k=dkey(p);return (k&&k>=c)||(p.addedAt&&p.addedAt>=since&&p.addedAt>first);})
+    .sort((a,b)=>levelOf(a)-levelOf(b)||dkey(b)-dkey(a));
+}
+function digestText(set,forMail){
+  const days=view.dg||'7',now=new Date();
+  const head='Anifrolumab literature: the last '+(days==='7'?'7 days':'30 days')+', to '+now.getDate()+' '+MLONG[now.getMonth()+1]+' '+now.getFullYear();
+  if(!set.length)return head+'\n\nNo new records in this period.\n\nAnifrolumab Radar: '+baseURL();
+  const by=d=>set.filter(p=>designOf(p)===d).length;
+  let t=head+'\n'+numw(set.length,true)+' '+(set.length===1?'record':'records')+': '+listJoin(COLS.filter(by).map(d=>plural(d,by(d))))+'.\n';
+  let shown=0;
+  for(const p of set){
+    const kr=keyResult(p),n=patientsOf(p);
+    const block='\n'+(shown+1)+'. '+p.title+'\n   '+[venue(p),fmtDate(p),TYPE_LABEL[designOf(p)],n!=null?fmtN(n)+(n===1?' patient':' patients'):''].filter(Boolean).join(' · ')+
+      (indicationOf(p)==='outside'?' · Beyond the label':'')+(kr?'\n   Key result: “'+kr.t+'”':'')+'\n   '+linkOf(p)+'\n';
+    if(forMail&&(t+block).length>1700){t+='\n…and '+(set.length-shown)+' more on the Radar.\n';break;}
+    t+=block;shown++;
+  }
+  return t+'\nKey results are copied word for word from each abstract.\nAnifrolumab Radar: '+baseURL();
+}
+function renderDigest(){
+  const set=digestSet(),txt=digestText(set);
+  const fb=(on,v,l)=>'<button class="'+(on?'on':'')+'" data-dg="'+v+'" aria-pressed="'+on+'">'+l+'</button>';
+  $('view').innerHTML='<div class="w"><button class="backl desk" data-a="back">'+icon('back',true,18)+'Back to '+esc(pageName(view.prev||'home'))+'</button></div>'+
+    phead('Home','Weekly digest')+'<div class="w"><p class="lede">A short summary to paste into an email or Teams. It lists records published or added to the Radar in the period, grouped by level of evidence, each with its key result word for word.</p>'+
+    '<div class="filt" style="border:0;padding-bottom:6px"><div class="g"><span>Period</span>'+fb((view.dg||'7')==='7','7','Last 7 days')+fb(view.dg==='30','30','Last 30 days')+'</div></div>'+
+    '<div class="dacts"><button class="btn" data-a="dcopy">Copy the text</button><a class="btn o" href="mailto:?subject='+encodeURIComponent('Anifrolumab literature: last '+(view.dg==='30'?'30':'7')+' days')+'&body='+encodeURIComponent(digestText(set,true))+'">Open in email</a>'+
+    '<button class="btn o share-only" data-a="dshare">Share</button></div>'+
+    '<pre class="dgt" id="dgt">'+esc(txt)+'</pre></div>';
+}
+
 function copyCite(p,btn){
   const au=p.au&&p.au.length?p.au.join(', ')+((p.nau||0)>p.au.length?', et al':'')+'. ':'';
   const txt=au+p.title.replace(/\.$/,'')+'. '+(p.journal?p.journal+'. ':'')+(fmtDate(p)?fmtDate(p)+'. ':'')+(p.pmid?'PMID '+p.pmid+'.':p.doi?'doi:'+p.doi:'');
@@ -1433,29 +1711,56 @@ let rsz=0;window.addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout
 
 /* ---------- shell ---------- */
 function renderNav(){
-  const on=view.tab==='study'?(view.prev||'home'):view.tab;
-  const nNew=papers.filter(recent).length;
+  const on=view.tab==='study'||view.tab==='digest'?(view.prev||'home'):view.tab;
+  const nNew=papers.filter(sinceVisit).length;
   const b=(t,lab,cls)=>'<button data-nav="'+t+'" class="'+(on===t?'on':'')+'"'+(on===t?' aria-current="page"':'')+'>'+icon(t,on===t)+'<span>'+lab+'</span>'+(t==='home'&&nNew?'<span class="c">'+(cls?nNew:nNew+' new')+'</span>':'')+'</button>';
   $('snav').innerHTML=PAGES.map(p=>b(p[0],p[1])).join('');
   $('tabs').innerHTML=PAGES.map(p=>b(p[0],p[2]||p[1],1)).join('');
-  $('ptop').innerHTML=view.tab==='study'?'<button class="pb" data-a="back">'+icon('back',true,20)+'Back to '+esc(pageName(view.prev||'home'))+'</button>':
+  $('ptop').innerHTML=view.tab==='study'||view.tab==='digest'?'<button class="pb" data-a="back">'+icon('back',true,20)+'Back to '+esc(pageName(view.prev||'home'))+'</button>':
     '<b>Anifrolumab Radar</b><button class="ck" id="go2"'+(searching?' disabled':'')+'>'+icon('refresh',false,16)+(searching?'Checking…':meta.fullDone?'Check':'Pull all')+'</button>';
 }
 function render(){
   renderHero();renderSources();renderNav();
   const st=view.tab==='settings';
   $('settings').hidden=!st;$('view').hidden=st;
-  if(st){const k=$('key').value.trim();$('keyok').innerHTML=k?'<b style="color:var(--acc)">A key is saved in this browser.</b>':'';return;}
+  if(pendingOpen&&byKey(pendingOpen)){const k=pendingOpen;pendingOpen='';view.prev='home';openStudy(k,true);try{history.replaceState({sel:k},'',studyHash(k));}catch(_){}return;}
+  if(st){renderSettings();return;}
   if(view.tab==='study')renderStudy();
+  else if(view.tab==='digest')renderDigest();
   else if(view.tab==='map')renderMap();
   else if(view.tab==='year')renderYear();
   else if(view.tab==='evidence')renderEvidence();
   else{view.tab='home';renderHome();}
 }
-function go(t){view.tab=t;view.cell=null;saveView();render();try{window.scrollTo(0,0);}catch(_){}}
+function go(t){if(t==='digest'&&view.tab!=='study'&&view.tab!=='digest')view.prev=view.tab;view.tab=t;view.cell=null;fixOpen='';filtersOpen=false;clearHash();saveView();render();try{window.scrollTo(0,0);}catch(_){}}
+let installEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(view.tab==='settings')renderSettings();});
+const standalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+function renderSettings(){
+  const k=$('key').value.trim();$('keyok').innerHTML=k?'<b style="color:var(--acc)">A key is saved in this browser.</b>':'';
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent||'');
+  $('installBox').innerHTML=standalone()?'<p><b style="color:var(--acc)">Installed.</b> The Radar opens from your home screen like an app.</p>':
+    (installEvt?'<p>Put the Radar on this device\'s home screen so it opens like an app, without the browser bars.</p><p><button class="btn s" data-a="install">Install the Radar</button></p>':
+    '<p>Put the Radar on your home screen so it opens like an app, without the browser bars.</p><p><b>iPhone:</b> open this page in Safari, tap the Share button, then <i>Add to Home Screen</i>.</p><p><b>Android:</b> in Chrome, open the ⋮ menu and tap <i>Add to Home screen</i> or <i>Install app</i>.</p>'+(ios?'':''));
+  const topics=TOPIC_ORDER.filter(t=>papers.some(p=>domainsOf(p).includes(t))||prefs.follow.includes(t));
+  $('followBox').innerHTML=(topics.length?topics.map(t=>'<label class="ck"><input type="checkbox" data-follow="'+esc(t)+'"'+(prefs.follow.includes(t)?' checked':'')+'> '+esc(tLab(t))+'</label>').join(''):'<p>Topics appear once the library has records.</p>')+
+    '<p>Followed topics get their own section on Home and a <i>Your topics</i> option in Evidence.</p>';
+  const nf=Object.keys(FIX).length,ns=prefs.saved.length;
+  $('fixBox').innerHTML='<p>'+(nf?'<b>'+nf+'</b> '+(nf===1?'study':'studies')+' corrected in this browser. <button class="lk" data-a="fixexport">Download them as a spreadsheet</button> · <button class="lk" data-a="fixclear">Remove all</button>':'No corrections yet. Use <i>Suggest a correction</i> on any study page.')+'</p>'+
+    '<p>'+(ns?'<b>'+ns+'</b> saved '+(ns===1?'study':'studies')+' in your reading list.':'Your reading list is empty. Use <i>Save</i> on any study page.')+'</p>';
+}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-nav]');if(b){go(b.dataset.nav);return;}
   if(e.target.closest&&e.target.closest('#go2')){runSearch(meta.fullDone?'auto':'full');return;}
-  const bk=e.target.closest&&e.target.closest('#ptop [data-a="back"]');if(bk){if(history.state&&history.state.sel)history.back();else goBack();}});
+  const bk=e.target.closest&&e.target.closest('#ptop [data-a="back"]');if(bk){if(view.tab==='study'&&history.state&&history.state.sel)history.back();else goBack();}});
+$('settings').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;
+  if(a.dataset.a==='install'&&installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;renderSettings();});}
+  if(a.dataset.a==='fixexport')exportFixes();
+  if(a.dataset.a==='fixclear'&&confirm('Remove all your corrections in this browser?')){Object.keys(FIX).forEach(k=>{const p=byKey(k);delete FIX[k];if(p)clearCache(p);});saveFix();renderSettings();}});
+$('settings').addEventListener('change',e=>{const c=e.target.closest('[data-follow]');if(!c)return;const t=c.dataset.follow,i=prefs.follow.indexOf(t);
+  if(c.checked&&i<0)prefs.follow.push(t);if(!c.checked&&i>=0)prefs.follow.splice(i,1);savePrefs();});
+$('ovlClose').onclick=closeRadar;
+$('ovl').addEventListener('click',e=>{if(e.target.closest('.radar .dot')||e.target.closest('.radar .sl'))closeRadar();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ovl').hidden)closeRadar();});
 $('view').addEventListener('click',e=>{
   const t=e.target;
   const row=t.closest('tr.r,.it,.rel');if(row&&!t.closest('a')){openStudy(row.dataset.k);return;}
@@ -1463,14 +1768,33 @@ $('view').addEventListener('click',e=>{
   const fp_=t.closest('[data-p]');if(fp_){view.period=fp_.dataset.p;view.year='';saveView();if(view.tab==='map')renderMap();else renderEvidenceKeep();return;}
   const ft=t.closest('[data-t]');if(ft&&t.closest('.filt')){view.topic=ft.dataset.t;saveView();renderEvidenceKeep();return;}
   const fi=t.closest('[data-i]');if(fi){view.ind=fi.dataset.i;saveView();renderEvidenceKeep();return;}
+  const fs=t.closest('[data-s]');if(fs){view.show=fs.dataset.s;saveView();renderEvidenceKeep();return;}
+  const dg=t.closest('[data-dg]');if(dg){view.dg=dg.dataset.dg;saveView();renderDigest();return;}
   const a=t.closest('[data-a]');
   if(a){const act=a.dataset.a;
+    const showOnly=v=>{view.show=v;view.period='all';view.year='';view.topic='';view.ind='';view.q='';go('evidence');};
+    if(act==='since'){showOnly('since');return;}
+    if(act==='showfollow'){showOnly('follow');return;}
+    if(act==='showsaved'){showOnly('saved');return;}
+    if(act==='digest'){go('digest');return;}
+    if(act==='radar'){openRadar();return;}
+    if(act==='filters'){filtersOpen=!filtersOpen;renderEvidenceKeep();return;}
+    if(act==='clearall'){view.show='';view.period='all';view.year='';view.topic='';view.ind='';view.q='';saveView();renderEvidenceKeep();return;}
+    if(act==='follow'&&view.topic){const i=prefs.follow.indexOf(view.topic);if(i<0)prefs.follow.push(view.topic);else prefs.follow.splice(i,1);savePrefs();renderEvidenceKeep();return;}
+    if(act==='dcopy'){const txt=$('dgt').textContent;const ok=()=>{a.textContent='Copied';setTimeout(()=>{a.textContent='Copy the text';},1600);};try{navigator.clipboard.writeText(txt).then(ok,()=>prompt('Copy the digest:',txt));}catch(_){prompt('Copy the digest:',txt);}return;}
+    if(act==='dshare'){const txt=$('dgt').textContent;if(navigator.share)navigator.share({title:'Anifrolumab literature',text:txt}).catch(()=>{});return;}
     if(act==='recent'){view.period='90';view.year='';view.topic='';view.ind='';view.q='';go('evidence');return;}
     if(act==='toev'){go('evidence');return;}
     if(act==='gosettings'){go('settings');$('key').focus();return;}
     if(act==='clearyear'){view.year='';saveView();renderEvidenceKeep();return;}
-    if(act==='back'){if(history.state&&history.state.sel)history.back();else goBack();return;}
+    if(act==='back'){if(view.tab==='study'&&history.state&&history.state.sel)history.back();else goBack();return;}
     const p=byKey(view.sel);if(!p||view.tab!=='study')return;
+    if(act==='save'){const k=fp(p),i=prefs.saved.indexOf(k);if(i<0)prefs.saved.push(k);else prefs.saved.splice(i,1);savePrefs();renderStudy();return;}
+    if(act==='share'){shareStudy(p,a);return;}
+    if(act==='fix'){fixOpen=fp(p);renderStudy();const f=$('fxL');if(f)f.focus();return;}
+    if(act==='fixcancel'){fixOpen='';renderStudy();return;}
+    if(act==='fixsave'){saveCorrection(p);return;}
+    if(act==='unfix'){delete FIX[fp(p)];saveFix();clearCache(p);renderStudy();return;}
     if(act==='cite'){copyCite(p,a);return;}
     if(act==='tomap'){const mm=$('mm');if(mm&&mm.scrollIntoView)mm.scrollIntoView({behavior:reduced()?'auto':'smooth'});return;}
     if(act==='map'){if(!hasText(p)){pasteFor=fp(p);renderStudy();const ta=$('pasteTa');if(ta)ta.focus();return;}makeMap(p);return;}
@@ -1633,6 +1957,7 @@ $('key').onchange=e=>{const v=e.target.value.trim();v?localStorage.setItem(K.key
   localStorage.removeItem(K.model);localStorage.removeItem(K.bad);$('keyok').innerHTML=v?'<b style="color:var(--acc)">Saved in this browser.</b>':'';};
 $('mail').onchange=e=>{const v=e.target.value.trim();v?localStorage.setItem(K.mail,v):localStorage.removeItem(K.mail);};
 
+if(navigator.share)document.documentElement.classList.add('can-share');
 load();
 // views saved by earlier versions
 if(!['home','evidence','map','year','study','settings'].includes(view.tab))view.tab='home';
@@ -1641,10 +1966,23 @@ if(!['90','365','all'].includes(String(view.period)))view.period='all';
 ['win','sort','topics','designs','kinds','freeOnly','newOnly','hideOutside','section','edition','dtab','visited','domain','drill','congress'].forEach(x=>delete view[x]);
 if(typeof view.topic!=='string')view.topic='';if(typeof view.ind!=='string')view.ind='';if(typeof view.q!=='string')view.q='';if(typeof view.year!=='string')view.year='';
 if(view.cell&&(typeof view.cell!=='object'||view.cell.f))view.cell=null;
-if(view.tab==='study'){if(byKey(view.sel))try{history.replaceState({sel:view.sel},'','#study');}catch(_){} else view.tab='home';}
+if(typeof view.show!=='string')view.show='';
+if(view.tab==='digest')view.tab='home';
+const hm=(location.hash||'').match(/^#study\/(.+)$/);
+if(hm){let k='';try{k=decodeURIComponent(hm[1]);}catch(_){}
+  if(k&&byKey(k)){view.tab='study';view.sel=k;view.prev='home';try{history.replaceState({sel:k},'',studyHash(k));}catch(_){}}
+  else if(k){pendingOpen=k;view.tab='home';}}
+else if(view.tab==='study'){if(byKey(view.sel))try{history.replaceState({sel:view.sel},'',studyHash(view.sel));}catch(_){} else view.tab='home';}
+// Let Android install the Radar as an app; the start address is wherever this page lives.
+try{const base=baseURL(),icon_=f=>new URL(f,base).href;
+  const man={name:'Anifrolumab Radar',short_name:'Radar',start_url:base,scope:new URL('./',base).href,display:'standalone',background_color:'#ffffff',theme_color:'#f3f4f5',
+    icons:[{src:icon_('icon-192.png'),sizes:'192x192',type:'image/png'},{src:icon_('icon-512.png'),sizes:'512x512',type:'image/png'},{src:icon_('icon-512.png'),sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+  const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(man));document.head.appendChild(l);}catch(_){}
 render();
 // Keep it current without anyone having to remember: refresh on open after 12 hours.
-if(meta.fullDone&&meta.lastSearch&&Date.now()-meta.lastSearch>12*3600*1000)runSearch('auto');
+if(pendingOpen&&!meta.fullDone)runSearch('full');
+else if(pendingOpen)runSearch('auto');
+else if(meta.fullDone&&meta.lastSearch&&Date.now()-meta.lastSearch>12*3600*1000)runSearch('auto');
 </script>
 </body>
 </html>
