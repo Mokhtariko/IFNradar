@@ -41,8 +41,7 @@ input{font:inherit;color:inherit}
 .progress:empty{display:none}
 
 /* settings */
-.settings{border-bottom:1px solid var(--rule);padding-top:22px;padding-bottom:24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px}
-.settings[hidden]{display:none}
+.settings{display:grid}
 .settings h3{font-family:var(--serif);font-size:17px;font-weight:700;padding-bottom:6px;border-bottom:2px solid var(--ink);margin-bottom:10px}
 .settings label{display:block;font-size:13.5px;font-weight:600;margin-bottom:5px}
 .settings input{width:100%;border:0;border-bottom:1px solid var(--ink);padding:6px 0;font-size:15px;background:transparent}
@@ -255,10 +254,9 @@ table.yt{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);bor
 @media (max-width:1060px){
  .latest{grid-template-columns:minmax(0,1fr) 330px;gap:36px}
  .art{grid-template-columns:minmax(0,1fr) 280px;gap:36px}
- .settings{grid-template-columns:1fr 1fr}
 }
 /* phones and small tablets: one column, the table becomes a list */
-@media (max-width:820px){
+@media (max-width:900px){
  .w{padding:0 18px}
  .util .ut{display:none}
  .util .w{gap:6px 18px;padding-top:8px;padding-bottom:8px}
@@ -302,28 +300,91 @@ table.yt{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);bor
  .key p{font-size:18px}
  dl.pico>div,.steps .s{grid-template-columns:1fr;gap:4px}
  .boxes{grid-template-columns:1fr}
- .settings{grid-template-columns:1fr;gap:22px}
  .mxw{overflow-x:auto}
  table.mx{min-width:760px}
+}
+
+/* ===== shell: side menu (laptop) / top bar + tab bar (phone) ===== */
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--shade);border-right:1px solid #d5dbe0;padding:26px 18px 20px;display:flex;flex-direction:column}
+.brand{font-family:var(--serif);font-weight:700;font-size:23px;line-height:1.1;padding:0 10px 18px;border-bottom:2px solid var(--ink);margin-bottom:12px}
+.brand small{display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.4}
+.snav button{display:flex;align-items:center;gap:14px;width:100%;padding:11px 10px;font-size:16px;color:#3b4650;position:relative;margin:2px 0}
+.snav button:hover{background:#e9ecef;color:var(--ink)}
+.snav button.on{color:var(--ink);font-weight:700;background:#fff}
+.snav button.on:before{content:'';position:absolute;left:-18px;top:6px;bottom:6px;width:4px;background:var(--acc)}
+.snav .c{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--acc)}
+.sfoot{margin-top:auto;border-top:1px solid #d5dbe0;padding-top:16px}
+.sfoot .btn{width:100%;justify-content:center}
+.sfoot p{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.45}
+.sfoot .nw{color:var(--acc);font-weight:600}
+.content{min-width:0;position:relative}
+.content .w{max-width:1120px;padding:0 48px;margin:0}
+.ptop,.tabs,.phone-only{display:none}
+.phead{padding-top:30px}
+.phead .crumb{font-size:13.5px;color:var(--mut)}
+.phead h1{font-family:var(--serif);font-weight:700;font-size:34px;letter-spacing:-.01em;line-height:1.15;margin-top:4px;padding-bottom:14px;border-bottom:3px solid var(--ink)}
+.phead .fresh{font-size:13px;color:var(--mut);margin-bottom:6px}
+.phead .fresh .nw{color:var(--acc);font-weight:600}
+.backl{display:inline-flex;align-items:center;gap:4px;font-size:14.5px;font-weight:600;padding-top:20px}
+.backl:hover{text-decoration:underline;text-underline-offset:3px}
+.ev tr.g td{position:sticky;top:0;z-index:2}
+.settings h3{margin-top:0}
+.setgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px;padding-top:24px;padding-bottom:10px}
+@media (max-width:1060px){.setgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+ .shell{display:block}
+ .side{display:none}
+ .phone-only{display:block}
+ .ptop{display:flex;position:sticky;top:0;z-index:20;height:52px;align-items:center;gap:10px;padding:0 18px;background:#fff;border-bottom:1px solid var(--rule2)}
+ .ptop b{font-family:var(--serif);font-size:19px;font-weight:700;flex:1}
+ .ptop .ck{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;border:1px solid var(--ink);padding:6px 10px}
+ .ptop .ck:disabled{opacity:.5}
+ .ptop .pb{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:600}
+ .content .w{padding:0 18px}
+ .phead{padding-top:18px}
+ .phead h1{font-size:27px;padding-bottom:10px}
+ .backl.desk{display:none}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--shade);border-top:1px solid #d5dbe0;padding:8px 4px calc(6px + env(safe-area-inset-bottom))}
+ .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--mut);position:relative;padding-top:4px;text-align:center}
+ .tabs button.on{color:var(--ink);font-weight:700}
+ .tabs button.on:before{content:'';position:absolute;top:-9px;left:22%;right:22%;height:3px;background:var(--acc)}
+ .tabs .c{position:absolute;top:-2px;left:56%;min-width:17px;height:17px;border-radius:9px;background:var(--acc);color:#fff;font-size:10.5px;font-weight:700;line-height:17px;padding:0 4px}
+ .ev tr.g td{position:static}
+ .ev tbody.lv{display:block}
+ .ev tr.g{position:sticky;top:52px;z-index:5;box-shadow:0 4px 8px -6px rgba(0,0,0,.25)}
+ .setgrid{grid-template-columns:1fr;gap:24px}
+ .foot{margin-top:24px}
 }
 </style>
 </head>
 <body>
-<div class="util"><div class="w"><span class="ut">Literature surveillance for the Medical team</span><span class="sp"></span>
- <span id="fresh"></span><button class="lk" id="settingsToggle" aria-expanded="false">Settings</button><button class="btn s" id="go">Check for new papers</button></div></div>
-<div class="bar" id="bar"><i></i></div>
-<section class="w settings" id="settings" hidden aria-label="Settings">
- <div><h3>Mind maps</h3><label for="key">Gemini API key</label><input id="key" type="password" placeholder="AIza…" autocomplete="off">
-  <p>Kept only in this browser and never saved in the page file. On Google's free tier your questions may be used to improve Google's products, so keep them non-confidential. Free from <a class="lk" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a>.</p></div>
- <div><h3>Searching</h3><label for="mail">Your email, for PubMed and Crossref</label><input id="mail" type="email" placeholder="you@example.com" autocomplete="off">
-  <p>Optional. PubMed and Crossref ask regular users to identify themselves. Stored only in this browser.</p></div>
- <div><h3>Sources</h3><div class="srcs" id="sources"></div><p><button class="lk" id="full">Rebuild the library from scratch</button>. Saved mind maps are kept.</p></div>
-</section>
-<header class="mast"><div class="w"><h1>Anifrolumab Radar</h1><div class="tag" id="tag"></div></div></header>
-<nav class="nav" aria-label="Views"><div class="w" id="nav"></div></nav>
-<div class="w"><p class="progress" id="progress" role="status"></p></div>
-<main id="view"></main>
-<footer class="w"><p class="foot">Internal current-awareness tool for the Medical team. Titles are each paper's own, key results are copied word for word from the abstract, and every number is counted from the records. Level of evidence, topic and patient numbers are assigned automatically from each title and abstract. Mind maps are AI-generated and may be wrong; read the paper before citing it. Sources: PubMed (NCBI), Europe PMC (EMBL-EBI), Crossref and ACR Meeting Abstracts.</p></footer>
+<div class="shell">
+ <aside class="side" aria-label="Main menu">
+  <div class="brand">Anifrolumab Radar<small>Literature surveillance for the Medical team</small></div>
+  <nav class="snav" id="snav" aria-label="Sections"></nav>
+  <div class="sfoot"><button class="btn" id="go">Check for new papers</button><p id="fresh"></p></div>
+ </aside>
+ <div class="content">
+  <header class="ptop" id="ptop"></header>
+  <div class="bar" id="bar"><i></i></div>
+  <div class="w"><p class="progress" id="progress" role="status"></p></div>
+  <main id="view"></main>
+  <section id="settings" hidden aria-label="Settings">
+   <div class="w phead"><h1>Settings</h1></div>
+   <div class="w setgrid settings">
+    <div><h3>Mind maps</h3><label for="key">Gemini API key</label><input id="key" type="password" placeholder="AIza…" autocomplete="off">
+     <p>Needed only for mind maps. Kept only in this browser and never saved in the page file, so add it once on each phone or computer you use. On Google's free tier your questions may be used to improve Google's products, so keep them non-confidential. Free from <a class="lk" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a>.</p><p id="keyok"></p></div>
+    <div><h3>Searching</h3><label for="mail">Your email, for PubMed and Crossref</label><input id="mail" type="email" placeholder="you@example.com" autocomplete="off">
+     <p>Optional. PubMed and Crossref ask regular users to identify themselves. Stored only in this browser.</p></div>
+    <div><h3>Sources</h3><div class="srcs" id="sources"></div><p><button class="lk" id="full">Rebuild the library from scratch</button>. Saved mind maps are kept.</p></div>
+   </div>
+  </section>
+  <footer class="w"><p class="foot">Internal current-awareness tool for the Medical team. Titles are each paper's own, key results are copied word for word from the abstract, and every number is counted from the records. Level of evidence, topic and patient numbers are assigned automatically from each title and abstract. Mind maps are AI-generated and may be wrong; read the paper before citing it. Sources: PubMed (NCBI), Europe PMC (EMBL-EBI), Crossref and ACR Meeting Abstracts.</p></footer>
+ </div>
+</div>
+<nav class="tabs" id="tabs" aria-label="Sections"></nav>
 <div class="rtip" id="rtip"></div><div class="rtip" id="mtip"></div>
 <script>
 
@@ -340,7 +401,7 @@ const DRUG=/\b(anifrolumab|saphnelo)\b/i;
 const DAY=864e5;
 
 let papers=[], meta={}, searching=false;
-let view={tab:'evidence',period:'all',topic:'',ind:'',year:'',q:'',sel:'',cell:null,mapCongress:true,mapOutside:true};
+let view={tab:'home',prev:'home',period:'all',topic:'',ind:'',year:'',q:'',sel:'',cell:null,mapCongress:true,mapOutside:true};
 let showN=60, cellN=40;
 let srcState={};
 
@@ -806,7 +867,7 @@ async function runSearch(mode){
   const prev=meta.lastSearch||0;
   const since=full?0:Math.max(0,prev-45*DAY);   // 45 days back covers indexing lag
   const runTs=Date.now();
-  $('go').disabled=true;$('full').disabled=true;$('bar').style.display='block';document.body.classList.add('scanning');
+  setGo(true);$('full').disabled=true;$('bar').style.display='block';document.body.classList.add('scanning');
   srcState={};
   SOURCES.forEach(s=>srcState[s.id]={state:'wait',n:0});
   renderSources();renderEmpty();
@@ -841,7 +902,7 @@ async function runSearch(mode){
   meta.sources=srcState;
   save();
   searching=false;
-  $('go').disabled=false;$('full').disabled=false;$('bar').style.display='none';document.body.classList.remove('scanning');
+  setGo(false);$('full').disabled=false;$('bar').style.display='none';document.body.classList.remove('scanning');
   const failed=SOURCES.filter(s=>srcState[s.id].state==='err');
   if(!coreOk&&!papers.length){
     setProgress('PubMed and Europe PMC could not be reached. This page has to run from a web address, not opened as a file.');
@@ -976,7 +1037,7 @@ function findingOf(p){
 }
 function keyResult(p){
   const f=findingOf(p);
-  const METHOD=/\b(were|was) (randomi[sz]ed|enrolled|included|recruited|assigned|screened)\b|\brandomi[sz]ed \d:\d/i;
+  const METHOD=/\b(were|was) (randomi[sz]ed|enrolled|included|recruited|assigned|screened|predominantly)\b|\brandomi[sz]ed \d:\d|\b(mean|median) age\b|\bbaseline characteristics\b/i;
   const BACKGROUND=/\b(remains?|is|are) (still )?(limited|scarce|lacking|unknown|unclear|sparse)\b|little is known|\bhas been (approved|shown)\b|\bis (an?|the) (type i interferon|monoclonal|human|fully human)/i;
   if(f&&f.t&&!AIM.test(f.t)&&f.t.length>25&&!(/last sentence/.test(f.s)&&(METHOD.test(f.t)||BACKGROUND.test(f.t))))return {t:f.t,s:f.s};
   const m=p.map;
@@ -987,14 +1048,29 @@ function hasText(p){return fetchable(p)||(p.abstract&&p.abstract.length>60)||!!p
 function mapLabel(p){return fetchable(p)?'Make a mind map from the full text':p.pasted?'Make a mind map from the pasted text':hasText(p)?'Make a mind map from the abstract':'Paste the text for a mind map';}
 
 /* ---------- utility line, sources ---------- */
-function renderHero(){
+const IC={
+ home:'<path d="M3.5 10.5 12 3.5l8.5 7V20a.8.8 0 0 1-.8.8H15v-6.3H9v6.3H4.3a.8.8 0 0 1-.8-.8z"/>',
+ evidence:'<path d="M4 5.5h16M4 10.5h16M4 15.5h16M4 20.5h9"/>',
+ map:'<rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/>',
+ year:'<path d="M5 20V11M10.5 20V5M16 20v-7M3 20.5h18"/>',
+ settings:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+ refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>'};
+const icon=(k,on,sz)=>'<svg width="'+(sz||24)+'" height="'+(sz||24)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(on?2.3:1.6)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>';
+const PAGES=[['home','Home'],['evidence','Evidence'],['map','Evidence map','Map'],['year','By year'],['settings','Settings']];
+const pageName=t=>(PAGES.find(p=>p[0]===t)||PAGES[0])[1];
+function freshHTML(){
   const n=papers.length,nNew=papers.filter(isNew).length;
-  if(!searching)$('go').textContent=meta.fullDone?'Check for new papers':'Pull everything published';
-  $('full').hidden=!meta.fullDone;
-  $('fresh').innerHTML=!meta.lastSearch?(n?'<b>'+fmtN(n)+'</b> records saved earlier':'Not checked yet'):
+  return !meta.lastSearch?(n?fmtN(n)+' records saved earlier':'Not checked yet'):
     'Last checked '+fmtWhen(meta.lastSearch)+(nNew?' · <span class="nw">'+nNew+' added</span>':'');
+}
+function setGo(b){$('go').disabled=b;const g=$('go2');if(g)g.disabled=b;}
+function renderHero(){
+  const n=papers.length;
+  if(!searching)$('go').innerHTML=icon('refresh',false,16)+(meta.fullDone?'Check for new papers':'Pull everything published');
+  $('full').hidden=!meta.fullDone;
   const ks=papers.map(dkey).filter(Boolean);
-  $('tag').textContent=n?fmtN(n)+' records on anifrolumab'+(ks.length?', from '+Math.floor(Math.min(...ks)/10000)+' to today':''):'Literature on anifrolumab, gathered from four sources';
+  $('fresh').innerHTML=freshHTML()+(n?'<br>'+fmtN(n)+' records'+(ks.length?', '+Math.floor(Math.min(...ks)/10000)+' to today':''):'');
 }
 function renderSources(){
   const st=Object.keys(srcState).length?srcState:(meta.sources||{});
@@ -1002,10 +1078,10 @@ function renderSources(){
     const x=st[s.id];
     const v=!x?'<span>Not checked yet</span>':x.state==='run'?'<span class="run">Searching…</span>':x.state==='wait'?'<span>Waiting</span>':
       x.state==='err'?(s.id==='acr'?'<a class="er lk" href="'+ACR+'/?s=anifrolumab" target="_blank" rel="noopener">Blocked; search on ACR</a>':'<span class="er">No response</span>'):
-      '<span class="ok">'+fmtN(x.n)+' records</span>';
+      '<span class="ok">'+fmtN(x.n)+' found in the last check</span>';
     return '<div><span>'+esc(s.name)+'</span>'+v+'</div>';}).join('');
 }
-function renderEmpty(){if(!papers.length&&view.tab==='evidence')renderEvidence();}
+function renderEmpty(){renderNav();if(!papers.length&&(view.tab==='home'||view.tab==='evidence'))render();}
 
 /* ---------- radar ----------
    Centre is today, the outer ring three years ago; each sector is a topic and
@@ -1059,7 +1135,7 @@ document.addEventListener('click',e=>{
   const d=e.target.closest&&e.target.closest('.radar .dot');if(d){$('rtip').style.opacity=0;openStudy(d.dataset.k);return;}
   const l=e.target.closest&&e.target.closest('.radar .sl');if(!l)return;
   const s=l.dataset.d;
-  if(TOPIC_ORDER.includes(s)){view.topic=s;view.tab='evidence';saveView();render();const t=$('tbl');if(t&&t.scrollIntoView)t.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});}
+  if(TOPIC_ORDER.includes(s)){view.topic=s;view.period='all';view.year='';go('evidence');}
 });
 
 /* ---------- evidence ---------- */
@@ -1107,34 +1183,40 @@ function evRow(p){
     '<td class="i'+(out?'':' sle')+'">'+(out?'<span class="bl">Beyond label</span>':'SLE')+'</td>'+
     '<td class="k">'+(kr?'“'+esc(kr.t)+'”<small>'+esc(kr.s)+'</small>':'<span class="no">No result sentence extracted; open the study</span>')+'</td></tr>';
 }
-function renderEvidence(){
-  const box=$('view');
-  if(!papers.length){
-    box.innerHTML='<div class="w empty"><h2>The library is empty</h2><p>'+(searching?'Searching now. The first run gathers everything ever published on anifrolumab and Saphnelo, which takes about a minute.':
+function phead(crumb,title,extra){
+  return '<div class="w phead">'+(crumb!==title?'<div class="crumb">'+crumb+'</div>':'')+(extra||'')+'<h1>'+title+'</h1></div>';
+}
+function emptyHTML(){
+  return '<div class="w empty"><h2>The library is empty</h2><p>'+(searching?'Searching now. The first run gathers everything ever published on anifrolumab and Saphnelo, which takes about a minute.':
       'Press <b>Pull everything published</b>. The first run gathers everything on anifrolumab and Saphnelo from PubMed, Europe PMC, Crossref and ACR abstracts, which takes about a minute. After that, each check fetches only what is new.')+'</p></div>';
-    return;
-  }
+}
+function renderHome(){
+  const box=$('view');
+  const fr='<p class="fresh phone-only">'+freshHTML()+'</p>';
+  if(!papers.length){box.innerHTML=phead('Home','What\'s new',fr)+emptyHTML();return;}
   const rec=papers.filter(recent).sort((a,b)=>dkey(b)-dkey(a));
   const glow=new Set(rec.map(fp));
-  const items=rec.slice(0,6).map(p=>{const n=patientsOf(p);
+  const items=rec.slice(0,8).map(p=>{const n=patientsOf(p);
     return '<button class="it" data-k="'+esc(fp(p))+'"><div class="ty">'+esc(TYPE_LABEL[designOf(p)])+(n!=null?' · '+fmtN(n)+' '+(n===1?'patient':'patients'):'')+(p.kind==='abstract'?' · Congress abstract':'')+((p.updates||[]).length?' · <span class="cr">'+esc(UPDATE_LABEL[p.updates[0]])+'</span>':'')+'</div>'+
       '<div class="t">'+esc(p.title)+'</div><div class="m">'+esc([venue(p),fmtDate(p)].filter(Boolean).join(' · '))+'</div></button>';}).join('');
   const r3=papers.filter(p=>{const k=dkey(p);return k&&k>=cutoff('1095');}).length;
-  let h='<div class="w latest"><div><h2>What\'s new</h2><p class="lede">'+esc(whatsNewSentence(rec))+'</p>'+
-    (rec.length?'<div class="items">'+items+'</div>'+(rec.length>6?'<p class="more"><button class="lk" data-a="recent">All '+rec.length+' records from the last three months</button></p>':''):'')+'</div>'+
+  box.innerHTML=phead('Home','What\'s new',fr)+'<div class="w latest"><div><p class="lede" style="margin-top:0">'+esc(whatsNewSentence(rec))+'</p>'+
+    (rec.length?'<div class="items">'+items+'</div><p class="more"><button class="lk" data-a="recent">'+(rec.length>8?'All '+rec.length+' records from the last three months':'See them in the evidence table')+'</button></p>':'<p class="more"><button class="lk" data-a="toev">Open the evidence table</button></p>')+'</div>'+
     '<figure class="fig"><h2>The radar</h2><div class="r">'+radarSVG({win:'1095',glow})+'</div>'+
     '<figcaption class="cap"><b>Figure.</b> The '+fmtN(r3)+' dated records from the last three years. Each dot is a record, placed in the sector of its main topic; the centre is today and the outer ring is three years ago. '+
-    (rec.length?'Highlighted dots are the '+numw(rec.length)+' from the last three months. ':'')+'Select a dot to open the study, or a topic to filter the table.</figcaption></figure></div>';
-  // filters
+    (rec.length?'Highlighted dots are the '+numw(rec.length)+' from the last three months. ':'')+'Select a dot to open the study, or a topic to see its records.</figcaption></figure></div>';
+}
+function renderEvidence(){
+  const box=$('view');
+  if(!papers.length){box.innerHTML=phead('Evidence','Evidence')+emptyHTML();return;}
   const all=papers;
   const topics=TOPIC_ORDER.filter(t=>all.some(p=>domainsOf(p).includes(t)));
   const fb=(on,attr,lab)=>'<button class="'+(on?'on':'')+'" '+attr+' aria-pressed="'+on+'">'+lab+'</button>';
-  h+='<div class="w filt" id="filt"><div class="g"><span>Period</span>'+[['90','3 months'],['365','1 year'],['all','All']].map(([v,l])=>fb(view.period===v,'data-p="'+v+'"',l)).join('')+'</div>'+
+  box.innerHTML=phead('Evidence','Evidence')+'<div class="w filt" id="filt"><div class="g"><span>Period</span>'+[['90','3 months'],['365','1 year'],['all','All']].map(([v,l])=>fb(view.period===v,'data-p="'+v+'"',l)).join('')+'</div>'+
     '<div class="g"><span>Topic</span>'+fb(!view.topic,'data-t=""','All')+topics.map(t=>fb(view.topic===t,'data-t="'+esc(t)+'"',esc(tLab(t)))).join('')+'</div>'+
     '<div class="g"><span>Indication</span>'+fb(!view.ind,'data-i=""','All')+fb(view.ind==='sle','data-i="sle"','SLE')+fb(view.ind==='outside','data-i="outside"','Beyond label')+'</div>'+
-    '<input class="q" id="q" type="search" placeholder="Search titles, journals and authors" value="'+esc(view.q||'')+'" aria-label="Search"></div>';
-  h+='<div class="w" id="tbl">'+tableHTML()+'</div>';
-  box.innerHTML=h;
+    '<input class="q" id="q" type="search" placeholder="Search titles, journals and authors" value="'+esc(view.q||'')+'" aria-label="Search"></div>'+
+    '<div class="w" id="tbl">'+tableHTML()+'</div>';
 }
 function tableHTML(){
   const list=filtered();
@@ -1146,16 +1228,17 @@ function tableHTML(){
   const desc=[per?'from '+per:'',view.topic?'on '+tLab(view.topic).toLowerCase():'',view.ind==='outside'?'describing use beyond the label':view.ind==='sle'?'in SLE':'',view.q?'matching “'+esc(view.q)+'”':''].filter(Boolean).join(', ');
   h+='<div class="tcap"><b>Table.</b> '+fmtN(list.length)+' '+(list.length===1?'record':'records')+(desc?' '+desc:'')+', by level of evidence, newest first</div>';
   if(!list.length)return h+'<p class="lede" style="margin:6px 0 10px">No records match. Try a longer period or another topic.</p>';
-  h+='<table class="ev"><thead><tr class="hd"><th>Study</th><th>Published</th><th class="n">Patients</th><th>Topic</th><th>Indication</th><th>Key result, as written in the abstract</th></tr></thead><tbody>';
+  h+='<table class="ev"><thead><tr class="hd"><th>Study</th><th>Published</th><th class="n">Patients</th><th>Topic</th><th>Indication</th><th>Key result, as written in the abstract</th></tr></thead>';
   LEVELS.forEach((L,li)=>{
     const ps=list.filter(p=>levelOf(p)===li);
-    if(!ps.length){h+='<tr class="g"><td colspan="6">'+L.name+'<span>(n = 0)</span><em>None '+(list.length===papers.length?'in the library yet':'with these filters')+'</em></td></tr>';return;}
+    if(!ps.length){h+='<tbody class="lv"><tr class="g"><td colspan="6">'+L.name+'<span>(n = 0)</span><em>None '+(list.length===papers.length?'in the library yet':'with these filters')+'</em></td></tr></tbody>';return;}
     const show=more[L.k]||8;
-    h+='<tr class="g"><td colspan="6">'+L.name+'<span>(n = '+fmtN(ps.length)+')</span></td></tr>'+ps.slice(0,show).map(evRow).join('');
+    h+='<tbody class="lv"><tr class="g"><td colspan="6">'+L.name+'<span>(n = '+fmtN(ps.length)+')</span></td></tr>'+ps.slice(0,show).map(evRow).join('');
     if(ps.length>show){const nx=Math.min(ps.length-show,show<40?32:100);
       h+='<tr class="mr"><td colspan="6"><button class="lk" data-more="'+L.k+'">Show '+(ps.length-show<=nx?'the other '+fmtN(ps.length-show):fmtN(nx)+' more of the '+fmtN(ps.length-show)+' remaining')+' '+L.short.toLowerCase()+(L.k==='l1'?' and post hoc analyses':'')+'</button></td></tr>';}
+    h+='</tbody>';
   });
-  h+='</tbody></table><div class="notes"><p><b>Levels</b> follow the usual hierarchy of evidence, from randomised trials down to narrative reviews; design is assigned automatically from each title, abstract and PubMed record.</p>'+
+  h+='</table><div class="notes"><p><b>Levels</b> follow the usual hierarchy of evidence, from randomised trials down to narrative reviews; design is assigned automatically from each title, abstract and PubMed record.</p>'+
     '<p><b>Patients</b> is the number the title or abstract states; NS, not stated. <b>Indication:</b> SLE is the approved indication; beyond label marks records that describe use outside it.</p>'+
     '<p><b>Key result</b> is the abstract\'s own sentence, copied word for word, with the section it comes from. <b>New</b> marks records published in the last three months.</p></div>';
   return h;
@@ -1167,14 +1250,14 @@ let busy=null,perr=null,pasteFor=null,backY=0;
 function openStudy(k,noPush){
   const p=byKey(k);if(!p)return;
   if(view.tab!=='study')backY=window.scrollY||0;
-  view.prev=view.tab==='study'?view.prev:view.tab;
+  view.prev=view.tab==='study'?view.prev:view.tab==='settings'?'home':view.tab;
   view.tab='study';view.sel=k;pasteFor=null;perr=null;saveView();
   if(!noPush)try{history.pushState({sel:k},'','#study');}catch(_){}
   render();
   if(window.scrollTo)try{window.scrollTo(0,0);}catch(_){}
 }
 function goBack(){
-  view.tab=view.prev&&view.prev!=='study'?view.prev:'evidence';saveView();render();
+  view.tab=view.prev&&view.prev!=='study'?view.prev:'home';saveView();render();
   if(window.scrollTo)try{window.scrollTo(0,backY);}catch(_){}
 }
 window.addEventListener('popstate',e=>{
@@ -1221,17 +1304,17 @@ function picoHTML(p){
 }
 function renderStudy(){
   const p=byKey(view.sel);
-  if(!p){view.tab='evidence';renderEvidence();return;}
+  if(!p){view.tab='home';renderHome();return;}
   const k=fp(p),m=p.map,au=authLine(p),li=levelOf(p),kr=keyResult(p),isBusy=busy&&busy.k===k;
   const tl=flagsOf(p,true);
   const cit=[(p.journal?'<i>'+esc(p.journal)+'</i>':esc(venue(p)||'Source not stated')),fmtLong(p)?(p.kind==='abstract'?'Presented ':'Published ')+esc(fmtLong(p)):'',p.pmid?'PMID '+esc(p.pmid):'',p.doi?'doi:'+esc(p.doi):''].filter(Boolean).join('. ')+'.';
-  let h='<div class="w bc"><button class="lk" data-a="back">Evidence</button> › '+esc(LEVELS[li].name)+'</div><div class="w art"><div>'+
+  let h='<div class="w"><button class="backl desk" data-a="back">'+icon('back',true,18)+'Back to '+esc(pageName(view.prev||'home'))+'</button></div><div class="w art"><div>'+
     '<div class="atype">'+tl.join(' · ')+'</div><h1>'+esc(p.title)+'</h1>'+(au?'<div class="au">'+esc(au)+'</div>':'')+
     '<div class="cit">'+cit+(fetchable(p)||p.oa?' <a class="lk" href="'+esc(freeLinkOf(p))+'" target="_blank" rel="noopener">Free full text</a>.':'')+'</div>'+
     '<div class="acts"><a class="btn" href="'+esc(linkOf(p))+'" target="_blank" rel="noopener">Read the paper</a>'+
     (m?'<button class="lk" data-a="tomap">Mind map</button>':'<button class="lk" data-a="map"'+(isBusy?' disabled':'')+'>'+esc(isBusy?busy.msg:mapLabel(p))+'</button>')+
     '<button class="lk" data-a="cite">Copy citation</button></div>'+
-    (perr&&perr.k===k?'<p class="perr" role="alert">'+esc(perr.msg)+'</p>':'')+
+    (perr&&perr.k===k?'<p class="perr" role="alert">'+esc(perr.msg)+(perr.set?' <button class="lk" data-a="gosettings">Open Settings</button>':'')+'</p>':'')+
     (pasteFor===k?'<div class="paste"><p>There is no abstract or readable full text for this record. Open the paper, copy its text, and paste it here.</p><textarea id="pasteTa" aria-label="Paper text" placeholder="Paste the paper text…"></textarea><div class="pb"><button class="btn s" data-a="pgo">Make the mind map</button><button class="lk" data-a="pcancel">Cancel</button></div></div>':'')+
     '<div class="key"><div class="h">Key result</div>'+(kr?'<p>“'+esc(kr.t)+'”</p><small>'+esc(kr.s)+', copied word for word</small>':'<p class="none">No result sentence was captured for this record. Read the paper for its results.</p>')+'</div>'+
     '<div class="sec"><h2>Study at a glance</h2><div class="sub">'+(m?'Population, intervention, comparator and outcomes, each with the sentence it came from':'Each line with the sentence it came from')+'</div>'+picoHTML(p)+
@@ -1281,7 +1364,7 @@ function renderMap(){
   const cd=(t,d)=>{const s=set.filter(p=>domainsOf(p).includes(t)&&(!d||designOf(p)===d));return {s,k:s.length,n:s.filter(p=>patientsOf(p)!=null).reduce((a,p)=>a+patientsOf(p),0)};};
   const fb=(on,attr,lab)=>'<button class="'+(on?'on':'')+'" '+attr+' aria-pressed="'+on+'">'+lab+'</button>';
   const rows=TOPIC_ORDER.filter(t=>MAP_TOPICS.includes(t)||['Safety','Steroid sparing','Pregnancy'].includes(t));
-  let h='<div class="w mhead"><h2>Evidence by topic and study design</h2><p class="lede">'+fmtN(set.length)+' records'+({'90':' from the last three months','365':' from the last year'}[view.period]||'')+'. Select a number to list the records behind it.</p></div>'+
+  let h=phead('Evidence map','Evidence by topic and study design')+'<div class="w mhead" style="padding-top:14px"><p class="lede" style="margin-top:0">'+fmtN(set.length)+' records'+({'90':' from the last three months','365':' from the last year'}[view.period]||'')+'. Select a number to list the records behind it.</p></div>'+
     '<div class="w filt"><div class="g"><span>Period</span>'+[['90','3 months'],['365','1 year'],['all','All']].map(([v,l])=>fb(view.period===v,'data-p="'+v+'"',l)).join('')+'</div>'+
     '<div class="g"><span>Include</span>'+fb(view.mapCongress,'data-mt="con"','Congress abstracts')+fb(view.mapOutside,'data-mt="out"','Use beyond the label')+'</div></div>';
   h+='<div class="w"><div class="tcap"><b>Table.</b> Records by topic and study design</div><div class="mxw"><table class="mx"><thead><tr><th>Topic</th>'+COLS.map(d=>'<th>'+esc(TYPE_LABEL[d])+'</th>').join('')+
@@ -1312,7 +1395,7 @@ function renderMap(){
 const LCOL=['#16202b','#0b5b6e','#4f8fa0','#9cc3cd','#d5dde2'];
 function renderYear(){
   const dated=papers.filter(p=>dkey(p)),und=papers.length-dated.length;
-  if(!dated.length){$('view').innerHTML='<div class="w empty"><h2>No dated records yet</h2><p>Pull everything published first.</p></div>';return;}
+  if(!dated.length){$('view').innerHTML=phead('By year','Records by year of publication')+'<div class="w empty"><p>No dated records yet. Pull everything published first.</p></div>';return;}
   const yOf=p=>Math.floor(dkey(p)/10000);
   const y0=Math.min(...dated.map(yOf)),y1=new Date().getFullYear();
   const years=[];for(let y=y0;y<=y1;y++)years.push(y);
@@ -1339,7 +1422,7 @@ function renderYear(){
   g+='</svg>';
   const firstRW=dated.filter(p=>designOf(p)==='rwe').map(yOf).sort()[0];
   const peak=years[tot.indexOf(max)];
-  let h='<div class="w yr"><h2>Records by year of publication</h2><p class="lede">'+fmtN(dated.length)+' dated records from '+y0+' to today. The busiest year so far is '+peak+', with '+fmtN(max)+' records'+(firstRW?'; the first real-world cohort appears in '+firstRW:'')+'.</p>'+
+  let h=phead('By year','Records by year of publication')+'<div class="w yr" style="padding-top:14px"><p class="lede" style="margin-top:0">'+fmtN(dated.length)+' dated records from '+y0+' to today. The busiest year so far is '+peak+', with '+fmtN(max)+' records'+(firstRW?'; the first real-world cohort appears in '+firstRW:'')+'.</p>'+
     '<div class="ychart">'+g+'</div><div class="leg">'+LEVELS.map((Lv,i)=>'<span><i style="background:'+LCOL[i]+'"></i>'+Lv.short+(i===0?' and post hoc analyses':'')+'</span>').join('')+'</div>'+
     '<div class="notes"><p><b>Bars</b> count records by year of publication, stacked by level of evidence from randomised trials at the bottom to reviews at the top. <b>Dashed lines</b> mark FDA approval on 30 July 2021 and EU marketing authorisation on 14 February 2022.'+(und?' '+fmtN(und)+' '+(und===1?'record has':'records have')+' no date and '+(und===1?'is':'are')+' not shown.':'')+' Select a year to see its records.</p></div>'+
     '<div class="tcap"><b>Table.</b> Records by year and level of evidence</div><table class="yt"><thead><tr><th>Year</th>'+LEVELS.map(Lv=>'<th>'+Lv.short+'</th>').join('')+'<th>Total</th></tr></thead><tbody>'+
@@ -1350,17 +1433,29 @@ let rsz=0;window.addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout
 
 /* ---------- shell ---------- */
 function renderNav(){
-  const on=view.tab==='study'?(view.prev||'evidence'):view.tab;
-  $('nav').innerHTML=[['evidence','Evidence'],['map','Evidence map'],['year','By year']].map(([t,l])=>'<button data-t="'+t+'" class="'+(on===t?'on':'')+'"'+(on===t?' aria-current="page"':'')+'>'+l+'</button>').join('');
+  const on=view.tab==='study'?(view.prev||'home'):view.tab;
+  const nNew=papers.filter(recent).length;
+  const b=(t,lab,cls)=>'<button data-nav="'+t+'" class="'+(on===t?'on':'')+'"'+(on===t?' aria-current="page"':'')+'>'+icon(t,on===t)+'<span>'+lab+'</span>'+(t==='home'&&nNew?'<span class="c">'+(cls?nNew:nNew+' new')+'</span>':'')+'</button>';
+  $('snav').innerHTML=PAGES.map(p=>b(p[0],p[1])).join('');
+  $('tabs').innerHTML=PAGES.map(p=>b(p[0],p[2]||p[1],1)).join('');
+  $('ptop').innerHTML=view.tab==='study'?'<button class="pb" data-a="back">'+icon('back',true,20)+'Back to '+esc(pageName(view.prev||'home'))+'</button>':
+    '<b>Anifrolumab Radar</b><button class="ck" id="go2"'+(searching?' disabled':'')+'>'+icon('refresh',false,16)+(searching?'Checking…':meta.fullDone?'Check':'Pull all')+'</button>';
 }
 function render(){
   renderHero();renderSources();renderNav();
+  const st=view.tab==='settings';
+  $('settings').hidden=!st;$('view').hidden=st;
+  if(st){const k=$('key').value.trim();$('keyok').innerHTML=k?'<b style="color:var(--acc)">A key is saved in this browser.</b>':'';return;}
   if(view.tab==='study')renderStudy();
   else if(view.tab==='map')renderMap();
   else if(view.tab==='year')renderYear();
-  else{view.tab='evidence';renderEvidence();}
+  else if(view.tab==='evidence')renderEvidence();
+  else{view.tab='home';renderHome();}
 }
-$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;view.tab=b.dataset.t;view.cell=null;saveView();render();try{window.scrollTo(0,0);}catch(_){}});
+function go(t){view.tab=t;view.cell=null;saveView();render();try{window.scrollTo(0,0);}catch(_){}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-nav]');if(b){go(b.dataset.nav);return;}
+  if(e.target.closest&&e.target.closest('#go2')){runSearch(meta.fullDone?'auto':'full');return;}
+  const bk=e.target.closest&&e.target.closest('#ptop [data-a="back"]');if(bk){if(history.state&&history.state.sel)history.back();else goBack();}});
 $('view').addEventListener('click',e=>{
   const t=e.target;
   const row=t.closest('tr.r,.it,.rel');if(row&&!t.closest('a')){openStudy(row.dataset.k);return;}
@@ -1370,7 +1465,9 @@ $('view').addEventListener('click',e=>{
   const fi=t.closest('[data-i]');if(fi){view.ind=fi.dataset.i;saveView();renderEvidenceKeep();return;}
   const a=t.closest('[data-a]');
   if(a){const act=a.dataset.a;
-    if(act==='recent'){view.period='90';view.year='';saveView();renderEvidenceKeep();const tb=$('filt');if(tb&&tb.scrollIntoView)tb.scrollIntoView({behavior:reduced()?'auto':'smooth'});return;}
+    if(act==='recent'){view.period='90';view.year='';view.topic='';view.ind='';view.q='';go('evidence');return;}
+    if(act==='toev'){go('evidence');return;}
+    if(act==='gosettings'){go('settings');$('key').focus();return;}
     if(act==='clearyear'){view.year='';saveView();renderEvidenceKeep();return;}
     if(act==='back'){if(history.state&&history.state.sel)history.back();else goBack();return;}
     const p=byKey(view.sel);if(!p||view.tab!=='study')return;
@@ -1386,7 +1483,7 @@ $('view').addEventListener('click',e=>{
   const mt=t.closest('[data-mt]');if(mt){if(mt.dataset.mt==='con')view.mapCongress=!view.mapCongress;else view.mapOutside=!view.mapOutside;saveView();renderMap();return;}
   const cell=t.closest('.cell');if(cell){view.cell={t:cell.dataset.t,d:cell.dataset.d};more.map=30;saveView();renderMap();const l=$('mlist');if(l&&l.scrollIntoView)l.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});return;}
   const rw=t.closest('[data-row]');if(rw){view.cell={t:rw.dataset.row,d:''};more.map=30;saveView();renderMap();const l=$('mlist');if(l&&l.scrollIntoView)l.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});return;}
-  const yr=t.closest('[data-y]');if(yr){view.year=yr.dataset.y;view.period='all';view.topic='';view.ind='';view.q='';view.tab='evidence';saveView();render();const tb=$('tbl');if(tb&&tb.scrollIntoView)tb.scrollIntoView({block:'start'});return;}
+  const yr=t.closest('[data-y]');if(yr){view.year=yr.dataset.y;view.period='all';view.topic='';view.ind='';view.q='';go('evidence');return;}
 });
 $('view').addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('tr.r');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openStudy(r.dataset.k);}});
 let qT=0;
@@ -1401,7 +1498,7 @@ async function makeMap(p,redo){
   const k=fp(p);
   const key=$('key').value.trim();
   perr=null;
-  if(!key){$('settings').hidden=false;$('settingsToggle').setAttribute('aria-expanded','true');perr={k,msg:'Add a Gemini API key in Settings, at the top of the page, to make mind maps.'};renderStudy();$('key').focus();return;}
+  if(!key){perr={k,msg:'Mind maps need a free Gemini API key, added once in this browser.',set:1};renderStudy();return;}
   const set=msg=>{busy={k,msg};if(view.sel===k&&view.tab==='study')renderStudy();};
   set('Reading…');
   try{
@@ -1532,19 +1629,19 @@ function openMap(p){
    ===================================================================== */
 $('go').onclick=()=>runSearch(meta.fullDone?'auto':'full');
 $('full').onclick=()=>{if(confirm('Pull the full history again from every source? Saved mind maps are kept.'))runSearch('full');};
-$('settingsToggle').onclick=()=>{const s=$('settings');s.hidden=!s.hidden;$('settingsToggle').setAttribute('aria-expanded',String(!s.hidden));if(!s.hidden)$('key').focus();};
 $('key').onchange=e=>{const v=e.target.value.trim();v?localStorage.setItem(K.key,v):localStorage.removeItem(K.key);
-  localStorage.removeItem(K.model);localStorage.removeItem(K.bad);};
+  localStorage.removeItem(K.model);localStorage.removeItem(K.bad);$('keyok').innerHTML=v?'<b style="color:var(--acc)">Saved in this browser.</b>':'';};
 $('mail').onchange=e=>{const v=e.target.value.trim();v?localStorage.setItem(K.mail,v):localStorage.removeItem(K.mail);};
 
 load();
 // views saved by earlier versions
-if(!['evidence','map','year','study'].includes(view.tab))view.tab='evidence';
+if(!['home','evidence','map','year','study','settings'].includes(view.tab))view.tab='home';
+if(!view.v7){view.tab=view.tab==='study'?'study':'home';view.v7=1;}
 if(!['90','365','all'].includes(String(view.period)))view.period='all';
 ['win','sort','topics','designs','kinds','freeOnly','newOnly','hideOutside','section','edition','dtab','visited','domain','drill','congress'].forEach(x=>delete view[x]);
 if(typeof view.topic!=='string')view.topic='';if(typeof view.ind!=='string')view.ind='';if(typeof view.q!=='string')view.q='';if(typeof view.year!=='string')view.year='';
 if(view.cell&&(typeof view.cell!=='object'||view.cell.f))view.cell=null;
-if(view.tab==='study'){if(byKey(view.sel))try{history.replaceState({sel:view.sel},'','#study');}catch(_){} else view.tab='evidence';}
+if(view.tab==='study'){if(byKey(view.sel))try{history.replaceState({sel:view.sel},'','#study');}catch(_){} else view.tab='home';}
 render();
 // Keep it current without anyone having to remember: refresh on open after 12 hours.
 if(meta.fullDone&&meta.lastSearch&&Date.now()-meta.lastSearch>12*3600*1000)runSearch('auto');
